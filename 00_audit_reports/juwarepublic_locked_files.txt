@@ -1,0 +1,7 @@
+﻿
+FileName                         FullPath                                                                                                        ReadStatus                                                                                                                                                                                                                                                     
+--------                         --------                                                                                                        ----------                                                                                                                                                                                                                                                     
+JuwaRepublic_Launch_Pack_v1.docx C:\Users\Aftab Shaukat\OneDrive\Documents\JuwaRepublic_Complete_Launch_Pack_v1\JuwaRepublic_Launch_Pack_v1.docx The file 'C:\Users\Aftab Shaukat\OneDrive\Documents\JuwaRepublic_Complete_Launch_Pack_v1\JuwaRepublic_Launch_Pack_v1.docx' cannot be read: The process cannot access the file 'C:\Users\Aftab Shaukat\OneDrive\Documents\JuwaRepublic_Complete_Launch_Pack_v...
+
+
+

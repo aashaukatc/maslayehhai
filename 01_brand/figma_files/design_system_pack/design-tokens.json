@@ -1,0 +1,81 @@
+{
+  "name": "Masla Yeh Hai Design System",
+  "version": "1.0",
+  "brand": {
+    "name": "Masla Yeh Hai",
+    "tagline": "Sach. Soch. Samjh.",
+    "blurb": "Pakistan-first digital media + education company for practical life intelligence, civic reform, and research-backed guidance.",
+    "voice": [
+      "Street-smart",
+      "Warm",
+      "Bold",
+      "Practical",
+      "Intelligent",
+      "Evidence-backed"
+    ]
+  },
+  "color": {
+    "masla_black": "#111111",
+    "steam_cream": "#F4EDE3",
+    "chai_brown": "#6B4423",
+    "reform_green": "#2F6B4F",
+    "truth_orange": "#C96A1A",
+    "slate_gray": "#3A3F45",
+    "soft_cream": "#FBF7F1",
+    "line_brown": "#CBB59E"
+  },
+  "typography": {
+    "heading": [
+      "League Spartan",
+      "Montserrat ExtraBold",
+      "Montserrat Bold"
+    ],
+    "body": [
+      "Inter",
+      "Open Sans",
+      "Lato"
+    ],
+    "accent": [
+      "Poppins SemiBold"
+    ],
+    "scale": {
+      "h1": "48px",
+      "h2": "32px",
+      "h3": "24px",
+      "body": "16px",
+      "small": "14px",
+      "caption": "12px"
+    }
+  },
+  "radius": {
+    "card": "24px",
+    "button": "999px",
+    "chip": "999px"
+  },
+  "spacing": {
+    "xs": "4px",
+    "sm": "8px",
+    "md": "16px",
+    "lg": "24px",
+    "xl": "40px",
+    "2xl": "64px"
+  },
+  "shadow": {
+    "soft": "0 18px 50px rgba(17,17,17,0.16)",
+    "card": "0 10px 30px rgba(17,17,17,0.12)"
+  },
+  "components": [
+    "Hero",
+    "Editorial Card",
+    "CTA Button",
+    "Content Pillar Card",
+    "Quote Card",
+    "Course Card",
+    "Survey Card",
+    "Dashboard Card",
+    "Newsletter Block",
+    "Social Carousel Slide"
+  ],
+  "voice_formula": "Hook \u2192 Reality \u2192 Insight \u2192 Action",
+  "signature_format": "Roman Urdu headline + easy English translation"
+}

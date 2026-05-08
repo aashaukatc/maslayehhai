@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Masla Yeh Hai — Investor Deck</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<script src="deck-stage.js"></script>
+<style>
+  :root {
+    --bleed-x: 110px;
+    --bleed-y: 96px;
+  }
+  body { margin: 0; background: #1a1a1a; }
+  deck-stage { background: #1a1a1a; }
+  section.slide {
+    width: 1920px; height: 1080px;
+    position: relative; overflow: hidden;
+    box-sizing: border-box;
+    font-family: var(--font-body);
+    color: var(--masla-black);
+    background: var(--steam-cream);
+  }
+  /* Surfaces — cream-dominant per 70/20/10 rule */
+  .s-cream     { background: var(--steam-cream); }
+  .s-cream-lt  { background: var(--cream-100); }
+  .s-warm      { background: var(--brown-soft); }
+  .s-dark      { background: var(--masla-black); color: var(--steam-cream); }
+  .s-paper     { background: #FFFFFF; }
+
+  /* Type primitives — slide-scale (1920×1080) */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 18px; letter-spacing: 0.18em;
+    text-transform: uppercase; font-weight: 700;
+    color: var(--truth-orange);
+  }
+  .eyebrow.green { color: var(--reform-green); }
+  .eyebrow.muted { color: var(--fg-tertiary); }
+  .eyebrow.cream { color: var(--steam-cream); opacity: 0.7; }
+
+  .h-display {
+    font-family: var(--font-headline);
+    font-weight: 800;
+    font-size: 156px; line-height: 0.92;
+    letter-spacing: -0.035em;
+    margin: 0;
+  }
+  .h-headline {
+    font-family: var(--font-headline);
+    font-weight: 800;
+    font-size: 104px; line-height: 0.98;
+    letter-spacing: -0.025em;
+    margin: 0;
+  }
+  .h-section {
+    font-family: var(--font-headline);
+    font-weight: 800;
+    font-size: 80px; line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .lede {
+    font-family: var(--font-quote);
+    font-weight: 500;
+    font-size: 30px; line-height: 1.45;
+    color: var(--slate-gray);
+    max-width: 1100px;
+    margin: 0;
+  }
+  .s-dark .lede { color: #C9C0B2; }
+  .lede.italic { font-style: italic; }
+
+  .accent { color: var(--truth-orange); }
+  .accent-green { color: var(--reform-green); }
+  .accent-brown { color: var(--chai-brown); }
+
+  /* Frame chrome — minimal, no heavy black borders */
+  .frame {
+    position: absolute;
+    inset: 0;
+    padding: var(--bleed-y) var(--bleed-x);
+    box-sizing: border-box;
+    display: flex; flex-direction: column;
+  }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--font-mono); font-size: 16px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--fg-tertiary);
+  }
+  .s-dark .topbar { color: #6f6960; }
+  .brand-row { display: flex; align-items: center; gap: 14px; }
+  .brand-row img { width: 44px; height: 44px; border-radius: 10px; }
+  .brand-row strong {
+    font-family: var(--font-headline);
+    font-weight: 800; font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+  .pageno { font-variant-numeric: tabular-nums; }
+
+  .footnote {
+    margin-top: auto;
+    font-family: var(--font-mono); font-size: 14px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--fg-tertiary);
+    display: flex; justify-content: space-between;
+  }
+  .s-dark .footnote { color: #6f6960; }
+
+  /* Stat block */
+  .stat .n {
+    font-family: var(--font-headline);
+    font-weight: 800;
+    font-size: 124px; line-height: 0.88;
+    letter-spacing: -0.04em;
+    color: var(--truth-orange);
+  }
+  .stat .l {
+    font-family: var(--font-body);
+    font-size: 20px; line-height: 1.4;
+    color: var(--slate-gray);
+    margin-top: 18px; max-width: 320px;
+  }
+  .stat .src {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--reform-green);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 14px;
+  }
+
+  /* Card */
+  .card {
+    background: #FFFFFF;
+    border: 1px solid var(--cream-border);
+    border-radius: 22px;
+    padding: 32px;
+  }
+  .card.dark {
+    background: var(--masla-black);
+    border: none;
+    color: var(--steam-cream);
+  }
+
+  /* Bilingual headline pair */
+  .urdu-line {
+    font-family: var(--font-headline);
+    font-weight: 800;
+    font-size: 156px; line-height: 0.92;
+    letter-spacing: -0.035em;
+  }
+  .english-translation {
+    font-family: var(--font-quote);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 32px; line-height: 1.4;
+    color: var(--slate-gray);
+    margin-top: 22px;
+    max-width: 900px;
+  }
+
+  /* Subtle decorative element — only one accent shape per slide */
+  .corner-mark {
+    position: absolute;
+    top: var(--bleed-y); right: var(--bleed-x);
+    width: 8px; height: 80px;
+    background: var(--truth-orange);
+  }
+  .corner-mark.green { background: var(--reform-green); }
+  .corner-mark.brown { background: var(--chai-brown); }
+
+</style>
+<script type="application/json" id="speaker-notes">
+[
+  "Masla Yeh Hai. Sach. Soch. Samjh. Truth, thinking, action. Pakistan first.",
+  "Pakistan produces 500,000 graduates a year. Our research shows 62% feel directionless within 12 months. Degree hai, direction nahi.",
+  "Three connected layers: Movement, EdTech, Research. Each supports the others.",
+  "Editorial system. Hook to reality to insight to action. Always evidence-backed.",
+  "Layer two converts attention to skill. Sprints, courses, toolkits.",
+  "Layer three is research. Polls, surveys, dashboards. Public intelligence in the open.",
+  "Founder note. Degrees ke peeche bhaagne se pehle, ek baar yeh poochho — kis cheez ke peeche?",
+  "Revenue stack across three years. Founder-pack USD: $8K → $35K → $95K, layered on the legacy PKR model. Owned audience, defensible moat.",
+  "Ninety-day launch: identity, audience, monetization. Twelve months: 50,000 newsletter, four cohorts, two public reports, v1 product. Ask: PKR 18M seed."
+]
+</script>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+<!-- ── 01 · Title ────────────────────────────────────────────── -->
+<section class="slide s-cream" data-screen-label="01 Title">
+  <div class="frame">
+    <div class="topbar">
+      <div class="brand-row">
+        <img src="../assets/site-icon.png" alt="">
+        <strong>Masla Yeh Hai</strong>
+      </div>
+      <span>Sach · Soch · Samjh</span>
+    </div>
+
+    <div style="margin-top: 110px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 80px; align-items: end;">
+      <div>
+        <span class="eyebrow">Investor & Director Briefing · Q4 2025</span>
+        <h1 class="h-display" style="margin-top: 24px;">
+          Degree hai,<br>
+          <span class="accent">direction nahi.</span>
+        </h1>
+        <p class="english-translation" style="margin-top: 36px;">
+          We have degrees — but no direction. A Pakistan-first movement, EdTech platform, and research-backed editorial company.
+        </p>
+      </div>
+      <div style="border-left: 1px solid var(--cream-border); padding-left: 40px;">
+        <div style="font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-tertiary);">The thesis</div>
+        <p style="font-family: var(--font-body); font-size: 22px; line-height: 1.55; color: var(--slate-gray); margin-top: 18px;">
+          Pakistan doesn't lack credentials. It lacks <em style="color: var(--masla-black); font-style: normal; font-weight: 600;">capacity for clear thinking</em> and connection between knowledge and life.
+        </p>
+        <div style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--reform-green); margin-top: 28px;">Founded 2024 · Karachi</div>
+      </div>
+    </div>
+
+    <div class="footnote">
+      <span>Confidential · Investor Briefing</span>
+      <span class="pageno">01 / 09</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── 02 · Reality (cream, three stats) ─────────────────────── -->
+<section class="slide s-cream" data-screen-label="02 Reality">
+  <div class="frame">
+    <div class="topbar">
+      <span class="eyebrow">Reality</span>
+      <span>02</span>
+    </div>
+
+    <h2 class="h-headline" style="margin-top: 80px; max-width: 1500px;">
+      500,000 graduates a year.<br>
+      <span class="accent">Almost zero direction.</span>
+    </h2>
+    <p class="lede" style="margin-top: 36px; max-width: 1100px;">
+      The system asks for credentials. It doesn't ask what you can actually do. We surveyed 412 of them.
+    </p>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 100px;">
+      <div class="stat">
+        <div class="n">62%</div>
+        <div class="l">of graduates feel directionless within 12 months of finishing.</div>
+        <div class="src">Internal poll · n=412 · Sep 2025</div>
+      </div>
+      <div class="stat">
+        <div class="n" style="color: var(--chai-brown);">23%</div>
+        <div class="l">say they had no real practice during their degree.</div>
+        <div class="src">Internal poll · n=412 · Sep 2025</div>
+      </div>
+      <div class="stat">
+        <div class="n" style="color: var(--reform-green);">3.4×</div>
+        <div class="l">trust uplift on evidence-backed editorial format.</div>
+        <div class="src">A/B test · n=1,820 · Q3 2025</div>
+      </div>
+    </div>
+
+    <div class="footnote">
+      <span>Reality · The audience problem</span>
+      <span class="pageno">02 / 09</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── 03 · Architecture (light warm, three layers) ──────────── -->
+<section class="slide s-warm" data-screen-label="03 Three Layers">
+  <div class="frame">
+    <div class="topbar">
+      <span class="eyebrow">The architecture</span>
+      <span>03</span>
+    </div>
+
+    <h2 class="h-headline" style="margin-top: 80px;">
+      Not a content page.<br>
+      <span class="accent-brown">A practical-education company.</span>
+    </h2>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 110px;">
+      <div class="card">
+        <div style="font-family: var(--font-mono); font-size: 14px; color: var(--truth-orange); letter-spacing: 0.14em;">LAYER 01</div>
+        <div style="font-family: var(--font-headline); font-weight: 800; font-size: 56px; margin-top: 16px; letter-spacing: -0.02em;">Movement</div>
+        <p style="font-family: var(--font-body); font-size: 19px; margin-top: 24px; line-height: 1.55; color: var(--slate-gray);">Public reasoning around dignity, responsibility, civic clarity, competence, self-sufficiency.</p>
+        <div style="font-family: var(--font-mono); font-size: 13px; color: var(--reform-green); margin-top: 28px; letter-spacing: 0.1em;">FREE · TOP-OF-FUNNEL</div>
+      </div>
+      <div class="card" style="background: var(--masla-black); color: var(--steam-cream); border: none;">
+        <div style="font-family: var(--font-mono); font-size: 14px; color: var(--truth-orange); letter-spacing: 0.14em;">LAYER 02</div>
+        <div style="font-family: var(--font-headline); font-weight: 800; font-size: 56px; margin-top: 16px; letter-spacing: -0.02em;">EdTech</div>
+        <p style="font-family: var(--font-body); font-size: 19px; margin-top: 24px; line-height: 1.55; color: #C9C0B2;">Real audience problems → courses, sprints, quizzes, badges, cohorts, toolkits.</p>
+        <div style="font-family: var(--font-mono); font-size: 13px; color: var(--truth-orange); margin-top: 28px; letter-spacing: 0.1em;">PKR 7,000 COURSE · PKR 3,300/MO</div>
+      </div>
+      <div class="card">
+        <div style="font-family: var(--font-mono); font-size: 14px; color: var(--truth-orange); letter-spacing: 0.14em;">LAYER 03</div>
+        <div style="font-family: var(--font-headline); font-weight: 800; font-size: 56px; margin-top: 16px; letter-spacing: -0.02em;">Research</div>
+        <p style="font-family: var(--font-body); font-size: 19px; margin-top: 24px; line-height: 1.55; color: var(--slate-gray);">Polls, surveys, dashboards, public reports. Opinion separated from evidence.</p>
+        <div style="font-family: var(--font-mono); font-size: 13px; color: var(--reform-green); margin-top: 28px; letter-spacing: 0.1em;">SPONSOR AVG PKR 210K</div>
+      </div>
+    </div>
+
+    <div class="footnote">
+      <span>Architecture · Three connected layers</span>
+      <span class="pageno">03 / 09</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── 04 · Editorial formula (cream, four-step strip) ───────── -->
+<section class="slide s-cream-lt" data-screen-label="04 Editorial">
+  <div class="frame">
+    <div class="topbar">
+      <span class="eyebrow">Layer 01 · Movement</span>
+      <span>04</span>
+    </div>
+
+    <h2 class="h-headline" style="margin-top: 80px;">
+      Hook → Reality → Insight → <span class="accent">Action.</span>
+    </h2>
+    <p class="lede" style="margin-top: 32px;">
+      A four-beat editorial formula. Roman Urdu hook. English translation. Evidence beneath every claim. A concrete next step at the end of every story.
+    </p>
+
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 90px;">
+      <div class="card" style="border-top: 4px solid var(--truth-orange);">
+        <div style="font-family: var(--font-mono); font-size: 14px; color: var(--truth-orange); letter-spacing: 0.14em;">01 · HOOK</div>
+        <div style="font-family: var(--font-headline); font-weight: 800; font-size: 36px; margin-top: 18px; line-height: 1.05; letter-spacing: -0.015em;">Degree hai,<br>direction nahi.</div>
+        <div style="font-family: var(--font-body); font-style: italic; font-size: 16px; color: var(--fg-tertiary); margin-top: 14px;">We have degrees, no direction.</div>
+      </div>
+      <div class="card" style="border-top: 4px solid var(--chai-brown);">
+        <div style="font-family: var(--font-mono); font-size: 14px; color: var(--chai-brown); letter-spacing: 0.14em;">02 · REALITY</div>
+        <p style="font-family: var(--font-body); font-size: 19px; margin-top: 18px; color: var(--slate-gray); line-height: 1.5;">62% of graduates feel directionless within 12 months.</p>
+        <div style="font-family: var(--font-mono); font-size: 12px; color: var(--reform-green); margin-top: 18px; letter-spacing: 0.08em;">N=412 · 2025</div>
+      </div>
+      <div class="card" style="border-top: 4px solid var(--reform-green);">
+        <div style="font-family: var(--font-mono); font-size: 14px; color: var(--reform-green); letter-spacing: 0.14em;">03 · INSIGHT</div>
+        <p style="font-family: var(--font-body); font-size: 19px; margin-top: 18px; color: var(--slate-gray); line-height: 1.5;">Direction comes before credential. Pick a problem first, then choose tools.</p>
+      </div>
+      <div class="card dark" style="border-top: 4px solid var(--truth-orange);">
+        <div style="font-family: var(--font-mono); font-size: 14px; color: var(--truth-orange); letter-spacing: 0.14em;">04 · ACTION</div>
+        <p style="font-family: var(--font-body); font-size: 19px; margin-top: 18px; line-height: 1.5;">Take the 7-day Direction Sprint. Free. Cohort 04 ships Nov 4.</p>
+        <div style="margin-top: 22px; display: inline-block; background: var(--truth-orange); color: var(--steam-cream); padding: 10px 18px; border-radius: 99px; font-family: var(--font-body); font-weight: 700; font-size: 14px;">Join sprint →</div>
+      </div>
+    </div>
+
+    <div class="footnote">
+      <span>Editorial · The four-beat formula</span>
+      <span class="pageno">04 / 09</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── 05 · EdTech (cream, sprint sequence) ──────────────────── -->
+<section class="slide s-cream" data-screen-label="05 EdTech">
+  <div class="frame">
+    <div class="topbar">
+      <span class="eyebrow green">Layer 02 · EdTech</span>
+      <span>05</span>
+    </div>
+
+    <h2 class="h-headline" style="margin-top: 80px;">
+      Practical learning,<br>
+      <span class="accent-green">not motivational fluff.</span>
+    </h2>
+    <p class="lede" style="margin-top: 32px;">
+      Sprints. Courses. Toolkits. Cohorts. Each one starts with a real audience problem already heard in the data — never invented in a marketing deck.
+    </p>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 110px;">
+      <div class="card" style="background: var(--green-soft); border-color: transparent;">
+        <div style="font-family: var(--font-headline); font-weight: 800; font-size: 124px; line-height: 0.88; color: var(--reform-green); letter-spacing: -0.04em;">7d</div>
+        <div style="font-family: var(--font-headline); font-weight: 700; font-size: 28px; margin-top: 24px;">Direction Sprint</div>
+        <p style="font-family: var(--font-body); font-size: 18px; line-height: 1.5; color: var(--slate-gray); margin-top: 14px;">Free intake. Daily prompts via email + WhatsApp.</p>
+        <div style="font-family: var(--font-mono); font-size: 13px; color: var(--reform-green); margin-top: 24px; letter-spacing: 0.1em;">FREE · COHORT 04 · NOV 4</div>
+      </div>
+      <div class="card" style="background: var(--brown-soft); border-color: transparent;">
+        <div style="font-family: var(--font-headline); font-weight: 800; font-size: 124px; line-height: 0.88; color: var(--chai-brown); letter-spacing: -0.04em;">4w</div>
+        <div style="font-family: var(--font-headline); font-weight: 700; font-size: 28px; margin-top: 24px;">Soch Practice</div>
+        <p style="font-family: var(--font-body); font-size: 18px; line-height: 1.5; color: var(--slate-gray); margin-top: 14px;">Paid course on logical hygiene and decision-making.</p>
+        <div style="font-family: var(--font-mono); font-size: 13px; color: var(--chai-brown); margin-top: 24px; letter-spacing: 0.1em;">PKR 7,000 · MONTHLY COHORT</div>
+      </div>
+      <div class="card" style="background: var(--orange-soft); border-color: transparent;">
+        <div style="font-family: var(--font-headline); font-weight: 800; font-size: 124px; line-height: 0.88; color: var(--truth-orange); letter-spacing: -0.04em;">24</div>
+        <div style="font-family: var(--font-headline); font-weight: 700; font-size: 28px; margin-top: 24px;">Samjh Toolkit</div>
+        <p style="font-family: var(--font-body); font-size: 18px; line-height: 1.5; color: var(--slate-gray); margin-top: 14px;">Templates, decision worksheets, printable + shareable.</p>
+        <div style="font-family: var(--font-mono); font-size: 13px; color: var(--truth-orange); margin-top: 24px; letter-spacing: 0.1em;">MEMBER · PKR 3,300/MO</div>
+      </div>
+    </div>
+
+    <div class="footnote">
+      <span>EdTech · The product ladder</span>
+      <span class="pageno">05 / 09</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── 06 · Research (paper, dashboard) ──────────────────────── -->
+<section class="slide s-paper" data-screen-label="06 Research">
+  <div class="frame">
+    <div class="topbar">
+      <span class="eyebrow green">Layer 03 · Research</span>
+      <span>06</span>
+    </div>
+
+    <h2 class="h-headline" style="margin-top: 70px;">
+      Evidence on the table.<br>
+      <span class="accent-green">Opinion on the side.</span>
+    </h2>
+    <p class="lede" style="margin-top: 32px; max-width: 1200px;">
+      Every claim ships with method, sample size, and date. Internal surveys are labelled internal. Polls are anonymised. We separate signal from rant.
+    </p>
+
+    <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; margin-top: 80px;">
+      <!-- Bar chart -->
+      <div class="card" style="background: var(--cream-100);">
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 14px; color: var(--fg-tertiary); letter-spacing: 0.1em; text-transform: uppercase;">Direction Index · 7 quarters</div>
+            <div style="font-family: var(--font-headline); font-weight: 700; font-size: 36px; margin-top: 8px;">+18 pts since launch</div>
+          </div>
+          <div style="font-family: var(--font-mono); font-size: 12px; color: var(--reform-green); letter-spacing: 0.1em;">N=412 · QUARTERLY</div>
+        </div>
+        <div style="display: flex; align-items: flex-end; gap: 18px; height: 240px; margin-top: 36px;">
+          <div style="flex: 1; height: 56%; background: var(--cream-border); border-radius: 6px 6px 0 0; position: relative;"><span style="position: absolute; bottom: -28px; left: 0; right: 0; text-align: center; font-family: var(--font-mono); font-size: 12px; color: var(--fg-tertiary);">Q1</span></div>
+          <div style="flex: 1; height: 60%; background: var(--cream-border); border-radius: 6px 6px 0 0; position: relative;"><span style="position: absolute; bottom: -28px; left: 0; right: 0; text-align: center; font-family: var(--font-mono); font-size: 12px; color: var(--fg-tertiary);">Q2</span></div>
+          <div style="flex: 1; height: 64%; background: var(--orange-soft); border-radius: 6px 6px 0 0; position: relative;"><span style="position: absolute; bottom: -28px; left: 0; right: 0; text-align: center; font-family: var(--font-mono); font-size: 12px; color: var(--fg-tertiary);">Q3</span></div>
+          <div style="flex: 1; height: 70%; background: var(--orange-soft); border-radius: 6px 6px 0 0; position: relative;"><span style="position: absolute; bottom: -28px; left: 0; right: 0; text-align: center; font-family: var(--font-mono); font-size: 12px; color: var(--fg-tertiary);">Q4</span></div>
+          <div style="flex: 1; height: 72%; background: var(--orange-soft); border-radius: 6px 6px 0 0; position: relative;"><span style="position: absolute; bottom: -28px; left: 0; right: 0; text-align: center; font-family: var(--font-mono); font-size: 12px; color: var(--fg-tertiary);">Q5</span></div>
+          <div style="flex: 1; height: 78%; background: var(--truth-orange); border-radius: 6px 6px 0 0; position: relative;"><span style="position: absolute; bottom: -28px; left: 0; right: 0; text-align: center; font-family: var(--font-mono); font-size: 12px; color: var(--fg-tertiary);">Q6</span></div>
+          <div style="flex: 1; height: 86%; background: var(--truth-orange); border-radius: 6px 6px 0 0; position: relative;"><span style="position: absolute; bottom: -28px; left: 0; right: 0; text-align: center; font-family: var(--font-mono); font-size: 12px; color: var(--fg-tertiary);">Q7</span></div>
+        </div>
+      </div>
+
+      <!-- Trust score -->
+      <div class="card" style="background: var(--green-soft); border-color: transparent;">
+        <div style="font-family: var(--font-mono); font-size: 14px; color: var(--reform-green); letter-spacing: 0.1em; text-transform: uppercase;">Trust Score</div>
+        <div style="font-family: var(--font-headline); font-weight: 800; font-size: 200px; line-height: 0.85; color: var(--reform-green); letter-spacing: -0.04em; margin-top: 24px;">72</div>
+        <div style="font-family: var(--font-headline); font-weight: 700; font-size: 24px; margin-top: 18px;">+12 vs opinion-only baseline.</div>
+        <div style="font-family: var(--font-mono); font-size: 12px; color: var(--fg-tertiary); margin-top: 14px; letter-spacing: 0.08em;">A/B TEST · N=1,820 · Q3 2025</div>
+      </div>
+    </div>
+
+    <div class="footnote">
+      <span>Research · Open by default</span>
+      <span class="pageno">06 / 09</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── 07 · Founder note (warm) ──────────────────────────────── -->
+<section class="slide s-warm" data-screen-label="07 Founder Note">
+  <div class="frame">
+    <div class="topbar">
+      <span class="eyebrow">Founder note</span>
+      <span>07</span>
+    </div>
+
+    <div style="margin-top: 130px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 90px; align-items: start;">
+      <div>
+        <div style="width: 200px; height: 200px; border-radius: 50%; background: var(--chai-brown); display: flex; align-items: center; justify-content: center; font-family: var(--font-headline); font-weight: 800; font-size: 96px; color: var(--steam-cream); letter-spacing: -0.04em;">M</div>
+        <div style="font-family: var(--font-headline); font-weight: 800; font-size: 30px; margin-top: 28px;">Founder</div>
+        <div style="font-family: var(--font-mono); font-size: 13px; color: var(--fg-tertiary); margin-top: 8px; letter-spacing: 0.1em; text-transform: uppercase;">Karachi · 2024 →</div>
+      </div>
+      <div>
+        <div style="font-family: var(--font-quote); font-weight: 600; font-size: 84px; line-height: 1.08; letter-spacing: -0.02em; color: var(--masla-black);">
+          "Degrees ke peeche bhaagne se pehle, ek baar yeh poochho — <span class="accent">kis cheez ke peeche?</span>"
+        </div>
+        <div style="font-family: var(--font-quote); font-style: italic; font-weight: 500; font-size: 28px; color: var(--slate-gray); margin-top: 36px; max-width: 900px; line-height: 1.4;">
+          Before chasing degrees, ask once — chasing what?
+        </div>
+      </div>
+    </div>
+
+    <div class="footnote">
+      <span>Founder note</span>
+      <span class="pageno">07 / 09</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── 08 · Business model (cream, six revenue lines) ────────── -->
+<section class="slide s-cream-lt" data-screen-label="08 Business">
+  <div class="frame">
+    <div class="topbar">
+      <span class="eyebrow">How it scales</span>
+      <span>08</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; margin-top: 70px;">
+      <div>
+        <h2 class="h-headline">
+          Owned audience.<br>
+          <span class="accent">Six revenue lines.</span>
+        </h2>
+        <p class="lede" style="margin-top: 28px;">
+          Email and member relationships are the moat. Six lines layered on top — three core, three opportunistic.
+        </p>
+      </div>
+      <div style="background: var(--masla-black); color: var(--steam-cream); border-radius: 22px; padding: 36px;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+          <div style="font-family: var(--font-mono); font-size: 14px; color: var(--truth-orange); letter-spacing: 0.14em;">3-YEAR REVENUE PROJECTION</div>
+          <div style="font-family: var(--font-mono); font-size: 11px; color: #6f6960; letter-spacing: 0.1em;">USD · FOUNDER PACK</div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 28px;">
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 13px; color: #9a9080; letter-spacing: 0.1em;">Y1</div>
+            <div style="font-family: var(--font-headline); font-weight: 800; font-size: 40px; margin-top: 4px; letter-spacing: -0.02em;">$8K</div>
+            <div style="font-family: var(--font-mono); font-size: 11px; color: #6f6960; margin-top: 4px;">≈ PKR 1.71M</div>
+          </div>
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 13px; color: #9a9080; letter-spacing: 0.1em;">Y2</div>
+            <div style="font-family: var(--font-headline); font-weight: 800; font-size: 40px; margin-top: 4px; letter-spacing: -0.02em;">$35K</div>
+            <div style="font-family: var(--font-mono); font-size: 11px; color: #6f6960; margin-top: 4px;">≈ PKR 11.99M</div>
+          </div>
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 13px; color: var(--truth-orange); letter-spacing: 0.1em;">Y3</div>
+            <div style="font-family: var(--font-headline); font-weight: 800; font-size: 40px; margin-top: 4px; letter-spacing: -0.02em; color: var(--truth-orange);">$95K</div>
+            <div style="font-family: var(--font-mono); font-size: 11px; color: #6f6960; margin-top: 4px;">≈ PKR 30.38M</div>
+          </div>
+        </div>
+        <div style="margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08);">
+          <div style="font-family: var(--font-mono); font-size: 12px; color: #9a9080; letter-spacing: 0.1em; margin-bottom: 14px;">Y3 REVENUE MIX</div>
+          <div style="display: flex; gap: 4px; height: 14px; border-radius: 4px; overflow: hidden;">
+            <div style="flex: 40; background: var(--truth-orange);" title="Courses 40%"></div>
+            <div style="flex: 20; background: var(--reform-green);" title="Sponsorships 20%"></div>
+            <div style="flex: 15; background: var(--chai-brown);" title="Membership 15%"></div>
+            <div style="flex: 15; background: #9a9080;" title="Consulting 15%"></div>
+            <div style="flex: 10; background: #4a4036;" title="Reports 10%"></div>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; font-family: var(--font-mono); font-size: 10px; color: #9a9080; letter-spacing: 0.06em;">
+            <span>Courses 40</span><span>Sponsor 20</span><span>Member 15</span><span>Consult 15</span><span>Reports 10</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 70px;">
+      <div class="card" style="border-top: 3px solid var(--reform-green);">
+        <div style="font-family: var(--font-mono); font-size: 13px; color: var(--reform-green); letter-spacing: 0.1em;">01 · CORE</div>
+        <div style="font-family: var(--font-headline); font-weight: 800; font-size: 30px; margin-top: 12px;">Cohorts & courses</div>
+        <p style="font-family: var(--font-body); font-size: 16px; color: var(--slate-gray); margin-top: 12px; line-height: 1.5;">Direct revenue. Recurring monthly cohorts.</p>
+      </div>
+      <div class="card" style="border-top: 3px solid var(--reform-green);">
+        <div style="font-family: var(--font-mono); font-size: 13px; color: var(--reform-green); letter-spacing: 0.1em;">02 · CORE</div>
+        <div style="font-family: var(--font-headline); font-weight: 800; font-size: 30px; margin-top: 12px;">Memberships</div>
+        <p style="font-family: var(--font-body); font-size: 16px; color: var(--slate-gray); margin-top: 12px; line-height: 1.5;">Monthly subscription. Research vault + community.</p>
+      </div>
+      <div class="card" style="border-top: 3px solid var(--reform-green);">
+        <div style="font-family: var(--font-mono); font-size: 13px; color: var(--reform-green); letter-spacing: 0.1em;">03 · CORE</div>
+        <div style="font-family: var(--font-headline); font-weight: 800; font-size: 30px; margin-top: 12px;">Sponsorships</div>
+        <p style="font-family: var(--font-body); font-size: 16px; color: var(--slate-gray); margin-top: 12px; line-height: 1.5;">Aligned brands. Editorial firewall. Avg PKR 210K.</p>
+      </div>
+      <div class="card" style="border-top: 3px solid var(--truth-orange);">
+        <div style="font-family: var(--font-mono); font-size: 13px; color: var(--truth-orange); letter-spacing: 0.1em;">04</div>
+        <div style="font-family: var(--font-headline); font-weight: 800; font-size: 30px; margin-top: 12px;">Consulting</div>
+        <p style="font-family: var(--font-body); font-size: 16px; color: var(--slate-gray); margin-top: 12px; line-height: 1.5;">Bespoke research for orgs and institutions.</p>
+      </div>
+      <div class="card" style="border-top: 3px solid var(--truth-orange);">
+        <div style="font-family: var(--font-mono); font-size: 13px; color: var(--truth-orange); letter-spacing: 0.1em;">05</div>
+        <div style="font-family: var(--font-headline); font-weight: 800; font-size: 30px; margin-top: 12px;">Reports</div>
+        <p style="font-family: var(--font-body); font-size: 16px; color: var(--slate-gray); margin-top: 12px; line-height: 1.5;">Quarterly public reports. Paid premium tier.</p>
+      </div>
+      <div class="card" style="border-top: 3px solid var(--truth-orange);">
+        <div style="font-family: var(--font-mono); font-size: 13px; color: var(--truth-orange); letter-spacing: 0.1em;">06 · FUTURE</div>
+        <div style="font-family: var(--font-headline); font-weight: 800; font-size: 30px; margin-top: 12px;">Product</div>
+        <p style="font-family: var(--font-body); font-size: 16px; color: var(--slate-gray); margin-top: 12px; line-height: 1.5;">Practical-thinking app. 12-month roadmap.</p>
+      </div>
+    </div>
+
+    <div class="footnote">
+      <span>Business · Six layered revenue lines</span>
+      <span class="pageno">08 / 09</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── 09 · The ask (cream + dark accent strip) ──────────────── -->
+<section class="slide s-cream" data-screen-label="09 Ask">
+  <div class="frame">
+    <div class="topbar">
+      <span class="eyebrow">The ask</span>
+      <span>09</span>
+    </div>
+
+    <div style="margin-top: 100px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 80px; align-items: end;">
+      <div>
+        <h2 class="h-display">
+          PKR <span class="accent">18M</span> seed.<br>
+          18 months runway.
+        </h2>
+        <p class="lede" style="margin-top: 36px;">
+          Twelve months from now: 50,000 newsletter subscribers, four cohorts shipped, two public reports, the v1 product live.
+        </p>
+
+        <!-- 90-day plan row, founder pack canonical -->
+        <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+          <div style="border-top: 4px solid var(--truth-orange); padding-top: 18px;">
+            <div style="font-family: var(--font-mono); font-size: 12px; color: var(--truth-orange); letter-spacing: 0.14em;">DAYS 1–30</div>
+            <div style="font-family: var(--font-headline); font-weight: 800; font-size: 24px; margin-top: 8px; letter-spacing: -0.01em;">Identity</div>
+            <p style="font-family: var(--font-body); font-size: 14px; color: var(--slate-gray); margin: 6px 0 0; line-height: 1.45;">Website, brand system, first editorial drops.</p>
+          </div>
+          <div style="border-top: 4px solid var(--reform-green); padding-top: 18px;">
+            <div style="font-family: var(--font-mono); font-size: 12px; color: var(--reform-green); letter-spacing: 0.14em;">DAYS 31–60</div>
+            <div style="font-family: var(--font-headline); font-weight: 800; font-size: 24px; margin-top: 8px; letter-spacing: -0.01em;">Audience</div>
+            <p style="font-family: var(--font-body); font-size: 14px; color: var(--slate-gray); margin: 6px 0 0; line-height: 1.45;">Growth, surveys, civic-intelligence research bank.</p>
+          </div>
+          <div style="border-top: 4px solid var(--chai-brown); padding-top: 18px;">
+            <div style="font-family: var(--font-mono); font-size: 12px; color: var(--chai-brown); letter-spacing: 0.14em;">DAYS 61–90</div>
+            <div style="font-family: var(--font-headline); font-weight: 800; font-size: 24px; margin-top: 8px; letter-spacing: -0.01em;">Monetize</div>
+            <p style="font-family: var(--font-body); font-size: 14px; color: var(--slate-gray); margin: 6px 0 0; line-height: 1.45;">First cohort sold. Sponsor pilot. Membership v1.</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 56px; display: flex; gap: 16px;">
+          <a style="background: var(--masla-black); color: var(--steam-cream); padding: 22px 36px; border-radius: 99px; font-family: var(--font-body); font-weight: 700; font-size: 20px; text-decoration: none; letter-spacing: 0.01em;">hello@maslayehhai.com</a>
+          <a style="background: var(--truth-orange); color: var(--steam-cream); padding: 22px 36px; border-radius: 99px; font-family: var(--font-body); font-weight: 700; font-size: 20px; text-decoration: none; letter-spacing: 0.01em;">maslayehhai.com →</a>
+        </div>
+      </div>
+
+      <div style="background: var(--masla-black); color: var(--steam-cream); border-radius: 22px; padding: 40px;">
+        <div style="font-family: var(--font-mono); font-size: 14px; color: var(--truth-orange); letter-spacing: 0.14em;">USE OF FUNDS</div>
+        <div style="margin-top: 28px; display: flex; flex-direction: column; gap: 22px;">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: baseline;"><span style="font-family: var(--font-body); font-size: 18px;">Editorial & research</span><span style="font-family: var(--font-mono); font-weight: 700; font-size: 18px;">40%</span></div>
+            <div style="height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; margin-top: 10px; overflow: hidden;"><div style="height: 100%; width: 40%; background: var(--truth-orange);"></div></div>
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: baseline;"><span style="font-family: var(--font-body); font-size: 18px;">EdTech build</span><span style="font-family: var(--font-mono); font-weight: 700; font-size: 18px;">30%</span></div>
+            <div style="height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; margin-top: 10px; overflow: hidden;"><div style="height: 100%; width: 30%; background: var(--reform-green);"></div></div>
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: baseline;"><span style="font-family: var(--font-body); font-size: 18px;">Distribution</span><span style="font-family: var(--font-mono); font-weight: 700; font-size: 18px;">20%</span></div>
+            <div style="height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; margin-top: 10px; overflow: hidden;"><div style="height: 100%; width: 20%; background: var(--chai-brown);"></div></div>
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: baseline;"><span style="font-family: var(--font-body); font-size: 18px;">Operations</span><span style="font-family: var(--font-mono); font-weight: 700; font-size: 18px;">10%</span></div>
+            <div style="height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; margin-top: 10px; overflow: hidden;"><div style="height: 100%; width: 10%; background: #9a9080;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footnote">
+      <span>Sach · Soch · Samjh</span>
+      <span class="pageno">09 / 09</span>
+    </div>
+  </div>
+</section>
+
+</deck-stage>
+</body>
+</html>

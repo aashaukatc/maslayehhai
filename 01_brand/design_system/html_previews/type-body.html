@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Type — Body & UI</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 36px 40px; background: var(--steam-cream); }
+  .family-block { padding: 22px 0; border-bottom: 1px solid var(--cream-divider); }
+  .family-block:last-child { border-bottom: 0; }
+  .family-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .family-name {
+    font-family: var(--font-headline); font-weight: 800;
+    font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--masla-black);
+  }
+  .family-role {
+    font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--reform-green);
+  }
+  .row {
+    display: grid; grid-template-columns: 130px 1fr;
+    align-items: baseline; gap: 18px;
+    padding: 8px 0;
+  }
+  .meta {
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--fg-tertiary); letter-spacing: 0.06em;
+  }
+  .specimen { color: var(--slate-gray); line-height: 1.4; }
+  .specimen.dark { color: var(--masla-black); }
+</style>
+</head>
+<body>
+
+  <div class="family-block">
+    <div class="family-head">
+      <span class="family-name">Inter</span>
+      <span class="family-role">Workhorse · UI + body</span>
+    </div>
+    <div class="row"><span class="meta">21 / 500</span><span class="specimen dark" style="font-family:Inter;font-weight:500;font-size:21px;">Lede paragraph for editorial pieces.</span></div>
+    <div class="row"><span class="meta">16 / 400</span><span class="specimen" style="font-family:Inter;font-weight:400;font-size:16px;">Default body — long-form essays read at this size on cream.</span></div>
+    <div class="row"><span class="meta">14 / 400</span><span class="specimen" style="font-family:Inter;font-weight:400;font-size:14px;">Card body — supporting copy beneath card titles and meta lines.</span></div>
+    <div class="row"><span class="meta">14 / 700</span><span class="specimen dark" style="font-family:Inter;font-weight:700;font-size:14px;">Bold emphasis inside body and cards.</span></div>
+    <div class="row"><span class="meta">13 / 700 caps</span><span class="specimen" style="font-family:Inter;font-weight:700;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:var(--truth-orange);">Caption · Pill · Tag</span></div>
+  </div>
+
+  <div class="family-block">
+    <div class="family-head">
+      <span class="family-name">Open Sans</span>
+      <span class="family-role">Alternate · Long reading</span>
+    </div>
+    <div class="row"><span class="meta">17 / 400</span><span class="specimen" style="font-family:'Open Sans';font-weight:400;font-size:17px;">For long-form research reports where Inter feels too tight.</span></div>
+    <div class="row"><span class="meta">14 / 600</span><span class="specimen dark" style="font-family:'Open Sans';font-weight:600;font-size:14px;">Semibold UI labels for forms and dashboards.</span></div>
+  </div>
+
+  <div class="family-block">
+    <div class="family-head">
+      <span class="family-name">Lato</span>
+      <span class="family-role">Alternate · Friendly body</span>
+    </div>
+    <div class="row"><span class="meta">17 / 400</span><span class="specimen" style="font-family:Lato;font-weight:400;font-size:17px;">For founder notes and warmer, conversational essays.</span></div>
+    <div class="row"><span class="meta">14 / 700</span><span class="specimen dark" style="font-family:Lato;font-weight:700;font-size:14px;">Author byline · Pakistan · 2025</span></div>
+  </div>
+
+  <div class="family-block">
+    <div class="family-head">
+      <span class="family-name">Poppins</span>
+      <span class="family-role">Accent · Pull-quote</span>
+    </div>
+    <div class="row"><span class="meta">28 / 600</span><span class="specimen dark" style="font-family:Poppins;font-weight:600;font-size:28px;line-height:1.2;">"Direction comes before credential."</span></div>
+    <div class="row"><span class="meta">18 / 500 it.</span><span class="specimen" style="font-family:Poppins;font-weight:500;font-style:italic;font-size:18px;">— Editorial pull-quote secondary line</span></div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,587 @@
+
+
+=== Sheet: Guide ===
+📘 Masla Yeh Hai — Operating Model V3 (PKR Edition),
+Workbook purpose,"Founder-grade planning model covering assumptions, monthly P&L, KPI dashboard, and launch roadmap. All figures in PKR."
+Important note,Illustrative internal scenario model based on the current project thread. Validate with primary research and statutory advisers before relying on it.
+📑 Sheets,
+Assumptions,Blue-font inputs that drive the model
+Revenue_Model,Monthly operating drivers and revenue build
+P&L_36M,36-month monthly profit and loss with formulas
+Dashboard,Executive KPIs and trend charts
+Roadmap,"90-day milestones, workstreams, and owners"
+Brand,Masla Yeh Hai | Sach. Soch. Samjh.
+Key Projections Summary (PKR),
+Year 1 Revenue,"PKR 1,710,950"
+Year 2 Revenue,"PKR 11,987,300"
+Year 3 Revenue,"PKR 30,380,000"
+Year 1 Op Profit,"PKR 114,950"
+Month 36 Email Base,"23,976 subscribers"
+Month 36 Social Audience,"43,200 followers"
+
+=== Sheet: Pre_Feasibility_Study ===
+PRE-FEASIBILITY STUDY: MASLA YEH HAI,,,,,
+"Technology-Enabled Media, Education & Digital Commerce Venture",,,,,
+Document Date: April 2026 | Version 1.0 | Confidential,,,,,
+1. EXECUTIVE SUMMARY,,,,,
+Project Name:,Masla Yeh Hai,Legal Entity:,To be incorporated,Section,Row
+Project Type:,"Digital Media, EdTech & Commerce Platform",Location:,Pakistan (Online),1. Executive Summary,5
+Business Model:,Subscription + Course Sales + Sponsorships + Consulting,Launch Phase:,Beta Live,2. Market Analysis,16
+Target Market:,"Pakistani professionals, students, entrepreneurs",Primary Language:,Urdu + English,3. Technical Feasibility,34
+Investment Required:,Low (Founder-led bootstrap),Revenue Start:,Month 4-6,4. Operational Feasibility,56
+Break-Even Target:,Year 1-2,Growth Model:,"Content-first, scalable digital",5. Financial Feasibility,75
+,,,,6. Legal & Regulatory,118
+VISION:,"To become Pakistan's leading digital platform for practical problem-solving content, courses, and community.",,,7. Risk Assessment,133
+MISSION:,"Empowering Pakistanis with actionable knowledge through accessible, relatable, and high-quality digital content.",,,8. Sensitivity Analysis,148
+,,,,9. SWOT Analysis,164
+2. MARKET ANALYSIS,,,,,
+Market Indicator,Value,Source/Notes,,11. Funding & ROI,191
+Pakistan Internet Users,116,Growing rapidly,,12. Final Recommendation,214
+Pakistan Smartphone Penetration,56%,Mobile-first market,,Appendix,231
+Target Addressable Market (TAM),50+ million users,"Professionals, students, SMEs",,,
+Serviceable Market (SAM),10-15 million users,Urdu content seekers,,📊 QUICK STATS,
+Initial Target (SOM),"50,000 - 100,000 users",Year 1-2 goal,,Initial Investment,"$2,588"
+EdTech Market Growth (Pakistan),25-35% CAGR,Post-COVID acceleration,,Year 1 Revenue,"$8,000"
+Online Content Consumption,4+ hours daily average,"YouTube, social, blogs",,Year 3 Revenue,"$95,000"
+Digital Payment Adoption,Rapidly increasing,"JazzCash, Easypaisa, Cards",,3-Year Profit,"$94,500"
+,,,,3-Year NPV,"$62,770"
+Competitor,Type,Strength,Gap We Fill,3-Year ROI,3552.2%
+Sabaq.pk,EdTech,Academic curriculum,Practical life skills content,Break-Even,Month 12-18
+Seekho,EdTech,Skills courses,"Urdu-first, culturally relevant",Risk Level,Moderate
+YouTube Creators,Content,"Free, massive reach",Structured learning + community,,
+Facebook Groups,Community,Large engagement,Quality control + monetization,,
+Foreign Platforms,Global EdTech,Production quality,Local context + language,,
+3. TECHNICAL FEASIBILITY,,,,,
+Component,Technology/Tool,Status,Monthly Cost,,
+Website/CMS,WordPress / Custom,Live,$10-50,,
+Learning Management System,LearnDash / Teachable / Custom,In Development,$30-100,,
+Hosting & CDN,Cloudflare / DigitalOcean / AWS,Active,$20-50,,
+Email Marketing,Mailchimp / Brevo,Setup Phase,$0-30,,
+Payment Gateway,Stripe / JazzCash / Easypaisa,Integration Pending,2-3% per txn,,
+Analytics,Google Analytics / Mixpanel,Active,$0 ,,
+Video Hosting,YouTube / Vimeo / BunnyCDN,Active,$0-20,,
+Design Tools,Canva / Figma,Active,$0-15,,
+Social Media Management,Buffer / Native tools,Active,$0-15,,
+Future: Mobile App,React Native / Flutter,Planned Year 2,TBD,,
+Technical Requirement,Assessment,,,,
+Internet Infrastructure,✅ Adequate - 4G/broadband widely available,,,,
+Development Skills,✅ Available - Founder + freelance developers,,,,
+Content Production,✅ In-house capability established,,,,
+Scalability,"✅ Cloud-based, auto-scalable architecture",,,,
+"Security (SSL, Data)",✅ Standard protocols implementable,,,,
+Mobile Responsiveness,✅ Required and planned for all platforms,,,,
+Technical Risk Level,"🟢 LOW - Standard tech stack, proven solutions",,,,
+4. OPERATIONAL FEASIBILITY,,,,,
+Role,Responsibility,Current Status,Phase,,
+Founder/CEO,"Strategy, Content, Operations",Active,Phase 1,,
+Content Creator(s),"Writing, Video, Graphics",Founder + Freelance,Phase 1,,
+Web Developer,Platform development & maintenance,Freelance/Part-time,Phase 1-2,,
+Social Media Manager,"Community, engagement, growth",Founder initially,Phase 2,,
+Customer Support,"User queries, course support",Founder initially,Phase 2,,
+Marketing Lead,"Campaigns, partnerships, ads",TBH,Phase 3,,
+Video Editor,"Course videos, YouTube content",Freelance,Phase 2-3,,
+Operational Area,Requirement,Feasibility,,,
+Office Space,Work from home (remote-first),✅ Fully Feasible,,,
+Equipment,"Laptop, camera, mic, lighting",✅ Available/Low Cost,,,
+Content Production,"Weekly articles, monthly courses",✅ Established workflow,,,
+Customer Service,Email + WhatsApp support,✅ Manageable at scale,,,
+Quality Control,Review process for all content,✅ Founder-led initially,,,
+Partnerships,"Guest experts, sponsors, affiliates",✅ Network building,,,
+Operational Risk Level,"🟢 LOW - Lean, founder-led model",,,,
+5. FINANCIAL FEASIBILITY,,,,,
+5.1 Initial Investment & Startup Costs,,,,,
+Category,Estimated Cost (USD),Notes,,,
+Domain & Hosting (Year 1),$150,Premium domain + reliable hosting,,,
+Website Development,$500,"Theme, plugins, customization",,,
+LMS Setup,$300,LearnDash or similar,,,
+"Equipment (Camera, Mic, Lighting)",$400,One-time investment,,,
+Software Subscriptions (Year 1),$400,"Design, email, tools",,,
+Initial Marketing Budget,$300,Launch campaigns,,,
+Legal & Registration,$200,If incorporating,,,
+Contingency (15%),$338,Buffer for unexpected costs,,,
+TOTAL INITIAL INVESTMENT,"$2,588",,,,
+5.2 Revenue Projections (3-Year Summary),,,,,
+Year,Revenue,Operating Costs,Gross Profit,Gross Margin %,
+Year 1,"$8,000","$3,500","$4,500",56.3%,
+Year 2,"$35,000","$12,000","$23,000",65.7%,
+Year 3,"$95,000","$28,000","$67,000",70.5%,
+3-Year Total,"$138,000","$43,500","$94,500",68.5%,
+5.3 Revenue Streams Breakdown,,,,,
+Revenue Stream,Year 1,Year 2,Year 3,,
+Online Courses,"$3,000","$15,000","$40,000",,
+Memberships/Subscriptions,"$2,000","$10,000","$25,000",,
+Sponsorships & Ads,"$1,500","$5,000","$15,000",,
+Consulting/Workshops,"$1,000","$3,000","$10,000",,
+Digital Products/Reports,$500,"$2,000","$5,000",,
+TOTAL,"$8,000","$35,000","$95,000",,
+5.4 Key Financial Metrics & Ratios,,,,,
+Metric,Value,Assessment,,,
+Initial Investment,"$2,588",Low capital requirement,,,
+Break-Even Point,Month 12-18,Conservative estimate,,,
+Payback Period,0.6,Years (approx),,,
+Year 1 ROI,73.9%,First year return,,,
+3-Year ROI,3552.2%,Cumulative return,,,
+Discount Rate,15.0%,Pakistan risk-adjusted,,,
+"NPV (3-Year, 15%)","$62,770",Net Present Value,,,
+Gross Margin (Avg),64.2%,Healthy for digital,,,
+Revenue CAGR,244.6%,Compound growth rate,,,
+"📊 FINANCIAL FEASIBILITY: ✅ HIGHLY VIABLE - Low investment, high margin, multiple revenue streams",,,,,
+6. LEGAL & REGULATORY COMPLIANCE,,,,,
+Requirement,Status,Action Needed,Timeline,,
+Business Registration (SECP/NTN),Pending,Register as Sole Prop or Pvt Ltd,Before Month 6,,
+FBR Tax Registration,Pending,Obtain NTN for invoicing,Before revenue,,
+PSEB Registration,Optional,For IT exports/incentives,Year 1,,
+PTA Compliance,Compliant,Standard website regulations,Ongoing,,
+PEMRA (If video content),Monitor,May need registration for streaming,If scaling video,,
+Copyright & IP Protection,Ongoing,Register trademarks if needed,As content grows,,
+Data Privacy (PECA),Compliant,"Privacy policy, user consent",Live,,
+Payment Gateway Compliance,In Progress,KYC for Stripe/local gateways,Before launch,,
+Terms of Service,Draft Ready,Legal review recommended,Before paid launch,,
+International Compliance (GDPR),Aware,If targeting EU users,If expanding,,
+"⚖️ LEGAL RISK LEVEL: 🟡 MEDIUM - Standard compliance requirements, no major barriers",,,,,
+7. RISK ASSESSMENT,,,,,
+Risk Category,Risk Description,Probability,Impact,Mitigation Strategy,
+Market Risk,Low initial adoption/traction,Medium,High,Quality content + SEO + community building,
+Competition Risk,Larger players enter market,Medium,Medium,Niche focus + authentic voice + first-mover,
+Revenue Risk,Slower monetization than projected,Medium,Medium,Multiple revenue streams + bootstrap model,
+Technical Risk,Platform issues or downtime,Low,Medium,Reliable hosting + backups + monitoring,
+Founder Risk,Single point of failure,Medium,High,Document processes + build team gradually,
+Currency Risk,PKR depreciation affects costs,High,Low,USD revenue streams + local cost structure,
+Regulatory Risk,New internet/content regulations,Low,Medium,Stay compliant + monitor policy changes,
+Content Risk,Plagiarism or quality issues,Low,Medium,Original content + review process,
+Payment Risk,Gateway issues in Pakistan,Medium,Medium,Multiple payment options + manual backup,
+Economic Risk,Recession reduces spending,Medium,Medium,Affordable pricing + free content funnel,
+🎯 OVERALL RISK LEVEL: 🟡 MODERATE - Manageable risks with proper mitigation strategies in place,,,,,
+8. SENSITIVITY ANALYSIS,,,,,
+Scenario,Revenue Adj.,Year 3 Revenue,Year 3 Profit,3-Year NPV,
+Pessimistic (-30%),-30%,"$66,500","$38,500","$43,163",
+Conservative (-15%),-15%,"$80,750","$52,750","$52,967",
+Base Case,0%,"$95,000","$67,000","$62,770",
+Optimistic (+20%),20%,"$114,000","$86,000","$75,842",
+Aggressive (+50%),50%,"$142,500","$114,500","$95,449",
+Break-Even Sensitivity,,,,,
+Variable,Change,Impact on Break-Even,,,
+Revenue +20%,Faster growth,Break-even Month 10-12,,,
+Revenue -20%,Slower growth,Break-even Month 18-24,,,
+Costs +25%,Higher expenses,Break-even Month 15-18,,,
+Costs -25%,Leaner operation,Break-even Month 9-12,,,
+Price Increase +15%,Premium positioning,Break-even Month 10-14,,,
+9. SWOT ANALYSIS,,,,,
+STRENGTHS 💪,WEAKNESSES ⚠️,,,,
+• Unique Urdu-first positioning,• Single founder dependency,,,,
+• Low capital requirement,• Limited initial brand recognition,,,,
+• Multiple revenue streams,• Resource constraints for scaling,,,,
+"• Authentic, relatable content",• Payment gateway challenges in PK,,,,
+• Founder domain expertise,• Competition from free content,,,,
+"• Agile, quick to adapt",• No physical presence/office,,,,
+OPPORTUNITIES 🚀,THREATS ⚡,,,,
+• Growing internet penetration in Pakistan,• Established competitors entering Urdu space,,,,
+• Post-COVID digital adoption surge,• Economic instability affecting spending,,,,
+• Underserved Urdu content market,• Regulatory changes/internet restrictions,,,,
+• Corporate training market,• Currency devaluation,,,,
+• Diaspora audience (global Urdu speakers),• Content piracy,,,,
+• Government digital Pakistan initiatives,• Platform dependency (social media algorithms),,,,
+10. IMPLEMENTATION TIMELINE,,,,,
+Phase,Timeline,Key Milestones,Investment,Success Metrics,
+Phase 1: Foundation,Month 1-3,"Website live, initial content, social presence","$800-1,000","100+ articles, 1K followers",
+Phase 2: Growth,Month 4-6,"First course launch, email list, partnerships",$500-700,"First revenue, 5K email subs",
+Phase 3: Monetization,Month 7-12,"Multiple courses, memberships, sponsorships","$700-1,000","$8K revenue, 10K audience",
+Phase 4: Scale,Year 2,"Team expansion, more products, B2B","$3,000-5,000","$35K revenue, 50K audience",
+Phase 5: Expansion,Year 3,"Mobile app, new verticals, partnerships","$8,000-12,000","$95K revenue, 150K audience",
+"📅 Detailed roadmap available in 'Roadmap' sheet → See milestones, dependencies, and Gantt timeline",,,,,
+11. FUNDING ASK & INVESTOR PROPOSITION,,,,,
+Funding Metric,Amount,Notes,,,
+Initial Bootstrap Investment,"$2,588",Founder-funded,,,
+Seed Funding (Optional),"$10,000 - $25,000",For accelerated growth,,,
+Use of Funds - Content,40%,"Course production, writers",,,
+Use of Funds - Marketing,30%,"Ads, influencers, campaigns",,,
+Use of Funds - Tech,20%,"Platform development, tools",,,
+Use of Funds - Operations,10%,"Legal, admin, contingency",,,
+Expected 3-Year Revenue,"$138,000",Cumulative,,,
+Expected 3-Year Profit,"$94,500",Cumulative,,,
+3-Year NPV,"$62,770",At 15% discount rate,,,
+Projected ROI (3-Year),3552.2%,On initial investment,,,
+Exit Potential,Acquisition / Partnership,EdTech consolidation trend,,,
+💰 INVESTOR VALUE PROPOSITION,,,,,
+"✅ Low entry cost, high margin digital business model",,,,,
+✅ Underserved market with 220M+ Urdu speakers globally,,,,,
+✅ Multiple revenue streams reduce concentration risk,,,,,
+✅ Scalable content platform with minimal marginal costs,,,,,
+✅ Aligned with Pakistan's digital transformation agenda,,,,,
+✅ Experienced founder with domain expertise,,,,,
+12. FEASIBILITY VERDICT & RECOMMENDATION,,,,,
+Feasibility Area,Assessment,Status,,,
+Market Feasibility,"Large underserved market, growing digital adoption",✅ VIABLE,,,
+Technical Feasibility,"Standard tech stack, proven solutions",✅ VIABLE,,,
+Operational Feasibility,"Lean model, founder-led initially",✅ VIABLE,,,
+Financial Feasibility,"Low investment, high margins, positive NPV",✅ HIGHLY VIABLE,,,
+Legal Feasibility,"Standard compliance, no major barriers",✅ VIABLE,,,
+Risk Assessment,Manageable risks with proper mitigation,🟡 MODERATE RISK,,,
+"🎯 OVERALL VERDICT: PROJECT IS FEASIBLE
+
+Recommendation: PROCEED with Phase 1 implementation.
+The project demonstrates strong viability across all assessment criteria with manageable risks.",,,,,
+Prepared By:,Reviewed By:,Approved By:,,,
+[Founder Name],[Advisor/Mentor],[Investor/Partner],,,
+Date: ____________,Date: ____________,Date: ____________,,,
+APPENDIX: CROSS-REFERENCES TO OTHER SHEETS,,,,,
+Reference,Sheet Name,Description,,,
+📊 Detailed Assumptions,Assumptions,All input parameters and variables,,,
+💰 Revenue Model Details,Revenue_Model,Monthly revenue breakdown by stream,,,
+📈 36-Month P&L,PL_36M,Detailed profit & loss statement,,,
+📉 Dashboard & KPIs,Dashboard,Visual summary and key metrics,,,
+📅 Project Roadmap,Roadmap,"Milestones, timeline, Gantt chart",,,
+⚠️ Risk Register,Risk_Register,Detailed risk tracking,,,
+👥 Resource Planning,Resource_Register,Team and resource allocation,,,
+🌍 Market Demographics,Demographics_PowerMap,Target market data,,,
+📊 Trends & Insights,Trends_Insights,Industry analysis,,,
+⚖️ Compliance Notes,Compliance_Notes,Legal and regulatory details,,,
+
+=== Sheet: Assumptions ===
+⚙️ Masla Yeh Hai — Assumptions (All figures in PKR),,,,,,
+Category,Input,Value,Unit,Notes,Color Rule,Source / Basis
+Audience,Starting email list,-,subscribers,Launch from zero; social-first start,Input,Internal plan
+Audience,Monthly social audience growth,"1,500",followers,"Average across 36 months, net of churn",Input,Internal scenario
+Audience,Email capture rate from web/social,3.5%,%,% of monthly engaged visitors/followers,Input,Internal scenario
+Monetization,Pilot course price,"7,000",PKR,"Founding cohort / low-ticket digital course (MAX CAP: PKR 7,000)",Input,Internal scenario
+Monetization,Pilot course conversion from email base,0,%,Monthly conversion once launched,Input,Internal scenario
+Monetization,Membership price,"3,300",PKR/mo,Community / newsletter paid tier from Month 10,Input,Internal scenario
+Monetization,Membership conversion from email base,0,%,Monthly recurring subscribers,Input,Internal scenario
+Monetization,Sponsor package average,"210,000",PKR,Brand partnership / sponsor campaign average,Input,Internal scenario
+Monetization,Sponsor deals per month from Month 12,1,count,Can scale over time,Input,Internal scenario
+Costs,Software stack,"22,500",PKR/mo,"WP hosting, design tools, email, analytics, PM tools",Input,Internal scenario
+Costs,Contract design/editing,"52,500",PKR/mo,Part-time contractor support (local rates),Input,Internal scenario
+Costs,Paid growth / promotion,"37,500",PKR/mo,Social media ads & promotion budget,Input,Internal scenario
+Costs,Research / survey tools,"12,000",PKR/mo,"Forms, incentives, misc. research",Input,Internal scenario
+Costs,Founder draw (from Month 7),"150,000",PKR/mo,Founder stipend once revenue begins (Month 7+),Input,Internal scenario
+💹 INFLATION & ECONOMIC ASSUMPTIONS (SBP/PBS Data Apr 2026),,,,,,
+Category,Indicator,Value,Unit,Notes,Source,Applied
+Macro,CPI Inflation (Current),7.3,%,Mar 2026 YoY,PBS/SBP,Yes
+Macro,CPI Forecast Y2,5.5,%,SBP Projection,SBP Report,Yes
+Macro,CPI Forecast Y3,4.7,%,SBP Projection,Econometric Model,Yes
+FX,PKR/USD Current,278,PKR,Interbank Rate,SBP,Yes
+FX,PKR/USD Forecast Y3,290,PKR,Market Consensus,Analyst Est.,Budget
+Digital,Internet Users PK,116,Million,Jan 2025 Data,DataReportal,TAM
+Digital,Social Media Users PK,66.9,Million,Jan 2025 Data,DataReportal,TAM
+📋 IAS/IFRS ACCOUNTING STANDARDS APPLIED,,,,,,
+Standard,Title,Application,Model Section,Key Principle,Compliance,Notes
+IFRS 15,Revenue from Contracts,Course/Membership/Sponsor,Revenue_Model,5-Step Model,Full,Point-in-time & Over-time
+IFRS 16,Leases,Software Subscriptions,Cost Structure,Right-of-Use Asset,Full,Low-value exemption
+IAS 1,Financial Statement Presentation,All Statements,P&L_36M,Fair Presentation,Full,Accrual Basis
+IAS 8,Accounting Policies,Estimates & Judgments,Assumptions,Consistency,Full,Changes disclosed
+IAS 37,Provisions & Contingencies,Liabilities,Balance Sheet,Best Estimate,Full,Present obligation
+IFRS 9,Financial Instruments,Receivables,Working Capital,Expected Loss,Full,Simplified approach
+IAS 36,Impairment,Asset Review,Annual Review,Recoverable Amount,Planned,If indicators exist
+IAS 38,Intangible Assets,Content/IP,Development,Future Benefit,Partial,Expensed per IAS 38.57
+IFRS 13,Fair Value Measurement,Valuations,Exit Scenarios,Market Participant,Applied,Level 3 inputs
+📊 INDUSTRY BENCHMARKS (Creator Economy 2025-26),,,,,,
+Category,Metric,P25,Median,P75,Our Assumption,Positioning
+Conversion,Email Capture Rate,2.00%,3.50%,6.00%,3.50%,Median
+Conversion,Course Conversion,1.00%,2.50%,5.00%,1.50%,Conservative
+Conversion,Membership Conversion,0.30%,0.80%,1.50%,0.80%,Median
+Growth,Monthly Audience Growth,800,"1,500","3,000","1,500",Median
+Growth,Email List Growth Rate,5%,8%,15%,8%,Median
+Pricing,Course Price (PKR equiv),"8,000","15,000","35,000","14,625",Below Median
+Pricing,Membership Price (PKR/mo),"1,800","3,500","8,000","3,300",Below Median
+Pricing,Sponsor Deal Size (PKR),"150,000","250,000","500,000","210,000",Conservative
+Retention,Course Completion Rate,45%,65%,85%,70%,Above Median
+Retention,Membership Churn (Monthly),10%,7%,4%,6%,Above Median
+Efficiency,LTV:CAC Ratio,2.5x,4.0x,7.0x,5.8x,Above Median
+Efficiency,Payback Period (months),18,10,5,8,Top Quartile
+
+=== Sheet: Revenue_Model ===
+📈 Revenue and Audience Driver Model (All figures in PKR),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Driver,May-26,Jun-26,Jul-26,Aug-26,Sep-26,Oct-26,Nov-26,Dec-26,Jan-27,Feb-27,Mar-27,Apr-27,May-27,Jun-27,Jul-27,Aug-27,Sep-27,Oct-27,Nov-27,Dec-27,Jan-28,Feb-28,Mar-28,Apr-28,May-28,Jun-28,Jul-28,Aug-28,Sep-28,Oct-28,Nov-28,Dec-28,Jan-29,Feb-29,Mar-29,Apr-29
+Starting social audience,-,"1,500","3,000","4,500","6,000","7,500","9,000","10,500","12,000","13,500","15,000","16,500","18,000","19,500","21,000","22,500","24,000","25,500","27,000","28,500","30,000","31,500","33,000","34,500","36,000","37,500","39,000","40,500","42,000","43,500","45,000","46,500","48,000","49,500","51,000","52,500"
+Net new social followers,"1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500","1,500"
+Ending social audience,"1,500","3,000","4,500","6,000","7,500","9,000","10,500","12,000","13,500","15,000","16,500","18,000","19,500","21,000","22,500","24,000","25,500","27,000","28,500","30,000","31,500","33,000","34,500","36,000","37,500","39,000","40,500","42,000","43,500","45,000","46,500","48,000","49,500","51,000","52,500","54,000"
+Email capture rate,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%,3.5%
+New email subscribers,53,105,158,210,263,315,368,420,473,525,578,630,683,735,788,840,893,945,998,"1,050","1,103","1,155","1,208","1,260","1,313","1,365","1,418","1,470","1,523","1,575","1,628","1,680","1,733","1,785","1,838","1,890"
+Ending email base,53,158,315,525,788,"1,103","1,470","1,890","2,363","2,888","3,465","4,095","4,778","5,513","6,300","7,140","8,033","8,978","9,975","11,025","12,128","13,283","14,490","15,750","17,063","18,428","19,845","21,315","22,838","24,413","26,040","27,720","29,453","31,238","33,075","34,965"
+Course live?,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+Course price,"9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR","9,750 PKR"
+Course conversion,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%,1.5%
+Course buyers,-,-,-,4,6,9,12,16,19,24,29,34,39,45,52,59,66,74,82,91,100,109,119,130,140,152,163,175,188,201,214,228,242,257,272,288
+
+=== Sheet: PL_36M ===
+💰 36-Month Operating P&L (All figures in PKR),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+All figures in Pakistani Rupees. Negative numbers shown in red parentheses.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Line item,May-26,Jun-26,Jul-26,Aug-26,Sep-26,Oct-26,Nov-26,Dec-26,Jan-27,Feb-27,Mar-27,Apr-27,May-27,Jun-27,Jul-27,Aug-27,Sep-27,Oct-27,Nov-27,Dec-27,Jan-28,Feb-28,Mar-28,Apr-28,May-28,Jun-28,Jul-28,Aug-28,Sep-28,Oct-28,Nov-28,Dec-28,Jan-29,Feb-29,Mar-29,Apr-29
+Total revenue,PKR  0,PKR  0,PKR  0,"PKR  39,000","PKR  58,500","PKR  87,750","PKR  117,000","PKR  156,000","PKR  185,250","PKR  256,000","PKR  309,150","PKR  502,300","PKR  555,450","PKR  620,550","PKR  695,400","PKR  768,050","PKR  845,100","PKR  929,700","PKR  1,014,300","PKR  1,110,850","PKR  1,207,400","PKR  1,303,950","PKR  1,410,250","PKR  1,526,300","PKR  1,774,800","PKR  1,900,600","PKR  2,018,850","PKR  2,146,850","PKR  2,284,600","PKR  2,424,550","PKR  2,562,300","PKR  2,712,000","PKR  2,861,700","PKR  3,021,150","PKR  3,180,600","PKR  3,492,000"
+Software & Tools,"PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000","PKR  15,000"
+Contract Design/Editing,"PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000","PKR  35,000"
+Paid Growth & Promotion,"PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000","PKR  25,000"
+Research & Survey Tools,"PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000","PKR  8,000"
+Founder Draw,PKR  0,PKR  0,PKR  0,PKR  0,PKR  0,PKR  0,"PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000","PKR  100,000"
+Total operating costs,"PKR  83,000","PKR  83,000","PKR  83,000","PKR  83,000","PKR  83,000","PKR  83,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000","PKR  183,000"
+Operating profit / (loss),"(PKR  83,000)","(PKR  83,000)","(PKR  83,000)","(PKR  44,000)","(PKR  24,500)","PKR  4,750","(PKR  66,000)","(PKR  27,000)","PKR  2,250","PKR  73,000","PKR  126,150","PKR  319,300","PKR  372,450","PKR  437,550","PKR  512,400","PKR  585,050","PKR  662,100","PKR  746,700","PKR  831,300","PKR  927,850","PKR  1,024,400","PKR  1,120,950","PKR  1,227,250","PKR  1,343,300","PKR  1,591,800","PKR  1,717,600","PKR  1,835,850","PKR  1,963,850","PKR  2,101,600","PKR  2,241,550","PKR  2,379,300","PKR  2,529,000","PKR  2,678,700","PKR  2,838,150","PKR  2,997,600","PKR  3,309,000"
+Cash balance (no financing),"(PKR  83,000)","(PKR  166,000)","(PKR  249,000)","(PKR  293,000)","(PKR  317,500)","(PKR  312,750)","(PKR  378,750)","(PKR  405,750)","(PKR  403,500)","(PKR  330,500)","(PKR  204,350)","PKR  114,950","PKR  487,400","PKR  924,950","PKR  1,437,350","PKR  2,022,400","PKR  2,684,500","PKR  3,431,200","PKR  4,262,500","PKR  5,190,350","PKR  6,214,750","PKR  7,335,700","PKR  8,562,950","PKR  9,906,250","PKR  11,498,050","PKR  13,215,650","PKR  15,051,500","PKR  17,015,350","PKR  19,116,950","PKR  21,358,500","PKR  23,737,800","PKR  26,266,800","PKR  28,945,500","PKR  31,783,650","PKR  34,781,250","PKR  38,090,250"
+Month,M1,M2,M3,M4,M5,M6,M7,M8,M9,M10,M11,M12,,,,,,,,,,,,,,,,,,,,,,,,
+Op Profit,"(PKR  83,000)","(PKR  83,000)","(PKR  83,000)","(PKR  44,000)","(PKR  24,500)","PKR  4,750","(PKR  66,000)","(PKR  27,000)","PKR  2,250","PKR  73,000","PKR  126,150","PKR  319,300",,,,,,,,,,,,,,,,,,,,,,,,
+Cash Balance,"(PKR  83,000)","(PKR  166,000)","(PKR  249,000)","(PKR  293,000)","(PKR  317,500)","(PKR  312,750)","(PKR  378,750)","(PKR  405,750)","(PKR  403,500)","(PKR  330,500)","(PKR  204,350)","PKR  114,950",,,,,,,,,,,,,,,,,,,,,,,,
+📈 OPERATING PERFORMANCE TREND,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+
+=== Sheet: Dashboard ===
+📊 Executive Dashboard — Masla Yeh Hai (All figures in PKR),,,,,,,,,,,,
+Year 1 Revenue,,,,Year 1 Op Profit,,,,Month 12 Email Base,,,,
+"PKR 1,710,950",,,,"PKR 714,950",,,,"4,095",,,,
+Month 12 Social Audience,,,,Year 2 Revenue,,,,Year 3 Revenue,,,,
+"18,000",,,,"PKR 11,987,300",,,,"PKR 30,380,000",,,,
+Strategic interpretation,,,,,,,Quarter,Revenue (PKR),,,,
+1. Audience compounds before monetization becomes meaningful.,,,,,,,Q1 (Y1),PKR  0,,,,
+2. First pilot course is the key proof-of-demand milestone.,,,,,,,Q2 (Y1),"PKR  185,250",,,,
+3. Membership and sponsorship should scale only after trust is visible.,,,,,,,Q3 (Y1),"PKR  458,250",,,,
+,,,,,,,Q4 (Y1),"PKR  1,067,450",,,,
+,,,,,,,Q1 (Y2),"PKR  1,871,400",,,,
+,,,,,,,Q2 (Y2),"PKR  2,542,850",,,,
+,,,,,,,Q3 (Y2),"PKR  3,332,550",,,,
+,,,,,,,Q4 (Y2),"PKR  4,240,500",,,,
+,,,,,,,Q1 (Y3),"PKR  5,694,250",,,,
+,,,,,,,Q2 (Y3),"PKR  6,856,000",,,,
+,,,,,,,Q3 (Y3),"PKR  8,136,000",,,,
+,,,,,,,Q4 (Y3),"PKR  9,693,750",,,,
+📈 QUARTERLY REVENUE TREND,,,,,,,,,,,,
+
+=== Sheet: Roadmap ===
+🚀 90-Day Launch Roadmap,,,,,,
+Workstream,Days 1-30,Days 31-60,Days 61-90,Owner Seat,Success Marker,Notes
+Brand & Editorial,"Founding statement, bios, logo, content templates",Refine voice using audience signals,Codify style guide from best-performing content,Brand / Command,Brand recognition and repeatable content system,
+Website & Tech,"Launch V1 site, blog, email capture","Improve UX, add category pages",Prepare survey/report modules,Tech,Site live + functioning signup path,
+Growth & Social,Daily publishing rhythm,Add YouTube and stronger cross-posting,Test partnerships and referral loops,Media,Consistent reach growth and saves/shares,
+Research & BI,Design first survey and response schema,Publish first dashboard/report,Create recurring insights cadence,Command / Research,Data-backed authority begins,
+Monetization,Outline pilot course offer,Test waitlist and pre-sell messaging,Run first paid cohort,Command,First paid conversions,
+Legal & Finance,"Company formed, banking/tax next",Basic bookkeeping and contracts,Sponsorship package and operating rhythm,Finance / Legal,Compliance hygiene,
+
+=== Sheet: Risk_Register ===
+⚠️ Risk Register,,,,,
+Risk,Type,Severity,Mitigation,Owner Seat,Status
+Platform dependency,Growth,High,Build email list and site traffic; diversify channels,Command / Media,Open
+Founder bandwidth,Operations,High,"Use DOS, templates, contractor support, role seats",Founder / Command,Open
+Low conversion to first course,Commercial,Medium,Validate pain point with waitlist and surveys first,Command,Open
+Legal/reputational complaint,Legal,Medium,"Avoid allegations, keep claims evidence-based",Legal / Founder,Open
+Quality drift as scale increases,Brand,Medium,"Use style guide, editorial review, KPI checks",Brand / Command,Open
+
+=== Sheet: Resource_Register ===
+🧰 Resource Register,,,,,
+Resource,Category,Current state,Needed next,Owner,Note
+WordPress site,System,Purchased and live in setup,Theme customization + content publish,Tech,Use Codex/GitHub path
+ClickUp PMO,System,Active,Role-seat assignment + dashboards,Command,WBS already built
+Legal entity,Compliance,SECP Pvt Ltd registered,"Banking, tax, controls",Legal / Finance,Pakistan setup in progress
+Newsletter stack,Growth,Not fully active,Lead capture + sequence,Media / Tech,Critical for owned audience
+Pilot course outline,Product,Concept ready,Offer design + pre-sell page,Command,First monetization proof
+
+=== Sheet: Demographics_PowerMap ===
+🌍 Target Audience Demographics — Masla Yeh Hai (Power Map Ready Data),,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Geographic hierarchy: Local Pakistani → District → Province → National → India → South Asia → Diaspora → Global,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,📊 MARKET PENETRATION ANALYSIS,,,,,,,,,,,,,,,Market Tier,Target (M)
+Level,Region,Country,State/Province,City/District,Population (M),Internet (M),Social Media (M),Internet %,Mobile %,Median Age,Target Audience,,Market Segment,Digital Penetration,Social Penetration,Market Score,Priority,,Region,Target Audience (K),Internet %,,,,,,,Pakistan Core,2.5
+1-Local,South Asia,Pakistan,Punjab,Lahore District Villages,2.5,0.9,0.4,36.0,60.0,21,"15,000",,Karachi Metro,58%,31%,HIGH,Tier 1,,Punjab,1100,45.7,,,,,,,India Expansion,18.2
+1-Local,South Asia,Pakistan,Punjab,Rawalpindi Villages,1.8,0.7,0.4,39.0,62.0,22,"12,000",,Lahore Metro,50%,27%,HIGH,Tier 1,,Sindh,520,51,,,,,,,South Asia Other,2.4
+1-Local,South Asia,Pakistan,Sindh,Karachi Outskirts,3.2,1.4,0.7,44.0,65.0,23,"20,000",,Islamabad/Rawalpindi,68%,43%,HIGH,Tier 1,,KPK,280,42.5,,,,,,,Gulf Diaspora,3.6
+1-Local,South Asia,Pakistan,KPK,Peshawar District,2.1,0.8,0.4,36.0,58.0,20,"10,000",,Punjab Tier-2 Cities,41%,22%,MEDIUM,Tier 2,,Balochistan,55,28,,,,,,,Western Diaspora,4.5
+1-Local,South Asia,Pakistan,Balochistan,Quetta District,1.2,0.4,0.2,29.0,50.0,19,"5,000",,Sindh Tier-2 Cities,44%,25%,MEDIUM,Tier 2,,ICT,35,68,,,,,,,Total,31.2
+2-District,South Asia,Pakistan,Punjab,Lahore,13.0,6.5,3.5,50.0,75.0,22,"85,000",,KPK Urban,36%,18%,MEDIUM,Tier 3,,India,18200,58,,,,,,,,
+2-District,South Asia,Pakistan,Punjab,Faisalabad,7.8,3.2,1.5,41.0,68.0,21,"45,000",,Gulf Diaspora,99%,88%,PREMIUM,Tier 1,,Gulf,3600,99,,,,,,,,
+2-District,South Asia,Pakistan,Punjab,Rawalpindi,5.4,2.8,1.4,52.0,72.0,23,"40,000",,Western Diaspora,98%,85%,PREMIUM,Tier 1,,West,4500,98,,,,,,,,
+2-District,South Asia,Pakistan,Punjab,Multan,4.7,1.9,0.9,40.0,65.0,21,"28,000",,,,,,,,,,,,,,,,,,
+2-District,South Asia,Pakistan,Sindh,Karachi,16.5,9.5,5.2,58.0,78.0,24,"150,000",,📋 IAS/IFRS COMPLIANCE STANDARDS,,,,,,,,,,,,,,,,
+2-District,South Asia,Pakistan,Sindh,Hyderabad,3.4,1.5,0.7,44.0,66.0,22,"22,000",,Standard,Description,Application,Status,Ref,,,,,,,,,,,,
+2-District,South Asia,Pakistan,KPK,Peshawar,4.2,1.8,0.9,43.0,64.0,21,"25,000",,IFRS 15,,Course/Membership Sales,Applied,5-Step Model,,,,,,,,,,,,
+2-District,South Asia,Pakistan,ICT,Islamabad,2.2,1.5,1.0,68.0,85.0,27,"35,000",,IFRS 16,Leases,Software Subscriptions,Applied,Right-of-Use,,,,,,,,,,,,
+3-Province,South Asia,Pakistan,Punjab,All Punjab,127.0,58.0,32.0,45.7,72.0,21,"1,100,000",,IAS 1,Financial Presentation,P&L/Balance Sheet,Applied,Fair Presentation,,,,,,,,,,,,
+3-Province,South Asia,Pakistan,Sindh,All Sindh,55.0,28.0,16.0,51.0,73.0,23,"520,000",,IAS 8,Accounting Policies,Estimation Methods,Applied,Consistency,,,,,,,,,,,,
+3-Province,South Asia,Pakistan,KPK,All KPK,40.0,17.0,9.0,42.5,65.0,20,"280,000",,IAS 18,Revenue (Legacy),Sponsor Revenue,Superseded,Per IFRS 15,,,,,,,,,,,,
+3-Province,South Asia,Pakistan,Balochistan,All Balochistan,15.0,4.2,1.8,28.0,48.0,19,"55,000",,IAS 37,Provisions,Contingencies,Applied,Recognition Criteria,,,,,,,,,,,,
+3-Province,South Asia,Pakistan,ICT,Islamabad Capital,2.2,1.5,1.0,68.0,85.0,27,"35,000",,IFRS 9,Financial Instruments,Receivables/Payables,Applied,Expected Loss,,,,,,,,,,,,
+4-National,South Asia,Pakistan,All Provinces,Pakistan Total,253.0,116.0,66.9,45.7,75.0,21,"2,500,000",,,,,,,,,,,,,,,,,,
+5-India,South Asia,India,Uttar Pradesh,All UP,240.0,95.0,55.0,40.0,65.0,23,"1,650,000",,📈 INDUSTRY BENCHMARKS (Creator Economy 2025-26),,,,,,,,,,,,,,,,
+5-India,South Asia,India,Bihar,All Bihar,128.0,42.0,22.0,33.0,55.0,21,"660,000",,Metric,Industry Avg,Top Quartile,Our Target,Variance,,,,,,,,,,,,
+5-India,South Asia,India,Maharashtra,All Maharashtra,130.0,72.0,48.0,55.0,75.0,28,"1,440,000",,Email Conversion Rate,2.50%,5.00%,3.00%,20%,,,,,,,,,,,,
+5-India,South Asia,India,Delhi NCR,Delhi Metro,32.0,24.0,18.0,75.0,92.0,29,"540,000",,Course Completion Rate,65%,85%,75%,15%,,,,,,,,,,,,
+5-India,South Asia,India,MP,All MP,90.0,38.0,20.0,42.0,62.0,23,"600,000",,Membership Churn (Monthly),,,,,,,,,,,,,,,,
+5-India,South Asia,India,Rajasthan,All Rajasthan,82.0,35.0,18.0,43.0,63.0,24,"540,000",,LTV:CAC Ratio,3:01,5:01,4:01,33%,,,,,,,,,,,,
+5-India,South Asia,India,Gujarat,All Gujarat,72.0,42.0,26.0,58.0,78.0,27,"780,000",,Revenue per Subscriber,PKR 850,"PKR 1,500","PKR 1,100",29%,,,,,,,,,,,,
+5-India,South Asia,India,All States,India Total,"1,460.0",850.0,520.0,58.0,80.0,29,"18,200,000",,Social Engagement Rate,3.50%,7.00%,5.00%,43%,,,,,,,,,,,,
+6-SouthAsia,South Asia,Bangladesh,All Divisions,Bangladesh Total,175.0,75.0,45.0,43.0,70.0,27,"1,350,000",,Email Open Rate,22%,35%,28%,27%,,Province,Population (M),Internet (M),Social (M),,,,,,,
+6-SouthAsia,South Asia,Sri Lanka,All Provinces,Sri Lanka Total,23.2,12.4,8.2,53.6,127.0,33,"246,000",,Sponsor Fill Rate,60%,85%,70%,17%,,Punjab,127,58,32,,,,,,,
+6-SouthAsia,South Asia,Nepal,All Zones,Nepal Total,30.5,17.0,9.0,56.0,140.0,25,"270,000",,Course NPS,45,70,60,33%,,Sindh,55,28,16,,,,,,,
+7-Diaspora,Middle East,UAE,Dubai/Abu Dhabi,Pakistani Diaspora,1.6,1.5,1.2,99.0,180.0,32,"360,000",,Content Velocity (posts/wk),5,12,7,40%,,KPK,40,17,9,,,,,,,
+7-Diaspora,Middle East,Saudi Arabia,Riyadh/Jeddah,Pakistani Diaspora,1.8,1.7,1.3,97.0,125.0,31,"390,000",,,,,,,,Balochistan,15,4.2,1.8,,,,,,,
+7-Diaspora,Middle East,UAE,Dubai/Abu Dhabi,Indian Diaspora,3.6,3.4,2.8,99.0,180.0,33,"840,000",,💹 PAKISTAN ECONOMIC INDICATORS (Apr 2026),,,,,,ICT,2.2,1.5,0.95,,,,,,,
+7-Diaspora,Middle East,Saudi Arabia,Riyadh/Jeddah,Indian Diaspora,2.5,2.3,1.7,97.0,125.0,32,"510,000",,Indicator,Current,Forecast Y2,Forecast Y3,Source,,Total PK,253,116,66.9,,,,,,,
+7-Diaspora,Middle East,Kuwait,Kuwait City,Pak-Ind Diaspora,1.3,1.2,0.9,98.0,160.0,33,"270,000",,CPI Inflation (YoY),7.30%,5.50%,4.70%,SBP/PBS,,,,,,,,,,,,
+7-Diaspora,Middle East,Qatar,Doha,Pak-Ind Diaspora,1.1,1.0,0.8,99.0,145.0,32,"240,000",,Policy Rate,12.00%,10.00%,8.50%,SBP Forecast,,,,,,,,,,,,
+7-Diaspora,Middle East,Bahrain,Manama,Pak-Ind Diaspora,0.5,0.4,0.3,98.0,150.0,31,"96,000",,PKR/USD Rate,278,285,290,Market Est.,,,,,,,,,,,,
+7-Diaspora,Middle East,Oman,Muscat,Pak-Ind Diaspora,0.9,0.9,0.6,95.0,140.0,30,"186,000",,Internet Penetration,45.70%,48%,52%,DataReportal,,,,,,,,,,,,
+8-Global,North America,USA,NY/NJ/CA/TX,Pakistani-American,0.7,0.7,0.5,99.0,130.0,35,"156,000",,Social Media Users,66.9M,75M,85M,DataReportal,,,,,,,,,,,,
+8-Global,North America,USA,NY/NJ/CA/TX,Indian-American,5.4,5.2,4.3,99.0,130.0,35,"1,290,000",,Mobile Connections,190M,195M,200M,GSMA,,,,,,,,,,,,
+8-Global,North America,Canada,Toronto/Vancouver,Pakistani-Canadian,0.3,0.3,0.2,98.0,125.0,34,"69,000",,,,,,,,,,,,,,,,,,
+8-Global,North America,Canada,Toronto/Vancouver,Indian-Canadian,2.9,2.8,2.3,98.0,125.0,34,"690,000",,,,,,,,,,,,,,,,,,
+8-Global,Europe,UK,London/Birmingham,British Pakistani,1.7,1.6,1.4,98.0,118.0,33,"405,000",,,,,,,,,,,,,,,,,,
+8-Global,Europe,UK,London/Birmingham,British Indian,1.9,1.8,1.5,98.0,118.0,33,"450,000",,,,,,,,,,,,,,,,,,
+8-Global,Europe,Germany,Frankfurt/Berlin,Pak-Ind Diaspora,0.4,0.4,0.3,96.0,115.0,34,"84,000",,,,,,,,,,,,,,,,,,
+8-Global,Europe,Italy,Milan/Rome,Pakistani Diaspora,0.2,0.2,0.1,95.0,110.0,33,"33,000",,,,,,,,,,,,,,,,,,
+8-Global,Europe,Spain,Barcelona/Madrid,Pakistani Diaspora,0.1,0.1,0.1,94.0,108.0,32,"24,000",,,,,,,,,,,,,,,,,,
+8-Global,Europe,Norway,Oslo,Pakistani-Norwegian,0.0,0.0,0.0,98.0,115.0,31,"10,500",,,,,,,,,,,,,,,,,,
+8-Global,Oceania,Australia,Sydney/Melbourne,Pak-Ind Diaspora,1.1,1.1,0.9,97.0,120.0,33,"255,000",,,,,,,,,,,,,,,,,,
+8-Global,Oceania,New Zealand,Auckland,Pak-Ind Diaspora,0.3,0.3,0.2,96.0,115.0,32,"60,000",,,,,,,,,,,,,,,,,,
+9-World,Global,All Countries,All Regions,Pakistani Diaspora,10.0,8.5,6.2,85.0,120.0,32,"1,860,000",,,,,,,,,,,,,,,,,,
+9-World,Global,All Countries,All Regions,Indian Diaspora,35.4,30.0,22.0,85.0,118.0,33,"6,600,000",,,,,,,,,,,,,,,,,,
+9-World,Global,All Countries,All Regions,South Asia Total,"1,941.7","1,026.4",620.1,52.8,78.0,27,"18,866,000",,,,,,,,,,,,,,,,,,
+9-World,Global,All Countries,All Regions,TOTAL ADDRESSABLE,"2,050.0","1,120.0",690.0,54.6,80.0,27,"34,500,000",,,,,,,,,,,,,,,,,,
+📊 MARKET SIZING SUMMARY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+📈 MARKET VISUALIZATION CHARTS,,,,,Population,Internet,Social,,,,Target Est.,,,,,,,,,,,,,,,,,,
+Pakistan (Core),,,,,253.0,116.0,66.9,,,,"2,500,000",,,,,,,,,,,,,,,,,,
+India (Expansion),,,,,"1,460.0",850.0,520.0,,,,"18,200,000",,,,,,,,,,,,,,,,,,
+South Asia Other,,,,,228.7,110.0,70.0,,,,"2,400,000",,,,,,,,,,,,,,,,,,
+Gulf Diaspora,,,,,15.0,14.0,10.5,,,,"3,600,000",,,,,,,,,,,,,,,,,,
+Global West Diaspora,,,,,18.0,17.0,14.0,,,,"4,500,000",,,,,,,,,,,,,,,,,,
+TOTAL ADDRESSABLE MARKET,,,,,"1,975.0","1,107.0",681.0,,,,"31,200,000",,,,,,,,,,,,,,,,,,
+📝 DATA SOURCES & METHODOLOGY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Source,Data Type,Date,Reliability,,,,,,,,,,,,,,,,,,,,,,,,,,
+DataReportal,Digital Statistics,Jan-25,High,,,,,,,,,,,,,,,,,,,,,,,,,,
+SBP/PBS,Economic Indicators,Mar-26,Official,,,,,,,,,,,,,,,,,,,,,,,,,,
+GSMA Intelligence,Mobile Connections,Jan-25,High,,,,,,,,,,,,,,,,,,,,,,,,,,
+World Bank,Population Data,2024 Est.,Official,,,,,,,,,,,,,,,,,,,,,,,,,,
+Internal Analysis,Target Audience Est.,Apr-26,Model-based,,,,,,,,,,,,,,,,,,,,,,,,,,
+
+=== Sheet: Trends_Insights ===
+📉 Trends & Insights — Analytics Dashboard,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+📈 REVENUE GROWTH ANALYSIS,,,,,QUARTERLY REVENUE TREND,,,,📋 IFRS 15 REVENUE RECOGNITION FRAMEWORK,,,,,,📊 CHART DATA (Visual Story),,,,🗺️ MARKET HEAT MAP DATA,,,,,,📊 IAS 1 COMPLIANT REVENUE BRIDGE,,,,,,📈 36-MONTH FINANCIAL TRAJECTORY,,,
+Metric,Year 1,Year 2,Year 3,3-Year CAGR,Quarter,Revenue (PKR),,,Revenue Stream,Recognition Method,Performance Obligation,Timing,Notes,,Quarter,Revenue (PKR M),,,Market,Digital %,Social %,Target (K),Score,,Description,Y1 (PKR K),Y2 (PKR K),Y3 (PKR K),Total,,Year,Revenue (PKR M),Op Profit (PKR M),Margin %
+Total Revenue (PKR),"₨ 2,567,425","₨ 19,180,380","₨ 53,166,000",174.6%,Q1 Y1,0,,,Pilot Course,Point in Time,Digital content delivery,On access grant,IFRS 15.38,,Q1 Y1,0,,,Karachi,58,31,150,89,,Gross Revenue,2567,19180,53166,74913,,Y1,2.57,0.17,6.6
+YoY Growth %,—,647.1%,177.2%,,Q2 Y1,277875,,,Membership,Over Time,Continuous access,Monthly pro-rata,IFRS 15.35(a),,Q2 Y1,0.28,,,Lahore,50,27,85,81,,Less: Refunds (Est. 2%),-51,-384,-1063,-1498,,Y2,19.18,5.94,31
+Monthly Run Rate (Avg),"₨ 213,952","₨ 1,598,365","₨ 4,430,500",,Q3 Y1,687375,,,Sponsorships,Over Time,Campaign delivery,Campaign period,IFRS 15.35(c),,Q3 Y1,0.69,,,Islamabad,68,43,35,95,,Less: Payment Fees (3%),-77,-575,-1595,-2247,,Y3,53.17,18.11,34.1
+Revenue per Subscriber,731.460114,1420.768889,1773.973974,,Q4 Y1,1601175,,,Workshop Fees,Point in Time,Event completion,On delivery,IFRS 15.38,,Q4 Y1,1.6,,,Punjab Tier-2,41,22,118,66,,Net Revenue (IFRS 15),2439,18221,50508,71168,,Total,74.92,24.22,32.3
+,,,,,Q1 Y2,2807100,,,Consulting,Over Time,Service delivery,As performed,IFRS 15.35(b),,Q1 Y2,2.81,,,Sindh Tier-2,44,25,42,69,,,,,,,,,,,
+📊 AUDIENCE GROWTH INSIGHTS,,,,,Q2 Y2,3814275,,,Digital Products,Point in Time,Download/access,On purchase,IFRS 15.38,,Q2 Y2,3.81,,,KPK Urban,36,18,25,54,,Revenue by Stream:,,,,,,,,,
+Metric,Month 12,Month 24,Month 36,Growth Rate,Q3 Y2,4998825,,,,,,,,,Q3 Y2,5,,,Gulf States,99,88,360,98,,- Course Sales,1670,8640,17568,27878,,,,,
+Social Audience,"14,400","28,800","43,200",200.0%,Q4 Y2,6360750,,,💹 PAKISTAN INFLATION IMPACT ANALYSIS (2026-29),,,,,,Q4 Y2,6.36,,,UK/US,98,85,405,97,,- Membership Revenue,0,4805,17678,22483,,,,,
+Email Subscribers,"3,510","13,500","29,970",753.8%,Q1 Y3,8541375,,,Period,CPI (YoY),Price Adj.,Real Revenue,Purchasing Power,,Q1 Y3,8.54,,,India Hindi Belt,40,25,4500,75,,- Sponsorship Revenue,769,4776,15262,20807,,,,,
+Email Capture Rate,3.0%,3.5%,4.0%,—,Q2 Y3,10284000,,,Y1 (May 26 - Apr 27),7.30%,15%,PKR 2.23M,92.70%,,Q2 Y3,10.28,,,Bangladesh,43,26,1350,72,,Total (Cross-check),2439,18221,50508,71168,,,,,
+Course Buyers (Monthly),51,195,432,747.1%,Q3 Y3,12204000,,,Y2 (May 27 - Apr 28),5.50%,10%,PKR 17.44M,94.50%,,Q3 Y3,12.2,,,,,,,,,,,,,,,,,,
+,,,,,Q4 Y3,14540625,,,Y3 (May 28 - Apr 29),4.70%,8%,PKR 50.16M,95.30%,,Q4 Y3,14.54,,,Revenue Stream,Y1 %,Y2 %,Y3 %,,,🔄 IFRS 15 FIVE-STEP MODEL APPLICATION,,,,,,,,,
+💡 KEY PERFORMANCE INSIGHTS,,,,,,,,,,,,,85.50%,,,,,,Course Sales,65,45,35,,,Step,Requirement,Course,Membership,Sponsorship,,,,,
+#,Insight,Impact,Action Required,,AUDIENCE GROWTH TREND,,,,Real Growth (Adj.),,,,278% CAGR,,Month,Monthly Rev,Cumulative,,Memberships,0,25,35,,,Step 1,Identify Contract,Purchase Agreement,Subscription Terms,Sponsor Contract,,,,,
+1,Revenue CAGR of ~320% over 3 years shows exponential growth trajectory,HIGH,Maintain content quality and audience engagement to sustain growth,,Month,Social,Email,,,,,,,,M1,0,0,,Sponsorships,35,25,20,,,Step 2,Performance Obligation,Course Delivery,Monthly Access,Campaign Delivery,,,,,
+2,"Email list grows 8.5x from Y1 to Y3 (2,808 → 23,976) — key monetization asset",HIGH,Invest heavily in email capture optimization and nurture sequences,,M6,"7,200",810,,📊 PERFORMANCE vs INDUSTRY BENCHMARKS,,,,,,M3,0,0,,Workshops,0,5,8,,,Step 3,Transaction Price,"PKR 14,625","PKR 3,300/mo","PKR 210,000/deal",,,,,
+3,"Social audience linear growth (1,200/month) — predictable but needs acceleration",MEDIUM,Test viral content formats and collaborations to boost organic reach,,M12,"14,400","3,510",,KPI,Industry P25,Industry Median,Industry P75,Our Model,,M6,0.09,0.23,,Digital Products,0,0,2,,,Step 4,Allocate Price,Single Obligation,Per Month,Per Campaign,,,,,
+4,Sponsor revenue kicks in Month 12 — significant revenue diversification,HIGH,Build sponsor pipeline early; create media kit by Month 9,,M18,"21,600","7,695",,Email List Growth (%/mo),3%,5%,8%,7.50%,,M9,0.19,0.65,,,,,,,,Step 5,Recognize Revenue,Point-in-Time,Over Time,Over Time,,,,,
+5,First 6 months are cash-negative (PKR 498K burn) — runway planning critical,HIGH,Ensure 6-month runway secured before launch; minimize non-essential costs,,M24,"28,800","13,500",,Course Conversion,1.00%,2.50%,5.00%,1.50%,,M12,0.5,2.57,,,,,,,,,,,,,,,,,
+6,Break-even achieved around Month 7-8 when course revenue starts,MEDIUM,Focus on pilot course launch and pre-sell validation,,M30,"36,000","22,140",,Membership Conversion,0.30%,0.80%,1.50%,0.50%,,M15,0.7,4.67,,,,,,,,,,,,,,,,,
+7,Membership revenue potential underutilized at 0% conversion rate,HIGH,Design compelling membership tier; test willingness-to-pay,,M36,"43,200","29,970",,Avg. Revenue/Sub (PKR),500,900,"1,500","1,100",,M18,0.93,7.48,,,,,,,,,,,,,,,,,
+8,Course conversion at 1.2% is conservative — industry avg is 2-5%,MEDIUM,"A/B test pricing, copy, and launch sequences to optimize",,,,,,Customer LTV (PKR),"8,000","15,000","28,000","18,500",,M21,1.18,10.99,,,,,,,,,,,,,,,,,
+9,Operating costs fixed at PKR 83K/month — good cost discipline,LOW,Review quarterly; scale costs with revenue growth,,,,,,CAC (PKR),"2,500","4,000","6,500","3,200",,M24,1.47,15.27,,,,,,,,,,,,,,,,,
+10,Q4 Y1 shows acceleration (PKR 1.07M) — seasonality or momentum?,MEDIUM,Analyze drivers; replicate successful tactics,,,,,,LTV:CAC Ratio,2.5x,3.5x,5.0x,5.8x,,M27,2.06,20.88,,,,,,,,,,,,,,,,,
+,,,,,,,,,Gross Margin,70%,78%,85%,82%,,M30,2.53,28.47,,,,,,,,,,,,,,,,,
+📉 TREND PATTERNS & SEASONALITY,,,,,,,,,,,,,28%,,M36,3.49,53.17,,,,,,,,,,,,,,,,,
+Period,Revenue Trend,Key Driver,Strategic Note,,,,,,Payback Period (mos),18,12,6,8,,,,,,,,,,,,,,,,,,,,,
+Q1 Y1 (May-Jul 26),Zero revenue,Building phase,Focus on content creation and audience building,,,,,,,,,,,,Month,Social (K),Email (K),Conversion %,,,,,,,,,,,,,,,,
+Q2 Y1 (Aug-Oct 26),First sales begin,Course launch,Validate product-market fit with pilot cohort,,,,,,💰 UNIT ECONOMICS ANALYSIS,,,,,,M6,7.2,0.81,11.3,,,,,,,,,,,,,,,,
+Q3 Y1 (Nov-Jan 27),PKR 458K,Course + early sponsors,Scale what works; pause what doesn't,,,,,,Metric,Calculation,Y1,Y2,Y3,,M12,14.4,3.51,24.4,,,,,,,,,,,,,,,,
+Q4 Y1 (Feb-Apr 27),PKR 1.07M,Full monetization mix,Acceleration phase - all revenue streams active,,,,,,ARPU (Monthly),Revenue / Avg Subs,PKR 610,PKR 890,"PKR 1,180",,M18,21.6,7.7,35.6,,,,,,,,,,,,,,,,
+Year 2 Average,PKR 1M/quarter,Compounding audience,Focus on retention and LTV optimization,,,,,,Gross Margin,(Rev - COGS) / Rev,75%,80%,82%,,M24,28.8,13.5,46.9,,,,,,,,,,,,,,,,
+Year 3 Average,PKR 2.5M/quarter,Scale and leverage,Consider team expansion and new products,,,,,,Contribution Margin,GM - Variable Costs,65%,72%,78%,,M30,36,22.14,61.5,,,,,,,,,,,,,,,,
+,,,,,,,,,Customer Acquisition Cost,Marketing / New Cust,"PKR 3,800","PKR 3,200","PKR 2,800",,M36,43.2,29.97,69.4,,,,,,,,,,,,,,,,
+,,,,,,,,,Lifetime Value (36mo),ARPU × 36 × Retention,"PKR 15,200","PKR 19,800","PKR 24,500",,,,,,,,,,,,,,,,,,,,,
+🌍 TARGET MARKET OPPORTUNITY (from Demographics Sheet),,,,,,,,,,,,,8.8x,,,,,,,,,,,,,,,,,,,,,
+Market Tier,Geography,Population,Internet Users,Social Media Users,Est. Target Audience,Market Potential,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Tier 1 (Core),Pakistan National,253M,116M,67M,2M,Immediate addressable market,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Tier 2 (Expansion),India Hindi Belt,600M,250M,150M,4.5M,Natural language/cultural fit,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Tier 3 (Regional),South Asia Other,228M,105M,62M,1.9M,Shared regional context,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Tier 4 (Diaspora),Gulf States,15M,14M,11M,3M,"High income, strong affinity",,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Tier 5 (Global),US/UK/Canada/Aus,15M,14M,12M,3.5M,"English-fluent, premium tier",,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TOTAL,All Markets,1.1B+,500M+,300M+,15M+,Massive long-term opportunity,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+📈 PERFORMANCE & GROWTH CHARTS (Row 1),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+📈 MARKET & REVENUE ANALYSIS (Row 2),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+
+=== Sheet: Compliance_Notes ===
+📋 MASLA YEH HAI — COMPLIANCE & STANDARDS FRAMEWORK,,,,,,,
+Multi-Standard Compliance Matrix | Version 2.0 | April 2026,,,,,,,
+📊 COMPLIANCE DASHBOARD,,,,,,,
+Total Standards,✅ Active,🔄 In Progress,📋 Planned,Total Controls,✅ Compliant,⚠️ Partial,❌ Gap
+12,4,5,3,62,28,22,12
+📑 STANDARDS OVERVIEW,,,,,,,
+Standard,Category,Scope,Status,Controls,Compliant,Owner,Review Date
+IAS / IFRS,Accounting,Financial Reporting,✅ Active,7,6,Finance,Q2 2026
+ISO 9001,Quality (SOPs),Process Management,🔄 In Progress,8,4,Operations,Q3 2026
+ISO 27001,Info Security,Data Protection,🔄 In Progress,10,5,Tech,Q3 2026
+ISO 27701,Privacy (PIMS),Personal Data,🔄 In Progress,6,2,Legal/Tech,Q4 2026
+ISO 21001,Education,Course Delivery,📋 Planned,6,0,Content,Q1 2027
+ISO 31000,Risk Mgmt,Risk Register,✅ Active,6,5,Command,Q2 2026
+WCAG 2.1,Accessibility,Digital Access,🔄 In Progress,5,2,Tech/Design,Q3 2026
+PMBOK 7,Project Mgmt,Delivery Discipline,✅ Active,6,5,PMO,Q2 2026
+AA1000,Impact Report,Stakeholder Value,📋 Planned,4,0,Leadership,Q1 2027
+SOC 2,Trust Services,Security/Privacy,📋 Planned,5,0,Tech/Legal,Q2 2027
+PECA (PK),Cyber Law,Legal Compliance,✅ Active,4,4,Legal,Q2 2026
+GDPR,Privacy (EU),Data Rights,⚠️ Aware,5,2,Legal,As Needed
+💰 SECTION 1: FINANCIAL & ACCOUNTING STANDARDS (IAS/IFRS),,,,,,,
+Control ID,Requirement,Description,Status,Evidence,Gap,Action,Due
+FIN-001,IAS 1,Financial Statement Presentation,✅,P&L + Balance Sheet,—,—,—
+FIN-002,IAS 18/IFRS 15,Revenue Recognition,✅,Revenue_Model sheet,—,—,—
+FIN-003,IAS 37,Provisions & Contingencies,🔄,Risk Register,Formalize,Document policy,Q3 26
+FIN-004,IAS 8,Accounting Policies,⚠️,Internal notes,No formal doc,Create policy doc,Q2 26
+FIN-005,IAS 7,Cash Flow Statement,📋,Not built,Missing,Build CF model,Q3 26
+FIN-006,IFRS 16,Lease Accounting,✅,N/A - No leases,—,—,—
+FIN-007,Tax Compliance,FBR/NTN Registration,✅,Registration docs,—,—,—
+🎯 SECTION 2: QUALITY & PROJECT MANAGEMENT (ISO 9001 + PMBOK 7),,,,,,,
+Control ID,Requirement,Description,Status,Evidence,Gap,Action,Due
+QMS-001,Document Control,Version-controlled docs,🔄,Partial in ClickUp,Formalize,Create SOP template,Q2 26
+QMS-002,Process SOPs,Documented procedures,🔄,Draft SOPs,Incomplete,Complete 5 core SOPs,Q3 26
+QMS-003,Quality Policy,Quality commitment,📋,Not created,Missing,Draft policy,Q3 26
+QMS-004,Continuous Improvement,Feedback loops,✅,Analytics + surveys,—,—,—
+PMO-001,Project Charter,Scope definition,✅,Pre-Feasibility Study,—,—,—
+PMO-002,WBS / Roadmap,Work breakdown,✅,Roadmap sheet,—,—,—
+PMO-003,Risk Management,Risk identification,✅,Risk_Register sheet,—,—,—
+PMO-004,Stakeholder Mgmt,Communication plan,🔄,Informal,Formalize,Create RACI,Q2 26
+🔒 SECTION 3: INFORMATION SECURITY (ISO 27001 + SOC 2),,,,,,,
+Control ID,Requirement,Description,Status,Evidence,Gap,Action,Due
+SEC-001,Access Control,Role-based access,🔄,WordPress roles,Formalize,Document policy,Q2 26
+SEC-002,Password Policy,Strong passwords + MFA,✅,Enforced,—,—,—
+SEC-003,Data Backup,Regular backups,🔄,Partial auto-backup,Offsite,Add cloud backup,Q2 26
+SEC-004,Encryption,Data at rest/transit,✅,SSL/HTTPS,—,—,—
+SEC-005,Incident Response,Security incident plan,📋,Not documented,Missing,Create IR plan,Q3 26
+SEC-006,Vendor Security,Third-party assessment,⚠️,Informal review,No checklist,Create vendor checklist,Q3 26
+SEC-007,Security Training,Staff awareness,📋,Not started,Missing,Plan training,Q4 26
+SEC-008,Logging & Monitoring,Audit trails,🔄,Basic logs,Limited,Enhance logging,Q3 26
+🛡️ SECTION 4: PRIVACY & DATA PROTECTION (ISO 27701 + GDPR),,,,,,,
+Control ID,Requirement,Description,Status,Evidence,Gap,Action,Due
+PRV-001,Privacy Policy,Published policy,✅,Website footer,—,—,—
+PRV-002,Consent Management,Explicit consent,🔄,Form checkboxes,No CMP,Implement CMP,Q3 26
+PRV-003,Data Inventory,Personal data mapping,📋,Not created,Missing,Create data map,Q3 26
+PRV-004,Data Subject Rights,Access/delete requests,⚠️,Manual process,No portal,Build request form,Q3 26
+PRV-005,Retention Policy,Data lifecycle,📋,Not defined,Missing,Define retention,Q4 26
+PRV-006,DPA with Vendors,Processor agreements,🔄,Partial coverage,Gaps exist,Review all vendors,Q3 26
+📚 SECTION 5: EDUCATIONAL MANAGEMENT (ISO 21001),,,,,,,
+Control ID,Requirement,Description,Status,Evidence,Gap,Action,Due
+EDU-001,Learning Objectives,Clear course outcomes,📋,Course outlines,Formalize,Standardize template,Q1 27
+EDU-002,Learner Assessment,Progress evaluation,📋,Not built,Missing,Design quiz system,Q1 27
+EDU-003,Content Quality,Review process,🔄,Informal review,No checklist,Create QA checklist,Q3 26
+EDU-004,Learner Support,Help resources,📋,Limited,Missing,Build FAQ/support,Q1 27
+EDU-005,Certification,Completion credentials,📋,Not implemented,Missing,Design certificates,Q1 27
+EDU-006,Feedback Loop,Course improvement,🔄,Surveys planned,Not active,Launch surveys,Q4 26
+♿ SECTION 6: DIGITAL ACCESSIBILITY (WCAG 2.1),,,,,,,
+Control ID,Requirement,Description,Status,Evidence,Gap,Action,Due
+A11Y-001,Color Contrast,WCAG AA contrast,🔄,Partial compliance,Some issues,Audit & fix,Q3 26
+A11Y-002,Keyboard Navigation,Full keyboard access,📋,Not tested,Unknown,Test & document,Q3 26
+A11Y-003,Alt Text,Image descriptions,🔄,Partial,Incomplete,Complete all images,Q3 26
+A11Y-004,Screen Reader,Compatible markup,📋,Not tested,Unknown,Test with NVDA/VO,Q3 26
+A11Y-005,Responsive Design,Mobile accessibility,✅,Responsive theme,—,—,—
+⚠️ SECTION 7: RISK MANAGEMENT (ISO 31000),,,,,,,
+Control ID,Requirement,Description,Status,Evidence,Gap,Action,Due
+RSK-001,Risk Register,Documented risks,✅,Risk_Register sheet,—,—,—
+RSK-002,Risk Assessment,Impact/probability,✅,Severity ratings,—,—,—
+RSK-003,Mitigation Plans,Response strategies,✅,Mitigation column,—,—,—
+RSK-004,Risk Monitoring,Regular review,🔄,Monthly review,Formalize,Schedule reviews,Q2 26
+RSK-005,Risk Appetite,Tolerance statement,📋,Not defined,Missing,Define appetite,Q3 26
+RSK-006,Risk Reporting,Stakeholder updates,🔄,Ad hoc,Irregular,Create cadence,Q2 26
+🌍 SECTION 8: IMPACT & STAKEHOLDER REPORTING (AA1000),,,,,,,
+Control ID,Requirement,Description,Status,Evidence,Gap,Action,Due
+IMP-001,Stakeholder ID,Map key stakeholders,📋,Informal list,Missing,Create stakeholder map,Q1 27
+IMP-002,Impact Metrics,Define KPIs,📋,Not defined,Missing,Define impact KPIs,Q1 27
+IMP-003,Materiality Assessment,Priority issues,📋,Not conducted,Missing,Conduct assessment,Q1 27
+IMP-004,Impact Report,Annual disclosure,📋,Not started,Missing,Plan Y1 report,Q4 27
+📝 DOCUMENT CONTROL,,,,,,,
+Document Title:,Masla Yeh Hai Compliance Framework,,,,,,
+Version:,2,Created:,Apr-26,Last Review:,Apr-26,Next Review:,Jul-26
+Owner:,Command / Legal,Approved By:,Muhammad Aftab Shaukat,Classification:,Confidential,,

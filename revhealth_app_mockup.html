@@ -1,0 +1,252 @@
+
+<html>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f5f5f5; }
+  .container { max-width: 1200px; margin: 0 auto; background: white; min-height: 100vh; display: flex; flex-direction: column; }
+  
+  header { background: linear-gradient(135deg, #0F6E56 0%, #085041 100%); color: white; padding: 24px 32px; display: flex; justify-content: space-between; align-items: center; }
+  header h1 { font-size: 20px; font-weight: 600; }
+  header button { background: white; color: #0F6E56; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 500; }
+  
+  .main { flex: 1; display: grid; grid-template-columns: 240px 1fr; }
+  .sidebar { background: #f8f8f8; border-right: 1px solid #e0e0e0; padding: 20px; }
+  .sidebar-item { padding: 12px 16px; margin-bottom: 8px; border-radius: 6px; cursor: pointer; font-size: 14px; color: #666; }
+  .sidebar-item.active { background: #e8f5f1; color: #0F6E56; font-weight: 500; }
+  
+  .content { padding: 32px; overflow-y: auto; }
+  
+  .header-section { margin-bottom: 32px; }
+  .header-section h2 { font-size: 28px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px; }
+  .header-section p { font-size: 15px; color: #666; }
+  
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 32px; }
+  .grid-1 { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; }
+  
+  .card { background: white; border: 1px solid #e0e0e0; border-radius: 12px; padding: 24px; cursor: pointer; transition: all 0.3s ease; }
+  .card:hover { border-color: #0F6E56; box-shadow: 0 4px 12px rgba(15, 110, 86, 0.1); }
+  .card.new-solution { background: linear-gradient(135deg, rgba(15, 110, 86, 0.05), rgba(15, 110, 86, 0.02)); border: 2px dashed #0F6E56; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 160px; text-align: center; }
+  .card.new-solution i { font-size: 32px; color: #0F6E56; margin-bottom: 12px; }
+  .card.new-solution h3 { color: #0F6E56; font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .card.new-solution p { color: #999; font-size: 13px; }
+  
+  .card h3 { font-size: 16px; font-weight: 600; color: #1a1a1a; margin-bottom: 12px; }
+  .card p { font-size: 13px; color: #666; margin-bottom: 16px; line-height: 1.5; }
+  
+  .kpi-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+  .kpi-card { background: #f5faf8; border: 1px solid #d0e0d8; border-radius: 8px; padding: 16px; text-align: center; }
+  .kpi-label { font-size: 12px; color: #999; font-weight: 500; margin-bottom: 6px; text-transform: uppercase; }
+  .kpi-value { font-size: 24px; font-weight: 600; color: #0F6E56; }
+  .kpi-change { font-size: 12px; color: #999; margin-top: 6px; }
+  
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 14px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px; }
+  .form-group input, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; font-family: inherit; }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  
+  .upload-zone { border: 2px dashed #ddd; border-radius: 8px; padding: 32px; text-align: center; background: #fafafa; cursor: pointer; transition: all 0.3s ease; }
+  .upload-zone:hover { border-color: #0F6E56; background: rgba(15, 110, 86, 0.02); }
+  .upload-zone i { font-size: 28px; color: #999; margin-bottom: 12px; }
+  .upload-zone p { font-size: 14px; color: #666; }
+  
+  .btn { padding: 12px 24px; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
+  .btn-primary { background: #0F6E56; color: white; }
+  .btn-primary:hover { background: #085041; }
+  .btn-secondary { background: #f0f0f0; color: #333; }
+  .btn-secondary:hover { background: #e0e0e0; }
+  
+  .pricing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .pricing-card { border: 1px solid #e0e0e0; border-radius: 12px; padding: 24px; }
+  .pricing-card.featured { border: 2px solid #0F6E56; background: rgba(15, 110, 86, 0.02); }
+  .pricing-badge { display: inline-block; background: #0F6E56; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 12px; }
+  .pricing-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; color: #1a1a1a; }
+  .pricing-card .price { font-size: 24px; font-weight: 600; color: #0F6E56; margin: 16px 0; }
+  .pricing-card ul { list-style: none; margin: 16px 0; }
+  .pricing-card li { padding: 8px 0; font-size: 13px; color: #666; border-bottom: 1px solid #f0f0f0; }
+  .pricing-card li:before { content: "✓ "; color: #0F6E56; font-weight: 600; }
+  
+  .step-indicator { display: flex; gap: 8px; margin-bottom: 24px; }
+  .step { width: 32px; height: 32px; border-radius: 50%; background: #e0e0e0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #999; }
+  .step.active { background: #0F6E56; color: white; }
+  .step.done { background: #0F6E56; color: white; }
+</style>
+
+<div class="container">
+  <header>
+    <h1>RevHealth</h1>
+    <button onclick="alert('Your SME dashboard login')">Sign In</button>
+  </header>
+  
+  <div class="main">
+    <div class="sidebar">
+      <div class="sidebar-item active"><i class="ti ti-home" style="font-size:16px; margin-right:8px;"></i>Dashboard</div>
+      <div class="sidebar-item"><i class="ti ti-plus" style="font-size:16px; margin-right:8px;"></i>New Solution</div>
+      <div class="sidebar-item"><i class="ti ti-file" style="font-size:16px; margin-right:8px;"></i>My Solutions</div>
+      <div class="sidebar-item"><i class="ti ti-chart-bar" style="font-size:16px; margin-right:8px;"></i>Analytics</div>
+      <div class="sidebar-item"><i class="ti ti-settings" style="font-size:16px; margin-right:8px;"></i>Settings</div>
+    </div>
+    
+    <div class="content" id="content">
+      <!-- DASHBOARD VIEW -->
+      <div id="dashboard-view" style="display: block;">
+        <div class="header-section">
+          <h2>Dashboard</h2>
+          <p>Your healthcare revenue cycle in one place</p>
+        </div>
+        
+        <div style="margin-bottom: 32px;">
+          <h3 style="font-size: 14px; font-weight: 600; color: #666; margin-bottom: 16px;">YOUR KPIs THIS MONTH</h3>
+          <div class="kpi-group">
+            <div class="kpi-card">
+              <div class="kpi-label">Days Sales Outstanding</div>
+              <div class="kpi-value">42</div>
+              <div class="kpi-change" style="color: #d85a30;">↑ 3 days</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Claim Acceptance</div>
+              <div class="kpi-value">94.2%</div>
+              <div class="kpi-change" style="color: #639922;">↑ 1.2%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Denial Rate</div>
+              <div class="kpi-value">5.8%</div>
+              <div class="kpi-change" style="color: #d85a30;">↑ 0.3%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Collections Rate</div>
+              <div class="kpi-value">87.6%</div>
+              <div class="kpi-change" style="color: #639922;">↑ 2.1%</div>
+            </div>
+          </div>
+        </div>
+        
+        <h3 style="font-size: 14px; font-weight: 600; color: #666; margin-bottom: 16px;">QUICK START</h3>
+        <div class="grid-2">
+          <div class="card new-solution" onclick="showView('build-view')">
+            <i class="ti ti-plus"></i>
+            <h3>Create New Solution</h3>
+            <p>Get AI recommendations for your specific problem</p>
+          </div>
+          <div class="card" onclick="alert('Upload AR aging, claim status, EOB files')">
+            <i class="ti ti-upload" style="font-size: 20px; color: #0F6E56; margin-bottom: 12px;"></i>
+            <h3>Upload Data</h3>
+            <p>Connect your practice management system or upload files directly</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- BUILD SOLUTION VIEW -->
+      <div id="build-view" style="display: none;">
+        <div class="header-section">
+          <h2>Create Your Solution</h2>
+          <p>Tell us your challenge, upload your data, get AI recommendations</p>
+        </div>
+        
+        <div class="step-indicator">
+          <div class="step active">1</div>
+          <div class="step">2</div>
+          <div class="step">3</div>
+          <div class="step">4</div>
+        </div>
+        
+        <div class="grid-1">
+          <div class="card">
+            <h3>Step 1: Describe Your Challenge</h3>
+            <div class="form-group">
+              <label>What's your main problem?</label>
+              <input type="text" placeholder="e.g., My denial rate is too high" />
+            </div>
+            <div class="form-group">
+              <label>Tell us more</label>
+              <textarea placeholder="What have you tried? What's your current rate?"></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="alert('Step 2: Upload your data')">Next →</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- UPLOAD VIEW -->
+      <div id="upload-view" style="display: none;">
+        <div class="header-section">
+          <h2>Upload Your Data</h2>
+          <p>CSV, Excel, or connect directly to your PM system</p>
+        </div>
+        
+        <div class="grid-1">
+          <div class="card">
+            <div class="upload-zone" onclick="alert('File picker: AR aging, claims, EOBs, patient balances')">
+              <i class="ti ti-cloud-upload"></i>
+              <p><strong>Click to upload</strong> or drag files here</p>
+              <p style="font-size: 12px; color: #999; margin-top: 8px;">CSV, Excel, or JSON supported</p>
+            </div>
+            <div style="margin-top: 20px;">
+              <p style="font-size: 14px; color: #666; margin-bottom: 12px;">Or connect your system:</p>
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+                <button class="btn btn-secondary" style="font-size: 12px;">eClinicalWorks</button>
+                <button class="btn btn-secondary" style="font-size: 12px;">NextGen</button>
+                <button class="btn btn-secondary" style="font-size: 12px;">Athena</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- PRICING VIEW -->
+      <div id="pricing-view" style="display: none;">
+        <div class="header-section">
+          <h2>Choose Your Plan</h2>
+          <p>Start free, scale when you're ready</p>
+        </div>
+        
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <h3>Free</h3>
+            <div class="price">$0<span style="font-size: 14px; color: #999;">/mo</span></div>
+            <ul>
+              <li>KPI Dashboard</li>
+              <li>Monthly insights</li>
+              <li>Community support</li>
+              <li>1 practice/location</li>
+            </ul>
+            <button class="btn btn-secondary" style="width: 100%;">Get Started</button>
+          </div>
+          
+          <div class="pricing-card featured">
+            <div class="pricing-badge">MOST POPULAR</div>
+            <h3>Premium</h3>
+            <div class="price">$999<span style="font-size: 14px; color: #999;">/mo</span></div>
+            <ul>
+              <li>Everything in Free</li>
+              <li>AI-powered solutions</li>
+              <li>RPA workflows</li>
+              <li>Real-time KPI alerts</li>
+              <li>Priority support</li>
+              <li>Unlimited users</li>
+            </ul>
+            <button class="btn btn-primary" style="width: 100%;">Start Free Trial</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showView(viewId) {
+    document.querySelectorAll('[id$="-view"]').forEach(el => el.style.display = 'none');
+    document.getElementById(viewId).style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+  
+  document.querySelectorAll('.sidebar-item').forEach((item, idx) => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+      if (idx === 1) showView('build-view');
+      else if (idx === 2) showView('upload-view');
+      else if (idx === 4) showView('pricing-view');
+      else showView('dashboard-view');
+    });
+  });
+</script>
+</html>

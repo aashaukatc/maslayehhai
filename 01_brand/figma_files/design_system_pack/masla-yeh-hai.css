@@ -1,0 +1,124 @@
+:root {
+  --masla-black: #111111;
+  --steam-cream: #F4EDE3;
+  --chai-brown: #6B4423;
+  --reform-green: #2F6B4F;
+  --truth-orange: #C96A1A;
+  --slate-gray: #3A3F45;
+  --soft-cream: #FBF7F1;
+  --line-brown: #CBB59E;
+
+  --font-heading: "League Spartan", "Montserrat", system-ui, sans-serif;
+  --font-body: "Inter", "Open Sans", system-ui, sans-serif;
+
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --shadow-card: 0 18px 50px rgba(17, 17, 17, 0.16);
+}
+
+body {
+  margin: 0;
+  background: var(--steam-cream);
+  color: var(--masla-black);
+  font-family: var(--font-body);
+}
+
+.myh-shell {
+  background:
+    radial-gradient(circle at top left, rgba(201,106,26,0.14), transparent 28rem),
+    linear-gradient(180deg, var(--steam-cream), var(--soft-cream));
+  min-height: 100vh;
+}
+
+.myh-hero {
+  background: var(--masla-black);
+  color: var(--steam-cream);
+  border-radius: 0 0 36px 36px;
+  padding: clamp(48px, 8vw, 96px) clamp(20px, 5vw, 72px);
+}
+
+.myh-kicker {
+  color: var(--truth-orange);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.myh-title {
+  font-family: var(--font-heading);
+  font-size: clamp(42px, 8vw, 88px);
+  line-height: .92;
+  margin: 16px 0;
+  letter-spacing: -0.04em;
+}
+
+.myh-subtitle {
+  max-width: 760px;
+  color: rgba(244,237,227,.86);
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.45;
+}
+
+.myh-card {
+  background: rgba(255,255,255,.62);
+  border: 1px solid rgba(107,68,35,.2);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 28px;
+}
+
+.myh-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  padding: clamp(24px, 5vw, 72px);
+}
+
+.myh-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: var(--radius-pill);
+  padding: 14px 22px;
+  font-weight: 800;
+  text-decoration: none;
+  border: 0;
+}
+
+.myh-button-primary {
+  background: var(--reform-green);
+  color: white;
+}
+
+.myh-button-urgent {
+  background: var(--truth-orange);
+  color: white;
+}
+
+.myh-chip {
+  border: 1px solid rgba(244,237,227,.28);
+  color: var(--steam-cream);
+  border-radius: var(--radius-pill);
+  padding: 8px 12px;
+  font-size: 13px;
+  display: inline-block;
+  margin: 4px;
+}
+
+.myh-roman-headline {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.myh-english-support {
+  color: var(--slate-gray);
+  font-size: .92em;
+}
+
+.myh-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-brown), transparent);
+  margin: 24px 0;
+}

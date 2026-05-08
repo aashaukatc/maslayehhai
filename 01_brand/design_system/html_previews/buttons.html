@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buttons</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 24px; background: var(--steam-cream); display: flex; flex-direction: column; gap: 12px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .row.dark { background: var(--masla-black); padding: 14px; border-radius: 16px; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <button class="my-btn my-btn--primary">Take the Survey</button>
+    <button class="my-btn my-btn--evidence">Read the Reality</button>
+    <button class="my-btn my-btn--dark">Start the Sprint</button>
+    <button class="my-btn my-btn--ghost">Browse Editorials</button>
+  </div>
+  <div class="row dark">
+    <button class="my-btn my-btn--primary">Join the Cohort</button>
+    <button class="my-btn" style="background:var(--steam-cream);color:var(--masla-black);">Newsletter</button>
+    <button class="my-btn" style="background:transparent;color:var(--steam-cream);box-shadow:inset 0 0 0 1.5px var(--steam-cream);">View Dashboard</button>
+  </div>
+</body>
+</html>

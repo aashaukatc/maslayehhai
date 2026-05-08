@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Masla Yeh Hai — Social Templates</title>
+<link rel="stylesheet" href="../../colors_and_type.css">
+<style>
+  body { margin: 0; background: #EFE7DA; padding: 28px; font-family: var(--font-body); }
+  h2 { font-family: var(--font-headline); font-weight: 800; font-size: 22px; color: var(--masla-black); margin: 28px 0 14px; letter-spacing: -0.01em; }
+  .row { display: flex; flex-wrap: wrap; gap: 20px; }
+  .label { font-family: var(--font-mono); font-size: 11px; color: var(--fg-tertiary); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
+  .group { display: flex; flex-direction: column; }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="InstagramHook.jsx"></script>
+<script type="text/babel" src="InstagramCarouselCover.jsx"></script>
+<script type="text/babel" src="InstagramCarouselSlide.jsx"></script>
+<script type="text/babel" src="ReelCover.jsx"></script>
+<script type="text/babel" src="YoutubeThumbnail.jsx"></script>
+<script type="text/babel" src="PollCard.jsx"></script>
+<script type="text/babel" src="QuoteCard.jsx"></script>
+<script type="text/babel">
+  function App() {
+    return (
+      <div>
+        <div style={{ marginBottom: 24 }}>
+          <div className="label">Masla Yeh Hai · Social UI Kit</div>
+          <h2 style={{ fontSize: 32, marginTop: 4 }}>Templates that travel.</h2>
+        </div>
+        <h2>Instagram · Hook + Carousel</h2>
+        <div className="row">
+          <div className="group"><div className="label">1080×1080 · hook</div><InstagramHook /></div>
+          <div className="group"><div className="label">1080×1080 · carousel cover</div><InstagramCarouselCover /></div>
+          <div className="group"><div className="label">1080×1080 · carousel slide</div><InstagramCarouselSlide /></div>
+        </div>
+        <h2>Reels · 9:16 cover</h2>
+        <div className="row">
+          <div className="group"><div className="label">1080×1920 (scaled)</div><ReelCover /></div>
+          <div className="group"><div className="label">1280×720 (scaled)</div><YoutubeThumbnail /></div>
+        </div>
+        <h2>Editorial · Poll + Quote</h2>
+        <div className="row">
+          <div className="group"><div className="label">live poll card</div><PollCard /></div>
+          <div className="group"><div className="label">founder quote</div><QuoteCard /></div>
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

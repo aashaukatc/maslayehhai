@@ -1,0 +1,49 @@
+Masla Yeh Hai Brand Identity Guidelines
+Date: 2026-04-21
+PAGE 1: BRAND CORE
+MISSION STATEMENT: Use media, education, and practical thinking to challenge herd mentality, weak thinking,
+shallow education, and dependency mindset while promoting competence, dignity, responsibility, and action.
+BRAND PROMISE: We identify real problems, explain them clearly, and move people toward better thinking and
+better living.
+TARGET AUDIENCE PSYCHE:
+Who they are: Pakistan / Urdu-Hindi audience first, age 16–46, students, youth, early career adults, families.
+What they feel: confusion, economic pressure, weak direction, lack of practical education, frustration with society.
+PAGE 2: VOICE & TONE
+BRAND PERSONALITY: Street-smart, warm, bold, practical, intelligent.
+VOICE EXAMPLES:
+Do Say: Masla Yeh Hai: Degree Hai, Direction Nahi.
+Don't Say: Fake motivational clichés or angry ranting.
+PAGE 3: LOGO USAGE RULES
+RECOMMENDED LOGO TYPE: Icon + Wordmark (speech bubble M icon with Masla Yeh Hai text).
+CLEAR SPACE RULE: Ensure padding equal to the height of the M icon around all sides.
+IMPROPER USAGE: Stretch or distort, change colors outside palette, place on busy backgrounds without solid
+container.
+PAGE 4: COLOR PALETTE
+PRIMARY COLORS:
+Masla Black #111111 | Backgrounds / Headlines
+Steam Cream #F4EDE3 | Reading surfaces / contrast text
+SECONDARY COLORS:
+Chai Brown #6B4423 | Warm accents
+Reform Green #2F6B4F | Buttons / CTA
+Truth Orange #C96A1A | Highlights / hooks
+PAGE 5: TYPOGRAPHY FOR CANVA
+PRIMARY HEADING FONT: League Spartan Bold / Montserrat Bold
+BODY COPY FONT: Inter / Open Sans
+HIERARCHY SCALE: H1 48pt, H2 32pt, Body 12pt
+PAGE 6: VISUAL LANGUAGE & TEXTURES
+
+-- 1 of 2 --
+
+IMAGERY STYLE: High contrast, urban realism, thoughtful people, chai culture warmth, dashboards, clean editorial
+layouts.
+GRAPHIC ELEMENTS: Thin line dividers, speech bubbles, clean cards, bold text blocks, subtle gradients.
+PAGE 7: BUSINESS CARD / SOCIAL TEMPLATE SPECS
+INSTAGRAM POST TEMPLATE (1080x1080): Background #111111, logo top center, headline center, CTA footer
+strip.
+Next Steps in Canva
+1. Import this PDF into Canva Docs and convert each page into branded layouts.
+2. Add your official logo assets, fonts, and color palette to Canva Brand Kit.
+3. Save reusable templates for posts, reels covers, reports, and decks.
+
+-- 2 of 2 --
+

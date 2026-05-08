@@ -1,0 +1,49 @@
+[[redirects]]
+  from = "/about/"
+  to = "/about.html"
+  status = 200
+
+[[redirects]]
+  from = "/start-here/"
+  to = "/start-here.html"
+  status = 200
+
+[[redirects]]
+  from = "/explore/"
+  to = "/explore.html"
+  status = 200
+
+[[redirects]]
+  from = "/manifesto/"
+  to = "/manifesto.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog/"
+  to = "/blog.html"
+  status = 200
+
+[[redirects]]
+  from = "/juwa-republic/"
+  to = "/juwa-republic.html"
+  status = 200
+
+[[redirects]]
+  from = "/submit-a-masla/"
+  to = "/submit-a-masla.html"
+  status = 200
+
+[[redirects]]
+  from = "/surveys/"
+  to = "/surveys.html"
+  status = 200
+
+[[redirects]]
+  from = "/join-us/"
+  to = "/join-us.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact/"
+  to = "/contact.html"
+  status = 200

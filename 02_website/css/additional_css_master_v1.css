@@ -1,0 +1,993 @@
+/* =========================================================
+   MASLA YEH HAI — GLOBAL DESIGN FOUNDATION
+   Version: Platform Foundation V1
+   Purpose: Header, Footer, Pages, Posts, Archives, Courses,
+            Reports, Surveys, Explore, and future community layers
+========================================================= */
+
+:root {
+  --myh-black: #111111;
+  --myh-deep-black: #0d0d0d;
+  --myh-cream: #F4EDE3;
+  --myh-brown: #6B4423;
+  --myh-green: #2F6B4F;
+  --myh-orange: #C96A1A;
+  --myh-slate: #3A3F45;
+
+  --myh-text-main: #ffffff;
+  --myh-text-soft: rgba(244, 237, 227, 0.78);
+  --myh-text-muted: rgba(244, 237, 227, 0.58);
+  --myh-text-faint: rgba(244, 237, 227, 0.38);
+
+  --myh-border-soft: rgba(244, 237, 227, 0.12);
+  --myh-border-orange: rgba(201, 106, 26, 0.34);
+  --myh-border-green: rgba(47, 107, 79, 0.34);
+
+  --myh-radius-sm: 10px;
+  --myh-radius-md: 18px;
+  --myh-radius-lg: 24px;
+
+  --myh-shadow-card: 0 22px 70px rgba(0, 0, 0, 0.28);
+  --myh-shadow-soft: 0 14px 38px rgba(0, 0, 0, 0.22);
+
+  --myh-width-wide: min(1780px, calc(100% - 96px));
+  --myh-width-content: min(1180px, calc(100% - 48px));
+  --myh-width-reading: min(920px, calc(100% - 48px));
+}
+
+/* =========================================================
+   GLOBAL RESET — REMOVE WORDPRESS/THEME SPACING POLLUTION
+========================================================= */
+
+html,
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: var(--myh-black) !important;
+  color: var(--myh-cream) !important;
+}
+
+body,
+.wp-site-blocks {
+  background: var(--myh-black) !important;
+  font-family: Inter, Open Sans, Arial, sans-serif !important;
+}
+
+.wp-site-blocks {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.wp-site-blocks > *,
+.entry-content,
+.wp-block-post-content,
+main,
+.wp-block-group,
+.wp-block-template-part,
+.wp-block-html {
+  margin-top: 0 !important;
+}
+
+.entry-content > *,
+.wp-block-post-content > *,
+.wp-block-html {
+  max-width: none !important;
+}
+
+.wp-block-spacer {
+  max-height: 64px;
+}
+
+a {
+  color: inherit;
+}
+
+/* Hide default duplicated empty theme separators if they appear */
+.wp-site-blocks > hr:first-child,
+.wp-block-separator:first-child {
+  display: none !important;
+}
+
+/* =========================================================
+   MYH HEADER TEMPLATE PART
+========================================================= */
+
+.myh-header {
+  width: 100%;
+  background:
+    linear-gradient(180deg, rgba(17, 17, 17, 1), rgba(13, 13, 13, 1));
+  border-bottom: 1px solid var(--myh-border-orange);
+  position: relative;
+  z-index: 50;
+}
+
+.myh-header-inner {
+  width: var(--myh-width-wide);
+  min-height: 92px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 34px;
+}
+
+.myh-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none !important;
+  min-width: max-content;
+}
+
+.myh-brand-logo {
+  width: 56px;
+  height: 40px;
+  background: #050505;
+  object-fit: contain;
+  display: block;
+}
+
+.myh-brand-title {
+  color: #ffffff;
+  font-family: Montserrat, League Spartan, Inter, Arial, sans-serif;
+  font-size: 26px;
+  line-height: 1;
+  font-weight: 950;
+  letter-spacing: -0.05em;
+}
+
+.myh-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(18px, 2vw, 38px);
+  flex-wrap: wrap;
+}
+
+.myh-nav a {
+  color: var(--myh-cream);
+  text-decoration: none !important;
+  text-transform: uppercase;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  font-weight: 900;
+  opacity: 0.88;
+  transition: color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+}
+
+.myh-nav a:hover,
+.myh-nav a:focus {
+  color: var(--myh-orange);
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   MAIN BACKGROUND SYSTEM
+========================================================= */
+
+.myh-main {
+  min-height: 58vh;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(107, 68, 35, 0.34), transparent 36%),
+    radial-gradient(circle at 92% 80%, rgba(47, 107, 79, 0.22), transparent 34%),
+    linear-gradient(180deg, #111111 0%, #101010 100%);
+}
+
+.myh-content {
+  width: var(--myh-width-content);
+  margin: 0 auto;
+  padding: 72px 0 96px;
+}
+
+.myh-reading {
+  width: var(--myh-width-reading);
+  margin: 0 auto;
+  padding: 72px 0 96px;
+}
+
+/* =========================================================
+   HERO SYSTEM
+========================================================= */
+
+.myh-hero {
+  width: var(--myh-width-content);
+  margin: 0 auto;
+  text-align: center;
+  padding: 104px 0 92px;
+}
+
+.myh-kicker {
+  margin: 0 0 22px;
+  color: var(--myh-green);
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: clamp(14px, 1.5vw, 22px);
+  line-height: 1.2;
+  font-weight: 950;
+}
+
+.myh-title {
+  margin: 0;
+  color: #ffffff !important;
+  font-family: Montserrat, League Spartan, Inter, Arial, sans-serif !important;
+  font-size: clamp(48px, 7vw, 98px) !important;
+  line-height: 0.96 !important;
+  letter-spacing: -0.06em !important;
+  font-weight: 950 !important;
+}
+
+.myh-subtitle {
+  max-width: 1050px;
+  margin: 30px auto 0;
+  color: var(--myh-orange);
+  font-family: Montserrat, League Spartan, Inter, Arial, sans-serif;
+  font-size: clamp(26px, 3vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  font-weight: 950;
+}
+
+.myh-lede {
+  max-width: 860px;
+  margin: 34px auto 0;
+  color: var(--myh-text-soft) !important;
+  font-size: clamp(18px, 1.6vw, 24px);
+  line-height: 1.7;
+}
+
+.myh-actions {
+  margin-top: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.myh-btn {
+  min-height: 56px;
+  padding: 0 30px;
+  border-radius: var(--myh-radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  font-size: 16px;
+  line-height: 1;
+  font-weight: 950;
+  box-shadow: var(--myh-shadow-soft);
+  transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+}
+
+.myh-btn:hover,
+.myh-btn:focus {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.34);
+}
+
+.myh-btn.green {
+  background: var(--myh-green);
+}
+
+.myh-btn.brown {
+  background: var(--myh-brown);
+}
+
+.myh-btn.orange {
+  background: var(--myh-orange);
+}
+
+.myh-btn.ghost {
+  background: transparent;
+  border: 1px solid var(--myh-border-soft);
+  color: var(--myh-cream) !important;
+}
+
+/* =========================================================
+   CARD / PAGE / POST SYSTEM
+========================================================= */
+
+.myh-page-card,
+.myh-post-card,
+.myh-feature-card,
+.myh-course-card,
+.myh-report-card,
+.myh-survey-card {
+  background: rgba(244, 237, 227, 0.045);
+  border: 1px solid var(--myh-border-soft);
+  border-radius: var(--myh-radius-lg);
+  padding: clamp(28px, 4vw, 56px);
+  box-shadow: var(--myh-shadow-card);
+}
+
+.myh-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.myh-grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.myh-grid.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.myh-feature-card h3,
+.myh-course-card h3,
+.myh-report-card h3,
+.myh-survey-card h3 {
+  color: #ffffff;
+  margin-top: 0;
+  font-family: Montserrat, League Spartan, Inter, Arial, sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.myh-feature-card p,
+.myh-course-card p,
+.myh-report-card p,
+.myh-survey-card p {
+  color: var(--myh-text-muted) !important;
+}
+
+/* =========================================================
+   WORDPRESS CONTENT STYLING
+========================================================= */
+
+.wp-block-heading,
+.wp-block-post-title,
+.wp-block-query-title,
+.myh-section-title {
+  color: #ffffff !important;
+  font-family: Montserrat, League Spartan, Inter, Arial, sans-serif !important;
+  letter-spacing: -0.045em;
+}
+
+.wp-block-post-title a,
+.wp-block-query-title a {
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+.wp-block-post-title a:hover,
+.wp-block-query-title a:hover {
+  color: var(--myh-orange) !important;
+}
+
+.wp-block-post-excerpt,
+.wp-block-post-excerpt p,
+.wp-block-post-date,
+.wp-block-post-author,
+.wp-block-post-terms,
+.wp-block-paragraph,
+p,
+li {
+  color: var(--myh-text-soft) !important;
+  line-height: 1.75;
+}
+
+.wp-block-post-featured-image img,
+.wp-block-image img {
+  border-radius: var(--myh-radius-md);
+  width: 100%;
+  height: auto;
+}
+
+.wp-block-separator {
+  border: 0 !important;
+  height: 1px !important;
+  background: rgba(244, 237, 227, 0.12) !important;
+}
+
+.wp-block-quote {
+  border-left: 4px solid var(--myh-orange) !important;
+  background: rgba(244, 237, 227, 0.045);
+  border-radius: 0 var(--myh-radius-md) var(--myh-radius-md) 0;
+  padding: 22px 28px;
+}
+
+.wp-block-quote p {
+  color: #ffffff !important;
+  font-size: 1.18rem;
+}
+
+/* =========================================================
+   ARCHIVE / BLOG GRID
+========================================================= */
+
+.wp-block-post-template {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+.wp-block-post-template > li {
+  background: rgba(244, 237, 227, 0.045);
+  border: 1px solid var(--myh-border-soft);
+  border-radius: var(--myh-radius-lg);
+  padding: 32px;
+  box-shadow: var(--myh-shadow-soft);
+}
+
+.wp-block-query-pagination {
+  margin-top: 48px !important;
+  color: var(--myh-cream);
+}
+
+.wp-block-query-pagination a {
+  color: var(--myh-orange) !important;
+  text-decoration: none !important;
+  font-weight: 900;
+}
+
+/* =========================================================
+   SEARCH / FORMS BASIC STYLE
+========================================================= */
+
+.wp-block-search {
+  background: rgba(244, 237, 227, 0.045);
+  border: 1px solid var(--myh-border-soft);
+  border-radius: var(--myh-radius-md);
+  padding: 18px;
+}
+
+.wp-block-search__input {
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: #111111 !important;
+  border: 0 !important;
+  border-radius: var(--myh-radius-sm) !important;
+  min-height: 48px;
+  padding: 0 16px !important;
+}
+
+.wp-block-search__button {
+  background: var(--myh-orange) !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: var(--myh-radius-sm) !important;
+  font-weight: 900;
+  min-height: 48px;
+  padding: 0 20px !important;
+}
+
+/* =========================================================
+   FOOTER TEMPLATE PART
+========================================================= */
+
+.myh-footer {
+  background:
+    radial-gradient(circle at 12% 12%, rgba(107, 68, 35, 0.16), transparent 34%),
+    #0d0d0d;
+  border-top: 1px solid rgba(201, 106, 26, 0.28);
+  padding: 76px 0 34px;
+}
+
+.myh-footer-inner {
+  width: var(--myh-width-content);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr 0.85fr 0.85fr;
+  gap: 56px;
+}
+
+.myh-footer-logo {
+  width: 54px;
+  height: 40px;
+  object-fit: contain;
+  background: #050505;
+  display: block;
+  margin-bottom: 18px;
+}
+
+.myh-footer h3 {
+  color: #ffffff;
+  font-family: Montserrat, League Spartan, Inter, Arial, sans-serif;
+  font-size: 25px;
+  line-height: 1;
+  margin: 0 0 18px;
+  letter-spacing: -0.045em;
+}
+
+.myh-footer h4 {
+  color: var(--myh-orange);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 12px;
+  line-height: 1.2;
+  margin: 0 0 18px;
+  font-weight: 950;
+}
+
+.myh-footer p {
+  max-width: 380px;
+  color: var(--myh-text-muted) !important;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.myh-footer-tagline {
+  color: var(--myh-orange);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 950;
+  font-size: 12px;
+}
+
+.myh-footer-links,
+.myh-social-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.myh-footer-links a,
+.myh-social-row a {
+  color: rgba(244, 237, 227, 0.74);
+  text-decoration: none !important;
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 750;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.myh-footer-links a:hover,
+.myh-social-row a:hover {
+  color: var(--myh-orange);
+  transform: translateX(2px);
+}
+
+.myh-footer-bottom {
+  width: var(--myh-width-content);
+  margin: 52px auto 0;
+  padding-top: 22px;
+  border-top: 1px solid rgba(244, 237, 227, 0.09);
+  color: var(--myh-text-faint);
+  font-size: 13px;
+}
+
+/* =========================================================
+   UTILITY CLASSES FOR FUTURE PAGES
+========================================================= */
+
+.myh-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(201, 106, 26, 0.14);
+  color: var(--myh-orange);
+  border: 1px solid rgba(201, 106, 26, 0.22);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.myh-muted {
+  color: var(--myh-text-muted) !important;
+}
+
+.myh-orange {
+  color: var(--myh-orange) !important;
+}
+
+.myh-green {
+  color: var(--myh-green) !important;
+}
+
+.myh-center {
+  text-align: center;
+}
+
+.myh-section {
+  padding: 72px 0;
+}
+
+/* =========================================================
+   RESPONSIVE SYSTEM
+========================================================= */
+
+@media (max-width: 1180px) {
+  .myh-grid,
+  .myh-grid.four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .myh-footer-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  :root {
+    --myh-width-wide: min(100% - 36px, 1780px);
+    --myh-width-content: calc(100% - 40px);
+    --myh-width-reading: calc(100% - 40px);
+  }
+
+  .myh-header-inner {
+    min-height: auto;
+    padding: 22px 0;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .myh-nav {
+    justify-content: flex-start;
+    gap: 16px 24px;
+  }
+
+  .wp-block-post-template {
+    grid-template-columns: 1fr;
+  }
+
+  .myh-hero {
+    padding: 78px 0 72px;
+  }
+}
+
+@media (max-width: 680px) {
+  :root {
+    --myh-width-wide: calc(100% - 32px);
+    --myh-width-content: calc(100% - 32px);
+    --myh-width-reading: calc(100% - 32px);
+  }
+
+  .myh-brand-title {
+    font-size: 22px;
+  }
+
+  .myh-brand-logo {
+    width: 50px;
+    height: 36px;
+  }
+
+  .myh-nav {
+    gap: 14px 18px;
+  }
+
+  .myh-nav a {
+    font-size: 11px;
+    letter-spacing: 0.09em;
+  }
+
+  .myh-grid,
+  .myh-grid.two,
+  .myh-grid.four {
+    grid-template-columns: 1fr;
+  }
+
+  .myh-actions {
+    align-items: stretch;
+  }
+
+  .myh-btn {
+    width: 100%;
+  }
+
+  .myh-footer-inner {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+}
+/* =========================================================
+   MYH FOOTER COMPACT PATCH V2
+========================================================= */
+
+.myh-footer-compact {
+  padding: 46px 0 24px !important;
+}
+
+.myh-footer-compact .myh-footer-inner {
+  gap: 34px !important;
+}
+
+.myh-footer-compact .myh-footer-logo {
+  width: 46px !important;
+  height: 34px !important;
+  margin-bottom: 12px !important;
+}
+
+.myh-footer-compact h3 {
+  font-size: 22px !important;
+  margin-bottom: 10px !important;
+}
+
+.myh-footer-compact h4 {
+  margin-bottom: 12px !important;
+}
+
+.myh-footer-compact p {
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+  margin-top: 8px !important;
+  margin-bottom: 8px !important;
+}
+
+.myh-footer-compact .myh-footer-links {
+  gap: 8px !important;
+}
+
+.myh-footer-compact .myh-footer-links a {
+  font-size: 13px !important;
+}
+
+.myh-footer-legal {
+  width: var(--myh-width-content);
+  margin: 34px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(244, 237, 227, 0.09);
+}
+
+.myh-footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-bottom: 12px;
+}
+
+.myh-footer-legal-links a {
+  color: rgba(244, 237, 227, 0.68);
+  text-decoration: none !important;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.myh-footer-legal-links a:hover {
+  color: var(--myh-orange);
+}
+
+.myh-social-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+  color: rgba(244, 237, 227, 0.38);
+  font-size: 12px;
+}
+
+.myh-social-inline a {
+  color: rgba(244, 237, 227, 0.66);
+  text-decoration: none !important;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.myh-social-inline a:hover {
+  color: var(--myh-orange);
+}
+
+.myh-footer-legal p {
+  color: rgba(244, 237, 227, 0.42) !important;
+  font-size: 12px !important;
+  line-height: 1.65 !important;
+  max-width: 980px;
+  margin: 0 !important;
+}
+
+@media (max-width: 680px) {
+  .myh-footer-legal {
+    width: calc(100% - 32px);
+  }
+
+  .myh-footer-legal-links {
+    gap: 8px 12px;
+  }
+}
+/* =========================================================
+   MYH LANDING PAGE / JOIN US PATCH V1
+   Fixes custom landing pages so they do not look like trapped posts
+========================================================= */
+
+.myh-landing {
+  width: 100%;
+  background:
+    radial-gradient(circle at 8% 10%, rgba(107, 68, 35, 0.28), transparent 34%),
+    radial-gradient(circle at 90% 82%, rgba(47, 107, 79, 0.20), transparent 36%),
+    linear-gradient(180deg, #111111 0%, #101010 100%);
+}
+
+.myh-landing-hero {
+  width: var(--myh-width-content);
+  margin: 0 auto;
+  padding: 96px 0 74px;
+  text-align: center;
+}
+
+.myh-landing-hero .myh-title {
+  max-width: 1060px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.myh-landing-section {
+  width: var(--myh-width-content);
+  margin: 0 auto;
+  padding: 34px 0;
+}
+
+.myh-landing-section:last-child {
+  padding-bottom: 96px;
+}
+
+.myh-landing-card {
+  background: rgba(244, 237, 227, 0.048);
+  border: 1px solid rgba(244, 237, 227, 0.12);
+  border-radius: 24px;
+  padding: clamp(28px, 4vw, 52px);
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.26);
+}
+
+.myh-landing-card.compact {
+  padding: clamp(24px, 3vw, 38px);
+}
+
+.myh-landing-card.center {
+  text-align: center;
+}
+
+.myh-landing-card h2,
+.myh-landing-card h3,
+.myh-landing-section h2,
+.myh-landing-section h3 {
+  color: #ffffff !important;
+  font-family: Montserrat, League Spartan, Inter, Arial, sans-serif !important;
+  letter-spacing: -0.045em !important;
+  line-height: 1.08 !important;
+}
+
+.myh-landing-card h2 {
+  font-size: clamp(30px, 4vw, 52px) !important;
+  font-weight: 950 !important;
+  margin: 18px 0 16px !important;
+}
+
+.myh-landing-card h3 {
+  font-size: clamp(21px, 2.4vw, 30px) !important;
+  font-weight: 900 !important;
+  margin: 0 0 12px !important;
+}
+
+.myh-landing-card p,
+.myh-landing-section p {
+  color: rgba(244, 237, 227, 0.76) !important;
+  font-size: 16px !important;
+  line-height: 1.72 !important;
+}
+
+.myh-landing-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.myh-landing-grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.myh-landing-grid.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.myh-mini-card {
+  background: rgba(17, 17, 17, 0.46);
+  border: 1px solid rgba(244, 237, 227, 0.10);
+  border-radius: 18px;
+  padding: 26px;
+}
+
+.myh-mini-card h3 {
+  color: #ffffff !important;
+}
+
+.myh-mini-card p {
+  color: rgba(244, 237, 227, 0.68) !important;
+  margin-bottom: 0 !important;
+}
+
+.myh-landing-note {
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.myh-landing-divider {
+  height: 1px;
+  background: rgba(244, 237, 227, 0.10);
+  width: var(--myh-width-content);
+  margin: 22px auto;
+}
+
+@media (max-width: 900px) {
+  .myh-landing-grid.two,
+  .myh-landing-grid.three {
+    grid-template-columns: 1fr;
+  }
+
+  .myh-landing-hero {
+    padding: 72px 0 54px;
+  }
+}
+/* =========================================================
+   MYH CLEANUP — HIDE WORDPRESS/JETPACK SHARE + LIKE CLUTTER
+   Removes ugly X/Facebook share buttons, Like button, separators
+========================================================= */
+
+/* Jetpack sharing wrapper */
+.sharedaddy,
+.sd-sharing-enabled,
+.sd-sharing,
+.sd-block,
+.sd-social,
+.sd-title,
+.sd-content,
+.share-customize-link {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Jetpack likes wrapper */
+div.sharedaddy,
+div#jp-relatedposts,
+div.jetpack-likes-widget-wrapper,
+div.jetpack-likes-widget-loaded,
+div.sd-like,
+div.sd-sharing-enabled,
+div.wpl-likebox,
+.wpl-button,
+.wpl-count,
+.wpl-avatars,
+.wpl-likebox,
+.wpl-likebox-content,
+.wpl-button-text,
+.wpl-count-text {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+/* WordPress.com sharing buttons */
+.wp-block-jetpack-sharing-buttons,
+.wp-block-jetpack-like,
+.wp-block-jetpack-likes,
+.wp-block-jetpack-subscriptions,
+.wpcom-social-links,
+.wpcomsh,
+.wpcom-sharing-buttons {
+  display: none !important;
+}
+
+/* Remove thin separator lines generated around sharing area */
+.myh-main > hr,
+.myh-main .sharedaddy + hr,
+.myh-main hr + .sharedaddy,
+.myh-main .wp-block-separator:empty {
+  display: none !important;
+}
+
+/* Extra cleanup for iframes injected by Like button */
+iframe[src*="widgets.wp.com/likes"],
+iframe[src*="jetpack"],
+iframe[name*="likes-master"] {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  visibility: hidden !important;
+}

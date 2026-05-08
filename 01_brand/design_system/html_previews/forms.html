@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Form Inputs</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 22px; background: var(--steam-cream); display: flex; flex-direction: column; gap: 10px; }
+  label { font-family: var(--font-body); font-weight: 700; font-size: 12px; color: var(--masla-black); display: block; margin-bottom: 4px; letter-spacing: 0.02em; text-transform: uppercase; }
+  .field { background: #fff; border: 1px solid var(--cream-border); border-radius: 12px; padding: 12px 14px; font-family: var(--font-body); font-size: 14px; color: var(--masla-black); width: 100%; box-sizing: border-box; outline: none; }
+  .field:focus { border-color: var(--truth-orange); box-shadow: 0 0 0 3px rgba(201,106,26,0.18); }
+  .field.focused { border-color: var(--truth-orange); box-shadow: 0 0 0 3px rgba(201,106,26,0.18); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .check { display: flex; align-items: center; gap: 8px; font-family: var(--font-body); font-size: 13px; color: var(--slate-gray); }
+  .check input { width: 16px; height: 16px; accent-color: var(--truth-orange); }
+</style>
+</head>
+<body>
+  <div>
+    <label>Email</label>
+    <input class="field" placeholder="aap ka email" value="aliya@adda.pk">
+  </div>
+  <div class="row">
+    <div>
+      <label>Course</label>
+      <input class="field focused" value="Direction Sprint · Day 3">
+    </div>
+    <div>
+      <label>Sprint</label>
+      <input class="field" placeholder="Choose a track">
+    </div>
+  </div>
+  <div class="check"><input type="checkbox" checked>I consent to anonymised survey use</div>
+</body>
+</html>

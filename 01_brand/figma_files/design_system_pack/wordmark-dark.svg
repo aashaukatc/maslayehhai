@@ -1,0 +1,10 @@
+<svg width="1600" height="500" viewBox="0 0 1600 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="1600" height="500" rx="72" fill="#111111"/>
+<g transform="translate(72,72) scale(.28)">
+<rect width="1200" height="1200" rx="220" fill="#111111"/>
+<path d="M252 268C252 211.667 297.667 166 354 166H846C902.333 166 948 211.667 948 268V640C948 696.333 902.333 742 846 742H585L393 920C374.076 937.548 343.5 924.127 343.5 898.317V742C292.724 736.77 252 693.842 252 641.5V268Z" fill="#F4EDE3"/>
+<path d="M376 606V330H455L600 504L745 330H824V606H737V463L621 606H579L463 463V606H376Z" fill="#111111"/>
+</g>
+<text x="470" y="215" fill="#F4EDE3" font-family="Montserrat, Arial, sans-serif" font-size="92" font-weight="900" letter-spacing="-3">Masla Yeh Hai</text>
+<text x="475" y="308" fill="#C96A1A" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="800" letter-spacing="8">SACH. SOCH. AMAL.</text>
+</svg>

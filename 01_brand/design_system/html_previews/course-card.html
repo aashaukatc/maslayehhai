@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Course / Sprint Card</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 22px; background: var(--steam-cream); display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .card { background: #fff; border: 1px solid var(--cream-border); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-sm); }
+  .top { background: var(--reform-green); color: var(--steam-cream); padding: 14px 18px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; display: flex; justify-content: space-between; }
+  .body { padding: 16px 18px 18px; }
+  h4 { font-family: var(--font-headline); font-weight: 800; font-size: 19px; margin: 0 0 6px; }
+  p { font-family: var(--font-body); font-size: 13px; color: var(--slate-gray); line-height: 1.45; margin: 0 0 12px; }
+  .meta { display: flex; gap: 8px; font-family: var(--font-body); font-size: 11px; color: var(--fg-tertiary); }
+  .progress { height: 6px; background: var(--cream-divider); border-radius: 99px; overflow: hidden; margin-top: 10px; }
+  .progress > span { display: block; height: 100%; background: var(--truth-orange); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="top"><span>Sprint · 7 days</span><span>Free preview</span></div>
+    <div class="body">
+      <h4>Direction Sprint</h4>
+      <p>Stop chasing degrees. Decide what you're actually building toward.</p>
+      <div class="meta"><span>· 7 lessons</span><span>· 3 quizzes</span><span>· 1 cohort</span></div>
+      <div class="progress"><span style="width:42%;"></span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="top" style="background:var(--chai-brown);"><span>Course · 4 weeks</span><span>Cohort 03</span></div>
+    <div class="body">
+      <h4>Soch Practice: Logical Hygiene</h4>
+      <p>A practical curriculum to spot weak arguments — your own and others'.</p>
+      <div class="meta"><span>· 16 lessons</span><span>· 4 assignments</span><span>· Badge</span></div>
+      <div class="progress"><span style="width:18%;"></span></div>
+    </div>
+  </div>
+</body>
+</html>

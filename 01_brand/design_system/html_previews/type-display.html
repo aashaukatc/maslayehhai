@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Type — Display & Headlines</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 36px 40px; background: var(--steam-cream); }
+  .family-block { padding: 28px 0; border-bottom: 1px solid var(--cream-divider); }
+  .family-block:last-child { border-bottom: 0; }
+  .family-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 22px;
+  }
+  .family-name {
+    font-family: var(--font-headline); font-weight: 800;
+    font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--masla-black);
+  }
+  .family-role {
+    font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--reform-green);
+  }
+  .row {
+    display: grid; grid-template-columns: 96px 1fr;
+    align-items: baseline; gap: 22px;
+    padding: 12px 0;
+  }
+  .meta {
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--fg-tertiary); letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .specimen { color: var(--masla-black); line-height: 1.0; letter-spacing: -0.025em; }
+
+  /* League Spartan */
+  .ls-900 { font-family: "League Spartan", sans-serif; font-weight: 900; font-size: 64px; }
+  .ls-800 { font-family: "League Spartan", sans-serif; font-weight: 800; font-size: 48px; }
+  .ls-700 { font-family: "League Spartan", sans-serif; font-weight: 700; font-size: 36px; letter-spacing: -0.02em; }
+  .ls-600 { font-family: "League Spartan", sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.015em; }
+  .ls-400 { font-family: "League Spartan", sans-serif; font-weight: 400; font-size: 22px; letter-spacing: -0.01em; color: var(--slate-gray); }
+
+  /* Montserrat */
+  .mo-800 { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 48px; letter-spacing: -0.025em; }
+  .mo-700 { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 36px; letter-spacing: -0.02em; }
+  .mo-600 { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.015em; }
+</style>
+</head>
+<body>
+
+  <div class="family-block">
+    <div class="family-head">
+      <span class="family-name">League Spartan</span>
+      <span class="family-role">Display · Primary headlines</span>
+    </div>
+    <div class="row"><span class="meta">64 / 900</span><span class="specimen ls-900">Masla Yeh Hai</span></div>
+    <div class="row"><span class="meta">48 / 800</span><span class="specimen ls-800">Sach. Soch. Samjh.</span></div>
+    <div class="row"><span class="meta">36 / 700</span><span class="specimen ls-700">Degree hai, direction nahi.</span></div>
+    <div class="row"><span class="meta">28 / 600</span><span class="specimen ls-600">Real problems, real thinking.</span></div>
+    <div class="row"><span class="meta">22 / 400</span><span class="specimen ls-400">Editorial subheadings sit here.</span></div>
+  </div>
+
+  <div class="family-block">
+    <div class="family-head">
+      <span class="family-name">Montserrat</span>
+      <span class="family-role">Display · Alternate headlines</span>
+    </div>
+    <div class="row"><span class="meta">48 / 800</span><span class="specimen mo-800">Sab kuch nahi, kuch sahi.</span></div>
+    <div class="row"><span class="meta">36 / 700</span><span class="specimen mo-700">Evidence over emotion.</span></div>
+    <div class="row"><span class="meta">28 / 600</span><span class="specimen mo-600">A practical-thinking company.</span></div>
+  </div>
+
+</body>
+</html>

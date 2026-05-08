@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RCM IaaS Technical Architecture Pack</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f5f5f5; color: #1a1a1a; }
+        
+        .navbar { background: #0F6E56; color: white; padding: 16px 32px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
+        .navbar h1 { font-size: 20px; font-weight: 700; }
+        .navbar-right { display: flex; gap: 16px; align-items: center; }
+        .search-box { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); padding: 8px 12px; border-radius: 4px; color: white; width: 200px; }
+        .search-box::placeholder { color: rgba(255,255,255,0.6); }
+        
+        .container { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 260px 1fr; }
+        
+        .sidebar { background: white; border-right: 1px solid #e0e0e0; padding: 24px 0; max-height: calc(100vh - 70px); overflow-y: auto; position: sticky; top: 70px; }
+        .sidebar-section { padding: 12px 16px; }
+        .sidebar-title { font-size: 12px; font-weight: 700; color: #666; text-transform: uppercase; margin-bottom: 8px; padding: 0 16px; }
+        .sidebar-item { padding: 10px 16px; cursor: pointer; border-left: 3px solid transparent; transition: all 0.2s ease; color: #666; font-size: 14px; }
+        .sidebar-item:hover { background: #f5f5f5; color: #0F6E56; }
+        .sidebar-item.active { border-left-color: #0F6E56; background: #f0f8f5; color: #0F6E56; font-weight: 600; }
+        
+        .content { padding: 40px; overflow-y: auto; }
+        
+        .section { display: none; }
+        .section.active { display: block; }
+        
+        .section-title { font-size: 32px; font-weight: 700; color: #0F6E56; margin-bottom: 16px; border-bottom: 2px solid #0F6E56; padding-bottom: 12px; }
+        .section-subtitle { font-size: 18px; font-weight: 600; color: #1a1a1a; margin: 28px 0 12px; }
+        .section-text { font-size: 15px; color: #666; line-height: 1.7; margin-bottom: 16px; }
+        
+        .card { background: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; margin-bottom: 16px; }
+        .card-title { font-size: 16px; font-weight: 600; color: #1a1a1a; margin-bottom: 12px; }
+        .card-content { font-size: 14px; color: #666; line-height: 1.6; }
+        
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 24px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+        
+        .highlight { background: #f0f8f5; border-left: 4px solid #0F6E56; padding: 12px 16px; margin: 16px 0; border-radius: 4px; }
+        
+        .list { list-style: none; }
+        .list li { padding: 8px 0; padding-left: 24px; position: relative; }
+        .list li:before { content: "→"; position: absolute; left: 0; color: #0F6E56; font-weight: 700; }
+        
+        .code-block { background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; padding: 12px; font-family: monospace; font-size: 13px; color: #0F6E56; overflow-x: auto; margin: 12px 0; }
+        
+        .kpi-card { background: #f5faf8; border: 1px solid #d0e0d8; border-radius: 8px; padding: 16px; text-align: center; }
+        .kpi-label { font-size: 12px; color: #999; font-weight: 500; margin-bottom: 6px; text-transform: uppercase; }
+        .kpi-value { font-size: 20px; font-weight: 700; color: #0F6E56; }
+        
+        .workflow-step { background: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px; margin-bottom: 12px; position: relative; padding-left: 48px; }
+        .workflow-step::before { content: attr(data-step); position: absolute; left: 12px; top: 12px; width: 28px; height: 28px; background: #0F6E56; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+        
+        .btn { padding: 10px 16px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.2s ease; }
+        .btn-primary { background: #0F6E56; color: white; }
+        .btn-primary:hover { background: #085041; }
+        .btn-secondary { background: #f0f0f0; color: #1a1a1a; }
+        
+        .tabs { display: flex; gap: 0; border-bottom: 1px solid #e0e0e0; margin-bottom: 20px; }
+        .tab-btn { padding: 12px 16px; background: none; border: none; cursor: pointer; font-size: 14px; font-weight: 600; border-bottom: 2px solid transparent; color: #666; }
+        .tab-btn.active { border-bottom-color: #0F6E56; color: #0F6E56; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        .hero { background: linear-gradient(135deg, #0F6E56 0%, #085041 100%); color: white; padding: 40px; border-radius: 8px; margin-bottom: 32px; }
+        .hero h2 { font-size: 28px; margin-bottom: 12px; }
+        .hero p { font-size: 15px; line-height: 1.6; }
+        
+        @media (max-width: 1024px) {
+            .container { grid-template-columns: 200px 1fr; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+            .navbar { padding: 12px 16px; }
+            .content { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>RCM IaaS Architecture Pack</h1>
+        <div class="navbar-right">
+            <span style="font-size: 13px; color: rgba(255,255,255,0.8);">Technical Requirements | Build-Ready</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title">Getting Started</div>
+                <div class="sidebar-item active" onclick="switchSection('overview')">Overview</div>
+                <div class="sidebar-item" onclick="switchSection('strategy')">Commercial Thesis</div>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-title">Domain Knowledge</div>
+                <div class="sidebar-item" onclick="switchSection('rcm101')">RCM 101</div>
+                <div class="sidebar-item" onclick="switchSection('moneyloop')">Money Loop</div>
+                <div class="sidebar-item" onclick="switchSection('edi101')">EDI 101</div>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-title">Architecture</div>
+                <div class="sidebar-item" onclick="switchSection('dfd')">Data Flow Diagrams</div>
+                <div class="sidebar-item" onclick="switchSection('integrations')">Integrations</div>
+                <div class="sidebar-item" onclick="switchSection('datamodel')">Data Model</div>
+                <div class="sidebar-item" onclick="switchSection('iaas')">IaaS Architecture</div>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-title">Product Definition</div>
+                <div class="sidebar-item" onclick="switchSection('mvp')">MVP Scope</div>
+                <div class="sidebar-item" onclick="switchSection('modules')">Module Inventory</div>
+                <div class="sidebar-item" onclick="switchSection('modes')">Operating Modes</div>
+                <div class="sidebar-item" onclick="switchSection('roadmap')">Build Roadmap</div>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-title">Engineering</div>
+                <div class="sidebar-item" onclick="switchSection('sdlc')">SDLC Blueprint</div>
+                <div class="sidebar-item" onclick="switchSection('qa')">QA & Testing</div>
+                <div class="sidebar-item" onclick="switchSection('edi-checklist')">EDI Checklist</div>
+                <div class="sidebar-item" onclick="switchSection('ai-scoring')">AI & Scoring</div>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-title">Compliance & Security</div>
+                <div class="sidebar-item" onclick="switchSection('compliance')">Compliance Baseline</div>
+                <div class="sidebar-item" onclick="switchSection('security')">Security Controls</div>
+                <div class="sidebar-item" onclick="switchSection('kpis')">KPIs & Benchmarks</div>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-title">Business</div>
+                <div class="sidebar-item" onclick="switchSection('monetization')">Monetization Map</div>
+                <div class="sidebar-item" onclick="switchSection('risks')">Risk & Controls</div>
+                <div class="sidebar-item" onclick="switchSection('team')">Team Requirements</div>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- OVERVIEW -->
+            <div id="overview" class="section active">
+                <div class="hero">
+                    <h2>RCM IaaS Platform: Technical Architecture Pack</h2>
+                    <p>Build-ready, verified, and cited infrastructure specification for a secure, AI-powered revenue cycle management platform.</p>
+                </div>
+                
+                <div class="section-title">What This Document Is</div>
+                <p class="section-text">This architecture pack contains 33 pages of distilled healthcare RCM engineering requirements, data flows, security controls, SDLC blueprints, and team guidance. It's designed for:</p>
+                <ul class="list">
+                    <li><strong>Engineers:</strong> Start here for architecture, data model, EDI specs, and testing matrices</li>
+                    <li><strong>Product Owners:</strong> MVP scope, module inventory, operating modes, and roadmap</li>
+                    <li><strong>Security/Compliance:</strong> HIPAA baseline, SOC 2 readiness, audit gates, and control logic</li>
+                    <li><strong>Leadership:</strong> Commercial thesis, monetization, team needs, and risk controls</li>
+                </ul>
+                
+                <div class="section-subtitle">Core Thesis</div>
+                <div class="highlight">
+                    <strong>Build the secure RCM intelligence and automation infrastructure layer first.</strong> Plug into existing systems. Prove cash impact. Then expand into scrubbing, clearinghouse connectivity, patient billing, credentialing, eRx, chart-lite, and full practice management.
+                </div>
+                
+                <div class="section-subtitle">Key Attributes</div>
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="card-title">Connector-first</div>
+                        <div class="card-content">APIs, SFTP, CSV/XLSX, RPA — overlay before rip-and-replace.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">EDI-ready</div>
+                        <div class="card-content">837, 999/277CA, 835 parsing, replayable pipelines, control-number traceability.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">PHI-secure</div>
+                        <div class="card-content">HIPAA, SOC 2, NIST CSF 2.0, RBAC, audit logs, encryption in transit/at rest.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">AI-scored</div>
+                        <div class="card-content">Explainable scoring: claim quality, denial probability, AR recoverability, security exposure.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Workqueue-driven</div>
+                        <div class="card-content">Every KPI maps to a task, SLA, and owner. No dashboards without action.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">MVP-commercial</div>
+                        <div class="card-content">12-week sprint to revenue. Data, scoring, AR, denial, KPI, compliance. No bloat.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STRATEGY -->
+            <div id="strategy" class="section">
+                <div class="section-title">Commercial Thesis & First Sellable Product</div>
+                
+                <div class="section-subtitle">The Winning Wedge</div>
+                <div class="highlight">
+                    <strong>The winning wedge is not another billing app. It is a secure RCM intelligence and automation layer that plugs into existing systems, proves cash impact, then expands into standalone modules.</strong>
+                </div>
+                
+                <div class="section-subtitle">Non-Negotiable Architectural Decision</div>
+                <p class="section-text">Do not force rip-and-replace. Start with connector-first overlay mode: exports, APIs, SFTP, EDI, and RPA. Earn trust by improving cash and visibility before expanding into full PM/EHRlite features.</p>
+                
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title">3 Deployment Modes</div>
+                        <div class="card-content">
+                            <strong>Overlay:</strong> Connect to existing EHR/PM exports/API/SFTP. Add analytics, scoring, workqueues.<br><br>
+                            <strong>Plug-in:</strong> Sell eligibility, scrubber, AR, denial, credentialing, or compliance modules separately.<br><br>
+                            <strong>Standalone:</strong> Full PM/billing app with patient registration, claims, posting, patient billing.
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">First Sellable Product</div>
+                        <div class="card-content">
+                            A secure AI-powered RCM Command Center: ingest billing data, score claim risk, prioritize AR, track denials, validate KPIs, and produce compliance-ready audit evidence.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section-subtitle">Market Sizing</div>
+                <div class="grid-3">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Independent Practices</div>
+                        <div class="kpi-value">15K+</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Monthly Spend / Practice</div>
+                        <div class="kpi-value">$500-2K</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Total RCM TAM</div>
+                        <div class="kpi-value">$90B+</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RCM 101 -->
+            <div id="rcm101" class="section">
+                <div class="section-title">RCM 101 for Developers</div>
+                <p class="section-text">RCM is the operating system for turning clinical work into collectible revenue. A broken field, bad control number, missing payer rule, or incomplete audit event can convert valid clinical work into delayed or lost revenue.</p>
+                
+                <div class="section-subtitle">The 5-Step RCM Lifecycle</div>
+                
+                <div class="workflow-step" data-step="1">
+                    <strong>Patient Access</strong><br>
+                    <span style="color: #666; font-size: 14px;">Registration, insurance, eligibility, authorization, consent, estimates.</span>
+                </div>
+                
+                <div class="workflow-step" data-step="2">
+                    <strong>Clinical Documentation</strong><br>
+                    <span style="color: #666; font-size: 14px;">Provider note must support diagnosis, CPT/HCPCS, modifier, unit, and medical necessity.</span>
+                </div>
+                
+                <div class="workflow-step" data-step="3">
+                    <strong>Claim Lifecycle</strong><br>
+                    <span style="color: #666; font-size: 14px;">Charge capture, claim creation, scrubbing, EDI export, clearinghouse, payer adjudication.</span>
+                </div>
+                
+                <div class="workflow-step" data-step="4">
+                    <strong>Payment Lifecycle</strong><br>
+                    <span style="color: #666; font-size: 14px;">835 ERA/EOB, posting, contractual adjustment, denial, patient responsibility, AR follow-up.</span>
+                </div>
+                
+                <div class="workflow-step" data-step="5">
+                    <strong>Close and Audit</strong><br>
+                    <span style="color: #666; font-size: 14px;">Reconciliation, KPI reporting, compliance evidence, security logs, month-end close.</span>
+                </div>
+                
+                <div class="section-subtitle">Rule of Design</div>
+                <div class="highlight">
+                    Every module must either reduce claim defects, accelerate cash, increase recoverability, lower compliance risk, or reduce manual touches.
+                </div>
+            </div>
+
+            <!-- MONEY LOOP -->
+            <div id="moneyloop" class="section">
+                <div class="section-title">RCM Money Loop</div>
+                <p class="section-text">Every product decision should protect this cash-conversion flow. Every feature decision is validated against these five defect categories:</p>
+                
+                <div style="margin: 24px 0;">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300'%3E%3Crect x='50' y='100' width='120' height='80' fill='%230F6E56' rx='4' /%3E%3Ctext x='110' y='145' text-anchor='middle' fill='white' font-weight='bold' font-size='14'%3EPatient%3C/text%3E%3Ctext x='110' y='160' text-anchor='middle' fill='white' font-size='12'%3EDemo%3C/text%3E%3Cline x1='170' y1='140' x2='210' y2='140' stroke='%23666' stroke-width='2'/%3E%3Crect x='210' y='100' width='120' height='80' fill='%23D4A574' rx='4' /%3E%3Ctext x='270' y='135' text-anchor='middle' fill='white' font-weight='bold' font-size='14'%3EProvider%3C/text%3E%3Ctext x='270' y='155' text-anchor='middle' fill='white' font-size='12'%3ECodes%3C/text%3E%3Cline x1='330' y1='140' x2='370' y2='140' stroke='%23666' stroke-width='2'/%3E%3Crect x='370' y='100' width='120' height='80' fill='%23639922' rx='4' /%3E%3Ctext x='430' y='135' text-anchor='middle' fill='white' font-weight='bold' font-size='14'%3EClaim%3C/text%3E%3Ctext x='430' y='155' text-anchor='middle' fill='white' font-size='12'%3E837%3C/text%3E%3Cline x1='490' y1='140' x2='530' y2='140' stroke='%23666' stroke-width='2'/%3E%3Crect x='530' y='100' width='120' height='80' fill='%23378ADD' rx='4' /%3E%3Ctext x='590' y='135' text-anchor='middle' fill='white' font-weight='bold' font-size='14'%3EClearinghouse%3C/text%3E%3Ctext x='590' y='155' text-anchor='middle' fill='white' font-size='12'%3E+ Routing%3C/text%3E%3Cline x1='650' y1='140' x2='690' y2='140' stroke='%23666' stroke-width='2'/%3E%3Crect x='690' y='100' width='120' height='80' fill='%23185FA5' rx='4' /%3E%3Ctext x='750' y='135' text-anchor='middle' fill='white' font-weight='bold' font-size='14'%3EPayer%3C/text%3E%3Ctext x='750' y='155' text-anchor='middle' fill='white' font-size='12'%3EAdj.%3C/text%3E%3Cline x1='810' y1='140' x2='850' y2='140' stroke='%23666' stroke-width='2'/%3E%3Crect x='850' y='100' width='120' height='80' fill='%23993C1D' rx='4' /%3E%3Ctext x='910' y='135' text-anchor='middle' fill='white' font-weight='bold' font-size='14'%3E835 ERA%3C/text%3E%3Ctext x='910' y='155' text-anchor='middle' fill='white' font-size='12'%3EPayment%3C/text%3E%3Cline x1='970' y1='140' x2='1010' y2='140' stroke='%23666' stroke-width='2'/%3E%3Crect x='1010' y='100' width='120' height='80' fill='%230F6E56' rx='4' /%3E%3Ctext x='1070' y='135' text-anchor='middle' fill='white' font-weight='bold' font-size='14'%3EZero%3C/text%3E%3Ctext x='1070' y='155' text-anchor='middle' fill='white' font-size='12'%3EBalance%3C/text%3E%3C/svg%3E" style="width: 100%; height: auto; border: 1px solid #e0e0e0; border-radius: 4px; padding: 16px; background: white;" alt="RCM Money Loop" />
+                </div>
+                
+                <div class="section-subtitle">Five Defect Categories</div>
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title" style="color: #A32D2D;">Front-desk Defects</div>
+                        <div class="card-content">Missing or incorrect patient demographics, insurance, or consent blocking claim creation.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title" style="color: #BA7517;">Coding Defects</div>
+                        <div class="card-content">Missing diagnosis, wrong CPT, missing modifier, or documentation gaps blocking medical necessity.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title" style="color: #3B6D11;">EDI Rejections</div>
+                        <div class="card-content">Bad field format, invalid control number, missing payer rule, or syntax errors blocking submission.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title" style="color: #A32D2D;">Payer Denials</div>
+                        <div class="card-content">Adjudication issues: authorization missing, benefits exhausted, plan rule not met, fraud concern.</div>
+                    </div>
+                </div>
+                
+                <p class="section-text" style="margin-top: 20px;"><strong>Result:</strong> Delayed cash, lost revenue, manual rework, compliance exposure. Every defect category must be measurable and progressively reduced by product features.</p>
+            </div>
+
+            <!-- EDI 101 -->
+            <div id="edi101" class="section">
+                <div class="section-title">EDI 101: The Healthcare Financial Data Rail</div>
+                <p class="section-text">EDI (Electronic Data Interchange) is the standard protocol for all healthcare billing transactions. Engineers must understand these six transaction types:</p>
+                
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title">270/271</div>
+                        <div class="card-content"><strong>Eligibility Request/Response</strong><br>Sent before visit to verify coverage, benefits, and authorization requirements.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">837P/I</div>
+                        <div class="card-content"><strong>Claim Export</strong><br>Contains patient demographics, encounter details, diagnoses, procedures, charges.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">999</div>
+                        <div class="card-content"><strong>Syntax Acknowledgment</strong><br>Clearinghouse confirms receipt and syntax validation (accepted or rejected).</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">277CA</div>
+                        <div class="card-content"><strong>Claim Acknowledgment</strong><br>Payer confirms they received the claim (may still be rejected functionally).</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">276/277</div>
+                        <div class="card-content"><strong>Claim Status Request/Response</strong><br>Check status of pending claims (in process, denied, paid, etc.).</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">835</div>
+                        <div class="card-content"><strong>ERA/Remittance Advice</strong><br>Payer payment notification with line-level detail on what was paid, denied, adjusted.</div>
+                    </div>
+                </div>
+                
+                <div class="section-subtitle">Engineering Standard</div>
+                <div class="highlight">
+                    <strong>Treat EDI as a replayable pipeline:</strong> validate, generate, submit, acknowledge, parse, reconcile, exception-route, and preserve traceability at interchange, batch, claim, and line level. Every file movement is audited.
+                </div>
+            </div>
+
+            <!-- DFD -->
+            <div id="dfd" class="section">
+                <div class="section-title">Data Flow Diagrams (DFD)</div>
+                
+                <div class="section-subtitle">Level 0: Context Diagram (External Entities)</div>
+                <p class="section-text">Six external systems feed data to and receive data from the RCM IaaS platform:</p>
+                
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title">Patient</div>
+                        <div class="card-content">Demographics, Consent, Payments</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Provider / EHR</div>
+                        <div class="card-content">Charts, Charges, Codes</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Clearinghouse</div>
+                        <div class="card-content">837 out, 999/277CA/835 in</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Payer</div>
+                        <div class="card-content">Eligibility, Adjudication, Denials</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">RCM Team</div>
+                        <div class="card-content">Denials, Tasks, Workqueues, Appeals</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Payment Processor</div>
+                        <div class="card-content">Patient payments, Refunds</div>
+                    </div>
+                </div>
+                
+                <div class="section-subtitle">Level 1: Process Decomposition</div>
+                <p class="section-text">The platform breaks into five core processes and five data stores:</p>
+                
+                <div class="workflow-step" data-step="1">
+                    <strong>Patient Access Process</strong><br>
+                    <span style="color: #666; font-size: 14px;">Demo, insurance, eligibility, auth → D1 Patient Master</span>
+                </div>
+                
+                <div class="workflow-step" data-step="2">
+                    <strong>Claims + EDI Process</strong><br>
+                    <span style="color: #666; font-size: 14px;">Charges, scrubber, 837, 999/277CA → D2 Claim Store, D3 EDI Store</span>
+                </div>
+                
+                <div class="workflow-step" data-step="3">
+                    <strong>Payment + ERA Process</strong><br>
+                    <span style="color: #666; font-size: 14px;">835, posting, adjustments, COB → D4 Payment/Denial Store</span>
+                </div>
+                
+                <div class="workflow-step" data-step="4">
+                    <strong>Denials + AR Process</strong><br>
+                    <span style="color: #666; font-size: 14px;">Appeals, workqueues, follow-up → D4 Payment/Denial Store</span>
+                </div>
+                
+                <div class="workflow-step" data-step="5">
+                    <strong>Analytics + Security Process</strong><br>
+                    <span style="color: #666; font-size: 14px;">KPIs, scores, audit, DLP → D5 Audit Log</span>
+                </div>
+            </div>
+
+            <!-- INTEGRATIONS -->
+            <div id="integrations" class="section">
+                <div class="section-title">Industry Plumbing: Required Integrations</div>
+                <p class="section-text">Do not assume the customer will replace their EHR or clearinghouse. Build connector-first. Overlay mode must work from exports/API/SFTP/RPA before full native replacement.</p>
+                
+                <div class="section-subtitle">EHR / Practice Management Systems</div>
+                <p class="section-text">eClinicalWorks, Tebra, AdvancedMD, Athena, WebPT. Data needed: scheduling, charts, charges, patient master.</p>
+                
+                <div class="section-subtitle">Clearinghouses</div>
+                <p class="section-text">Waystar, Office Ally, Availity, Optum. Transactions: 837 submission, 999/277CA rejection/ack, 835 remittance.</p>
+                
+                <div class="section-subtitle">Payer Portals</div>
+                <p class="section-text">Eligibility, claim status, auths, appeals, documents. Warning: often API-poor and workflow-heavy.</p>
+                
+                <div class="section-subtitle">Internal Operations</div>
+                <p class="section-text">AR team, denial team, coders, payment posters. Needed: tasks, KPIs, audit, productivity tracking.</p>
+                
+                <div class="highlight">
+                    <strong>Architecture Implication:</strong> Build connector-first. Overlay mode must work from exports/API/SFTP/RPA before full native replacement.
+                </div>
+            </div>
+
+            <!-- DATA MODEL -->
+            <div id="datamodel" class="section">
+                <div class="section-title">Developer Guide: Domain Objects & Data Model</div>
+                
+                <div class="section-subtitle">Start with Entities Before Screens</div>
+                <p class="section-text">Screens change; objects endure. Organize your data model around six domains:</p>
+                
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title">Patient Side</div>
+                        <div class="card-content">Patient, Guarantor, Insurance Policy, Consent, Eligibility, Estimate</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Clinical Side</div>
+                        <div class="card-content">Encounter, Provider, Facility, Diagnosis, Procedure, Modifier, Unit, Document</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Claim Side</div>
+                        <div class="card-content">Claim, Claim Line, Batch, Status, Rejection, Authorization, Referral</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Money Side</div>
+                        <div class="card-content">Payment, ERA, Adjustment, Denial, Appeal, Patient Balance, Refund</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Ops Side</div>
+                        <div class="card-content">Workqueue Task, User, Role, Action Code, SLA, Audit Event</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Master Data</div>
+                        <div class="card-content">Payer, Contract, Fee Schedule, Taxonomy, Clearinghouse, Rule Pack</div>
+                    </div>
+                </div>
+                
+                <div class="section-subtitle">Star Schema for Analytics</div>
+                <p class="section-text">Center on <code>fact_claim_line_financial</code> (claim, charge, payment, adjustment, balance). Dimensions: patient (PHI minimized), payer, provider, facility, CPT, date, denial reason, claim status, user/staff.</p>
+            </div>
+
+            <!-- IAAS -->
+            <div id="iaas" class="section">
+                <div class="section-title">IaaS-Aligned Architecture</div>
+                <p class="section-text">Think infrastructure layers, not one monolithic billing screen. Stack modular services vertically:</p>
+                
+                <div class="workflow-step" data-step="1">
+                    <strong>Data Infrastructure</strong><br>
+                    <span style="color: #666; font-size: 14px;">Connectors, ingestion, ETL, schema normalization, data lineage</span>
+                </div>
+                
+                <div class="workflow-step" data-step="2">
+                    <strong>Transaction Infrastructure</strong><br>
+                    <span style="color: #666; font-size: 14px;">Eligibility, claims, status, error handling, reconciliation</span>
+                </div>
+                
+                <div class="workflow-step" data-step="3">
+                    <strong>Intelligence Infrastructure</strong><br>
+                    <span style="color: #666; font-size: 14px;">Claim quality scoring, denial prediction, AR recoverability, rules engine</span>
+                </div>
+                
+                <div class="workflow-step" data-step="4">
+                    <strong>Automation Infrastructure</strong><br>
+                    <span style="color: #666; font-size: 14px;">Workqueues, RPA tasks, recommendations, draft generation</span>
+                </div>
+                
+                <div class="workflow-step" data-step="5">
+                    <strong>Application Layer</strong><br>
+                    <span style="color: #666; font-size: 14px;">PM, billing, chart-lite, claims, patient portal</span>
+                </div>
+                
+                <div class="workflow-step" data-step="6">
+                    <strong>Managed Services Layer</strong><br>
+                    <span style="color: #666; font-size: 14px;">Billing operations, AR recovery, denial cleanup, eligibility, auth</span>
+                </div>
+            </div>
+
+            <!-- MVP -->
+            <div id="mvp" class="section">
+                <div class="section-title">MVP Scope: Build the Wedge First</div>
+                <p class="section-text">Do not overbuild clinical EHR functions before proving revenue impact.</p>
+                
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title" style="color: #0F6E56;">Included in MVP</div>
+                        <div class="card-content">
+                            ✓ Data ingestion<br>
+                            ✓ Normalized RCM model<br>
+                            ✓ Claim quality score<br>
+                            ✓ AR priority queue<br>
+                            ✓ Denial tracker<br>
+                            ✓ KPI dashboard<br>
+                            ✓ Audit logs<br>
+                            ✓ RBAC<br>
+                            ✓ Export controls
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title" style="color: #A32D2D;">Excluded from MVP</div>
+                        <div class="card-content">
+                            ✗ Full native EHR<br>
+                            ✗ Native eRx<br>
+                            ✗ Full clearinghouse certification<br>
+                            ✗ Hospital-heavy UB-04<br>
+                            ✗ Full patient portal<br>
+                            ✗ Full accounting system<br>
+                            <br><br><br>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section-subtitle">MVP Success Criteria</div>
+                <div class="highlight">
+                    Import, reconcile, score, prioritize, track, report, secure, and show measurable improvement in AR/denial visibility.
+                </div>
+            </div>
+
+            <!-- MODULES -->
+            <div id="modules" class="section">
+                <div class="section-title">Module Inventory</div>
+                <p class="section-text">Each module can become a product, API, plug-in, or managed service. Build in this priority order:</p>
+                
+                <div class="section-subtitle">Priority 1: Core (MVP)</div>
+                <p class="section-text"><strong>Data, Scoring, AR, Denial, KPI, RBAC, Audit, Exports</strong> — These must be bulletproof before launch.</p>
+                
+                <div class="section-subtitle">Build Priority Modules (Full Inventory)</div>
+                <div style="columns: 2; column-gap: 24px;">
+                    <ul class="list">
+                        <li>Patient demographics</li>
+                        <li>Eligibility and benefits</li>
+                        <li>Authorization/referral</li>
+                        <li>Chart-lite connector</li>
+                        <li>Coding and charge capture</li>
+                        <li>Claim generator</li>
+                        <li>Claim scrubber</li>
+                        <li>Clearinghouse connector</li>
+                        <li>835 payment posting</li>
+                        <li>Denial management</li>
+                        <li>AR workqueues</li>
+                        <li>Patient billing</li>
+                        <li>Credentialing</li>
+                        <li>eRx integration</li>
+                        <li>BI dashboards</li>
+                        <li>Compliance audit</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- MODES -->
+            <div id="modes" class="section">
+                <div class="section-title">Product Operating Modes</div>
+                <p class="section-text">One platform, multiple ways to sell and deploy:</p>
+                
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title">Overlay Mode</div>
+                        <div class="card-content">Connect to existing EHR/PM exports/API/SFTP. Add analytics, scoring, workqueues. Fast deployment, minimal training.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Plug-in Mode</div>
+                        <div class="card-content">Sell eligibility, scrubber, AR, denial, credentialing, or compliance modules separately. Premium pricing.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Standalone Mode</div>
+                        <div class="card-content">Full PM/billing app with patient registration, claims, posting, patient billing. Rip-and-replace option.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Managed Service Mode</div>
+                        <div class="card-content">Use platform internally to operate billing, denial cleanup, AR recovery, eligibility, credentialing. Revenue share.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROADMAP -->
+            <div id="roadmap" class="section">
+                <div class="section-title">Build Roadmap in Nano Milestones</div>
+                <p class="section-text">Each phase must produce something sellable or reusable. 8 phases over 18–24 months:</p>
+                
+                <div class="workflow-step" data-step="0">
+                    <strong>Discovery (Weeks 1-2)</strong><br>
+                    <span style="color: #666; font-size: 14px;">Client segment, scope, compliance baseline, data inventory.</span>
+                </div>
+                
+                <div class="workflow-step" data-step="1">
+                    <strong>Analytics Core (Weeks 3-8)</strong><br>
+                    <span style="color: #666; font-size: 14px;">Ingestion, model, KPIs, dashboards. First sellable: visibility layer.</span>
+                </div>
+                
+                <div class="workflow-step" data-step="2">
+                    <strong>Workqueues (Weeks 9-12)</strong><br>
+                    <span style="color: #666; font-size: 14px;">AR priority, denials, appeals, productivity. Tier-2 sellable: workflow layer.</span>
+                </div>
+                
+                <div class="workflow-step" data-step="3">
+                    <strong>Scrubber (Weeks 13-16)</strong><br>
+                    <span style="color: #666; font-size: 14px;">Rules engine, payer edits, claim score. Tier-2 sellable: quality layer.</span>
+                </div>
+                
+                <div class="workflow-step" data-step="4">
+                    <strong>Integrations (Weeks 17-20)</strong><br>
+                    <span style="color: #666; font-size: 14px;">EHR/PM, clearinghouse, payer, ERA.</span>
+                </div>
+                
+                <div class="workflow-step" data-step="5">
+                    <strong>AI/Automation (Weeks 21-24)</strong><br>
+                    <span style="color: #666; font-size: 14px;">Prediction, drafts, RPA, recommendations.</span>
+                </div>
+                
+                <div class="workflow-step" data-step="6">
+                    <strong>Standalone PM (Weeks 25-28)</strong><br>
+                    <span style="color: #666; font-size: 14px;">Registration, claims, patient billing.</span>
+                </div>
+                
+                <div class="workflow-step" data-step="7">
+                    <strong>EHR-lite (Weeks 29+)</strong><br>
+                    <span style="color: #666; font-size: 14px;">Chart-lite, eRx partner, labs, docs.</span>
+                </div>
+            </div>
+
+            <!-- SDLC -->
+            <div id="sdlc" class="section">
+                <div class="section-title">SDLC Blueprint for Healthcare Products</div>
+                <p class="section-text">Use gated delivery because PHI, EDI, billing, and cash impact make defects expensive. 8 gates from discovery to operations:</p>
+                
+                <div class="workflow-step" data-step="0">
+                    <strong>Gate A: Domain Fit</strong><br>
+                    <span style="color: #666; font-size: 14px;">RCM user stories, workflow maps, KPI dictionary, problem-solution matrix.</span>
+                </div>
+                
+                <div class="workflow-step" data-step="1">
+                    <strong>Gate B: Data Proof</strong><br>
+                    <span style="color: #666; font-size: 14px;">Sample imports, reconciliation, source lineage, PHI minimization checks.</span>
+                </div>
+                
+                <div class="workflow-step" data-step="2">
+                    <strong>Gate C: EDI Proof</strong><br>
+                    <span style="color: #666; font-size: 14px;">837 generation, 999/277CA parsing, 835 ingestion, control-number traceability.</span>
+                </div>
+                
+                <div class="workflow-step" data-step="3">
+                    <strong>Gate D: Security Proof</strong><br>
+                    <span style="color: #666; font-size: 14px;">RBAC, MFA, encryption, audit logs, export controls, backup restore test.</span>
+                </div>
+                
+                <div class="workflow-step" data-step="4">
+                    <strong>Gate E: UAT Proof</strong><br>
+                    <span style="color: #666; font-size: 14px;">Billers/coders/posters/AR team validate real workflows with test claims.</span>
+                </div>
+                
+                <div class="workflow-step" data-step="5">
+                    <strong>Gate F: Pilot Proof</strong><br>
+                    <span style="color: #666; font-size: 14px;">Baseline vs after: AR, denial visibility, manual touches, cash acceleration.</span>
+                </div>
+            </div>
+
+            <!-- QA -->
+            <div id="qa" class="section">
+                <div class="section-title">Testing Matrix for Healthcare Billing</div>
+                <p class="section-text">Healthcare billing QA must test money, compliance, and workflow together. No feature is done until it has test data, audit events, and rollback strategy:</p>
+                
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title">Unit Tests</div>
+                        <div class="card-content">Rules, parsers, score calculations, data transforms. 80%+ coverage required.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Integration Tests</div>
+                        <div class="card-content">EHR/PM import, clearinghouse exchange, ERA import, payer status.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">EDI Tests</div>
+                        <div class="card-content">837 syntax, 999/277CA outcomes, 835 line matching. Trace every ID.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Reconciliation Tests</div>
+                        <div class="card-content">Charges, payments, adjustments, AR, zero-balance logic. Dollar-to-penny.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Security Tests</div>
+                        <div class="card-content">RBAC, PHI masking, export controls, audit event coverage.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">UAT Tests</div>
+                        <div class="card-content">Role-based workflows for front desk, coder, AR, denial, manager.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EDI CHECKLIST -->
+            <div id="edi-checklist" class="section">
+                <div class="section-title">EDI Build Checklist: 837, 277CA, 835</div>
+                <p class="section-text">Minimum engineering checklist for claim submission and remittance workflows:</p>
+                
+                <div class="card">
+                    <div class="card-title">837 Export</div>
+                    <div class="card-content">
+                        ✓ Claim header (dates, payer, facility)<br>
+                        ✓ Billing/rendering provider<br>
+                        ✓ Subscriber (patient + guarantor)<br>
+                        ✓ Payer<br>
+                        ✓ Diagnosis codes + pointers<br>
+                        ✓ Service lines: CPT, modifiers, units, charges<br>
+                        ✓ Control numbers (ISA, GS, ST)<br>
+                        ✓ Validation before submission
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">999/277CA Parse</div>
+                    <div class="card-content">
+                        ✓ Syntax accepted/rejected<br>
+                        ✓ Claim accepted/rejected<br>
+                        ✓ Payer accepted confirmation<br>
+                        ✓ Rejection codes (999 vs 277CA)<br>
+                        ✓ Exception owner assignment<br>
+                        ✓ Resubmit path (reformat vs reresub)
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">835 Receive</div>
+                    <div class="card-content">
+                        ✓ Payer payment + date<br>
+                        ✓ Patient responsibility<br>
+                        ✓ Contractual adjustments (CARC codes)<br>
+                        ✓ Denial codes (RARC)<br>
+                        ✓ Trace number to claim linkage<br>
+                        ✓ Line-level matching<br>
+                        ✓ Automated posting vs manual review rules
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">Reconciliation</div>
+                    <div class="card-content">
+                        ✓ Submitted claim count<br>
+                        ✓ Accepted count<br>
+                        ✓ Rejected count<br>
+                        ✓ Posted payment<br>
+                        ✓ Unapplied cash<br>
+                        ✓ Claim balance<br>
+                        ✓ Zero-balance close (no orphan charges)
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI SCORING -->
+            <div id="ai-scoring" class="section">
+                <div class="section-title">AI & Rules Scoring Model</div>
+                <p class="section-text">AI should guide decisions, not operate as a black box. Build six explainable scores:</p>
+                
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title">Patient Demo Score</div>
+                        <div class="card-content">Completeness, duplicate risk, consent, insurance, subscriber quality. Low = high friction.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Eligibility Confidence</div>
+                        <div class="card-content">Active coverage, COB, plan match, benefit risk. Low = authorization required.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Claim Quality</div>
+                        <div class="card-content">Coding, auth, payer rules, clearinghouse risk, documentation. Low = scrub first.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Denial Probability</div>
+                        <div class="card-content">Historical patterns, payer behavior, diagnosis/CPT risk. High = prevention step.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">AR Recoverability</div>
+                        <div class="card-content">Balance, age, payer, deadline, appeal path, documentation. Low = write-off candidate.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Security Exposure</div>
+                        <div class="card-content">MFA, access, exports, PHI anomalies, audit coverage, backup. High = incident risk.</div>
+                    </div>
+                </div>
+                
+                <div class="highlight">
+                    <strong>Explainability Requirement:</strong> Every score must show the top 3 factors driving it. Users must understand "why" before acting.
+                </div>
+            </div>
+
+            <!-- COMPLIANCE -->
+            <div id="compliance" class="section">
+                <div class="section-title">Compliance and Security Baseline</div>
+                <p class="section-text">Build privacy, security, and auditability into the core architecture. Six frameworks govern this platform:</p>
+                
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title">HIPAA Security Rule</div>
+                        <div class="card-content">Administrative, physical, and technical safeguards for ePHI. Non-negotiable.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">SOC 2 Readiness</div>
+                        <div class="card-content">Security, availability, confidentiality, processing integrity, privacy evidence.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">NIST CSF 2.0</div>
+                        <div class="card-content">Govern, Identify, Protect, Detect, Respond, Recover.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">ONC/Cures Act</div>
+                        <div class="card-content">Interoperability, API access, information blocking awareness.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">No Surprises Act</div>
+                        <div class="card-content">Good faith estimate and patient notice workflows.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">CAQH CORE/X12</div>
+                        <div class="card-content">Standard administrative transactions and operating rules.</div>
+                    </div>
+                </div>
+                
+                <div class="section-subtitle">Security Acceptance Gate</div>
+                <div class="highlight">
+                    No production release without: MFA/RBAC, audit logging, encryption in transit and at rest, export controls, backup evidence, incident response procedure, and BAA workflow.
+                </div>
+            </div>
+
+            <!-- SECURITY -->
+            <div id="security" class="section">
+                <div class="section-title">Security Score & Control Logic</div>
+                <p class="section-text">The platform should score security exposure like it scores claim risk. Six control domains:</p>
+                
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title">Identity</div>
+                        <div class="card-content">MFA, SSO, dormant users, failed logins, privileged accounts.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Access</div>
+                        <div class="card-content">RBAC completeness, least privilege, client/facility/provider partitions.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Data Protection</div>
+                        <div class="card-content">Encryption, secrets, backups, retention, de-identification.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">PHI Exposure</div>
+                        <div class="card-content">Exports, bulk downloads, anomalous views, email/shared-file leakage.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Auditability</div>
+                        <div class="card-content">Login, view, edit, export, API, admin, payment, claim-change logs.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Response</div>
+                        <div class="card-content">Incident workflow, DR test, backup restore, vendor risk, evidence pack.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPIS -->
+            <div id="kpis" class="section">
+                <div class="section-title">KPI Library and Benchmark Targets</div>
+                <p class="section-text">Use KPIs as acceptance criteria, not vanity reporting. These eight metrics define RCM health:</p>
+                
+                <div class="grid-2">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Days in AR</div>
+                        <div class="kpi-value">40 days</div>
+                        <div style="font-size: 12px; color: #999; margin-top: 6px;">Target: industry varies</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">AR > 90 Days</div>
+                        <div class="kpi-value">12-15%</div>
+                        <div style="font-size: 12px; color: #999; margin-top: 6px;">Target: below</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Net Collection Rate</div>
+                        <div class="kpi-value">95-99%</div>
+                        <div style="font-size: 12px; color: #999; margin-top: 6px;">Target: higher</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Clean Claim Rate</div>
+                        <div class="kpi-value">95%+</div>
+                        <div style="font-size: 12px; color: #999; margin-top: 6px;">Target: higher</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Denial Rate</div>
+                        <div class="kpi-value">5%</div>
+                        <div style="font-size: 12px; color: #999; margin-top: 6px;">Target: below</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">First-Pass Resolution</div>
+                        <div class="kpi-value">Higher</div>
+                        <div style="font-size: 12px; color: #999; margin-top: 6px;">Target: measure trend</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Charge Lag</div>
+                        <div class="kpi-value">0-3 days</div>
+                        <div style="font-size: 12px; color: #999; margin-top: 6px;">Target: optimal</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Appeal Success</div>
+                        <div class="kpi-value">Higher</div>
+                        <div style="font-size: 12px; color: #999; margin-top: 6px;">Target: with root cause</div>
+                    </div>
+                </div>
+                
+                <div class="highlight">
+                    <strong>Benchmark Warning:</strong> Targets vary by specialty, payer mix, contract structure, and organization maturity. Product acceptance should track baseline-to-improvement, not only generic industry averages.
+                </div>
+            </div>
+
+            <!-- MONETIZATION -->
+            <div id="monetization" class="section">
+                <div class="section-title">Monetization Map</div>
+                <p class="section-text">The platform should earn through software, services, data intelligence, and implementation:</p>
+                
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title">SaaS</div>
+                        <div class="card-content">Per provider, user, claim, location, module. Recurring revenue foundation.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Plug-ins</div>
+                        <div class="card-content">Eligibility, scrubber, denials, AR, credentialing, compliance. Modular upsells.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Managed Services</div>
+                        <div class="card-content">Billing, AR recovery, denial cleanup, eligibility, auth, posting. Revenue share.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Implementation</div>
+                        <div class="card-content">Integration setup, migration, rule packs, dashboards, training. One-time.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Intelligence</div>
+                        <div class="card-content">Payer behavior, denial trends, benchmark dashboards, audits. Premium tier.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Marketplace</div>
+                        <div class="card-content">Third-party connectors, specialty templates, appeal libraries, content licensing.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RISKS -->
+            <div id="risks" class="section">
+                <div class="section-title">Gap Analysis & Risk Controls</div>
+                <p class="section-text">The brutally practical execution lens. Six critical gaps and their controls:</p>
+                
+                <div class="card">
+                    <div class="card-title" style="color: #A32D2D;">Integration Gap</div>
+                    <div class="card-content">
+                        <strong>Risk:</strong> Every EHR/payer behaves differently.<br>
+                        <strong>Control:</strong> Connector framework + canonical model. Test all major platforms in MVP.
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title" style="color: #A32D2D;">Compliance Gap</div>
+                    <div class="card-content">
+                        <strong>Risk:</strong> PHI export chaos, audit exposure.<br>
+                        <strong>Control:</strong> RBAC, audit logs, DLP, encryption, BAA workflow. Gate every release.
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title" style="color: #A32D2D;">EDI Gap</div>
+                    <div class="card-content">
+                        <strong>Risk:</strong> Bad mapping breaks claims, orphan charges.<br>
+                        <strong>Control:</strong> Staged EDI validator + replayable batch logs. Trace every file.
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title" style="color: #A32D2D;">AI Trust Gap</div>
+                    <div class="card-content">
+                        <strong>Risk:</strong> Black-box recommendations cause customer distrust.<br>
+                        <strong>Control:</strong> Explainable scores + human approval. Show top 3 factors.
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title" style="color: #A32D2D;">Market Gap</div>
+                    <div class="card-content">
+                        <strong>Risk:</strong> Selling too broad confuses buyers and dilutes MVP.<br>
+                        <strong>Control:</strong> Command-center MVP and modular packaging. Single wedge first.
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title" style="color: #A32D2D;">Ops Gap</div>
+                    <div class="card-content">
+                        <strong>Risk:</strong> Dashboards without action = shelf-ware.<br>
+                        <strong>Control:</strong> Every KPI maps to queue/task/SLA. Actionable by design.
+                    </div>
+                </div>
+            </div>
+
+            <!-- TEAM -->
+            <div id="team" class="section">
+                <div class="section-title">Experts Needed: Now vs Later</div>
+                <p class="section-text">Use domain experts surgically; do not let technical teams guess healthcare rules.</p>
+                
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title">Needed Now (MVP)</div>
+                        <div class="card-content">
+                            ✓ RCM product owner<br>
+                            ✓ EDI architect<br>
+                            ✓ Healthcare security lead<br>
+                            ✓ Data architect<br>
+                            ✓ Senior full-stack engineer<br>
+                            ✓ RCM QA analyst
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Needed Later (Growth)</div>
+                        <div class="card-content">
+                            ✓ Certified coder<br>
+                            ✓ Compliance counsel<br>
+                            ✓ Payer contracting expert<br>
+                            ✓ eRx partner/vendor<br>
+                            ✓ HL7/FHIR engineer<br>
+                            ✓ SOC 2 auditor<br>
+                            ✓ Penetration tester
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="highlight">
+                    <strong>Non-negotiable Onboarding Pack:</strong> Every developer should receive RCM 101, EDI 101, PHI handling, claim lifecycle, denial lifecycle, KPI dictionary, data dictionary, sample claims, and acceptance criteria.
+                </div>
+            </div>
+
+            <!-- FOOTER -->
+            <div style="border-top: 1px solid #e0e0e0; margin-top: 48px; padding-top: 32px; color: #999; font-size: 13px;">
+                <p><strong>This Architecture Pack Is:</strong></p>
+                <ul class="list">
+                    <li>Build-ready: Every section is design + code actionable</li>
+                    <li>Verified: Based on CMS, CAQH, HHS, NIST, ONC standards</li>
+                    <li>Shareable: Send to engineers, architects, compliance, leadership</li>
+                    <li>Living: Update as product evolves; gates remain constant</li>
+                </ul>
+                <p style="margin-top: 16px;"><strong>Next Practical Move:</strong> Convert this document into a product backlog: epics, user stories, data dictionary, EDI mapping workbook, security controls matrix, and MVP sprint plan.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            document.querySelector('.content').scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>

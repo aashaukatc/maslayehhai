@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Masla Yeh Hai — Investor Deck</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<script src="deck-stage.js"></script>
+<style>
+  body { margin: 0; background: #000; }
+  deck-stage { background: #000; }
+  section.slide { width: 1280px; height: 720px; position: relative; overflow: hidden; box-sizing: border-box; font-family: var(--font-body); color: var(--masla-black); }
+  .cream { background: var(--steam-cream); }
+  .dark  { background: var(--masla-black); color: var(--steam-cream); }
+  .pad   { padding: 72px 80px; }
+  .eyebrow { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--truth-orange); font-weight: 700; }
+  .h1 { font-family: var(--font-headline); font-weight: 800; font-size: 96px; line-height: 0.98; letter-spacing: -0.025em; margin: 18px 0 22px; }
+  .h2 { font-family: var(--font-headline); font-weight: 800; font-size: 64px; line-height: 1.05; letter-spacing: -0.02em; margin: 12px 0 18px; }
+  .lede { font-family: Poppins, var(--font-headline); font-weight: 500; font-size: 24px; line-height: 1.45; max-width: 880px; }
+  .lede.italic { font-style: italic; }
+  .footer-bar { position: absolute; left: 80px; right: 80px; bottom: 36px; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-tertiary); }
+  .dark .footer-bar { color: #888; }
+  .accent { color: var(--truth-orange); }
+  .brand-row { display: flex; align-items: center; gap: 12px; }
+  .brand-row img { width: 44px; height: 44px; border-radius: 10px; }
+  .brand-row strong { font-family: var(--font-headline); font-weight: 800; font-size: 22px; }
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+  .stat { background: rgba(244,237,227,0.06); border-radius: 22px; padding: 28px; }
+  .cream .stat { background: #fff; border: 1px solid var(--cream-border); }
+  .stat .n { font-family: var(--font-headline); font-weight: 800; font-size: 88px; line-height: 0.9; letter-spacing: -0.03em; color: var(--truth-orange); }
+  .stat .l { font-family: var(--font-body); font-size: 16px; margin-top: 12px; line-height: 1.4; opacity: 0.85; }
+  .stat .src { font-family: var(--font-mono); font-size: 11px; color: var(--reform-green); margin-top: 10px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .layer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+  .layer { background: #1a1a1a; border-radius: 22px; padding: 30px; }
+  .cream .layer { background: #fff; border: 1px solid var(--cream-border); }
+  .layer .num { font-family: var(--font-mono); font-size: 12px; color: var(--truth-orange); letter-spacing: 0.1em; }
+  .layer .t { font-family: var(--font-headline); font-weight: 800; font-size: 36px; margin-top: 6px; letter-spacing: -0.01em; }
+  .layer .d { font-family: var(--font-body); font-size: 15px; margin-top: 14px; line-height: 1.5; opacity: 0.85; }
+  .quote-block { font-family: Poppins, var(--font-headline); font-weight: 600; font-size: 56px; line-height: 1.18; letter-spacing: -0.015em; max-width: 1000px; }
+  .footer-img { position: absolute; bottom: -180px; right: -180px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(201,106,26,0.18), transparent 70%); pointer-events: none; }
+</style>
+<script type="application/json" id="speaker-notes">
+[
+  "Welcome. We are Masla Yeh Hai. Sach. Soch. Samjh. Truth, thinking, action. Pakistan first.",
+  "Pakistan produces 500,000 graduates a year. Our research shows 62% of them feel directionless within 12 months. Degree hai, direction nahi.",
+  "We answer that with three connected layers. Movement. EdTech. Research. Built to support each other.",
+  "Our editorial system is the top of funnel. Hook to reality to insight to action. Always evidence-backed.",
+  "Layer two converts attention to skill. Sprints, courses, toolkits. Practical learning, not motivational fluff.",
+  "Layer three is research. Polls, surveys, dashboards. Public intelligence built in the open.",
+  "Founder note. Degrees ke peeche bhaagne se pehle, ek baar yeh poochho — kis cheez ke peeche?",
+  "Revenue stack. Cohorts, memberships, sponsorships, consulting, reports, future products. Defensible because the audience is owned.",
+  "Twelve months from now: 50,000 newsletter, four cohorts shipped, two public reports, one product. Ask: 200,000 dollars in seed, 18 months runway."
+]
+</script>
+</head>
+<body>
+<deck-stage>
+  <!-- 1: Title -->
+  <section class="slide cream pad" data-screen-label="01 Title">
+    <div class="brand-row">
+      <img src="../assets/site-icon.png" alt="">
+      <strong>Masla Yeh Hai</strong>
+    </div>
+    <div style="position:absolute; left:80px; bottom:130px;">
+      <span class="eyebrow">Sach · Soch · Samjh</span>
+      <div class="h1">Masla Yeh Hai:<br><span class="accent">Degree Hai,<br>Direction Nahi.</span></div>
+      <div class="lede italic" style="color:var(--slate-gray); max-width:780px;">A Pakistan-first movement, EdTech platform, and research-backed media company. We identify real problems, explain them clearly, and move people toward better thinking and better living.</div>
+    </div>
+    <div class="footer-bar"><span>Investor & Director Briefing · Q4 2025</span><span>01 / 09</span></div>
+  </section>
+
+  <!-- 2: Reality -->
+  <section class="slide cream pad" data-screen-label="02 Reality">
+    <span class="eyebrow">Reality</span>
+    <div class="h2">500,000 graduates a year.<br><span class="accent">Almost zero direction.</span></div>
+    <div class="lede" style="color:var(--slate-gray); max-width: 920px;">The system asks for credentials. It doesn't ask what you can actually do. We surveyed 412 of them.</div>
+    <div class="stat-grid">
+      <div class="stat"><div class="n">62%</div><div class="l">of graduates feel directionless within 12 months.</div><div class="src">Internal poll · n=412</div></div>
+      <div class="stat"><div class="n">23%</div><div class="l">say they had no real practice during their degree.</div><div class="src">Internal poll · n=412</div></div>
+      <div class="stat"><div class="n">3.4×</div><div class="l">trust uplift on evidence-backed editorial format.</div><div class="src">A/B · n=1,820</div></div>
+    </div>
+    <div class="footer-bar"><span>Reality</span><span>02 / 09</span></div>
+  </section>
+
+  <!-- 3: Three layers -->
+  <section class="slide dark pad" data-screen-label="03 Three Layers">
+    <span class="eyebrow">The architecture</span>
+    <div class="h2" style="color:var(--steam-cream);">Not a content page.<br><span class="accent">A practical-education company.</span></div>
+    <div class="layer-grid">
+      <div class="layer"><div class="num">LAYER 01</div><div class="t">Movement</div><div class="d">Public reasoning around dignity, responsibility, civic clarity, competence, self-sufficiency.</div></div>
+      <div class="layer"><div class="num">LAYER 02</div><div class="t">EdTech</div><div class="d">Real audience problems → courses, sprints, quizzes, badges, cohorts, toolkits.</div></div>
+      <div class="layer"><div class="num">LAYER 03</div><div class="t">Research</div><div class="d">Polls, surveys, dashboards, public reports. Opinion separated from evidence.</div></div>
+    </div>
+    <div class="footer-bar"><span>Architecture</span><span>03 / 09</span></div>
+  </section>
+
+  <!-- 4: Editorial -->
+  <section class="slide cream pad" data-screen-label="04 Editorial">
+    <span class="eyebrow">Layer 01 · Movement</span>
+    <div class="h2">Hook → Reality →<br>Insight → <span class="accent">Action.</span></div>
+    <div class="lede" style="color:var(--slate-gray);">A four-beat editorial formula. Roman Urdu headline. English translation. Evidence beneath every claim. Action at the end of every story.</div>
+    <div style="margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px;">
+      <div style="padding:18px; background:#fff; border:1px solid var(--cream-border); border-radius:18px;"><div style="font-family:var(--font-mono); font-size:11px; color:var(--truth-orange); letter-spacing:0.08em;">HOOK</div><div style="font-family:var(--font-headline); font-weight:800; font-size:22px; margin-top:8px; line-height:1.15;">Degree hai, direction nahi.</div></div>
+      <div style="padding:18px; background:#fff; border:1px solid var(--cream-border); border-radius:18px;"><div style="font-family:var(--font-mono); font-size:11px; color:var(--truth-orange); letter-spacing:0.08em;">REALITY</div><div style="font-family:var(--font-body); font-size:15px; margin-top:8px; color:var(--slate-gray); line-height:1.45;">62% of graduates feel directionless within 12 months.</div></div>
+      <div style="padding:18px; background:#fff; border:1px solid var(--cream-border); border-radius:18px;"><div style="font-family:var(--font-mono); font-size:11px; color:var(--truth-orange); letter-spacing:0.08em;">INSIGHT</div><div style="font-family:var(--font-body); font-size:15px; margin-top:8px; color:var(--slate-gray); line-height:1.45;">Direction comes before credential. Pick a problem first.</div></div>
+      <div style="padding:18px; background:var(--masla-black); color:var(--steam-cream); border-radius:18px;"><div style="font-family:var(--font-mono); font-size:11px; color:var(--truth-orange); letter-spacing:0.08em;">ACTION</div><div style="font-family:var(--font-body); font-size:15px; margin-top:8px; line-height:1.45;">Take the 7-day Direction Sprint.</div></div>
+    </div>
+    <div class="footer-bar"><span>Editorial</span><span>04 / 09</span></div>
+  </section>
+
+  <!-- 5: EdTech -->
+  <section class="slide cream pad" data-screen-label="05 EdTech">
+    <span class="eyebrow" style="color:var(--reform-green);">Layer 02 · EdTech</span>
+    <div class="h2">Practical learning,<br>not <span class="accent">motivational fluff.</span></div>
+    <div class="lede" style="color:var(--slate-gray);">Sprints. Courses. Toolkits. Cohorts. Each one starts with a real audience problem we already heard in the data.</div>
+    <div class="stat-grid">
+      <div class="stat"><div class="n" style="color:var(--reform-green);">7d</div><div class="l">Direction Sprint — free intake. Cohort 04 shipping Nov 4.</div></div>
+      <div class="stat"><div class="n" style="color:var(--chai-brown);">4w</div><div class="l">Soch Practice — paid course on logical hygiene.</div></div>
+      <div class="stat"><div class="n" style="color:var(--truth-orange);">24</div><div class="l">Templates in the Samjh Toolkit — printable, shareable.</div></div>
+    </div>
+    <div class="footer-bar"><span>EdTech</span><span>05 / 09</span></div>
+  </section>
+
+  <!-- 6: Research -->
+  <section class="slide cream pad" data-screen-label="06 Research">
+    <span class="eyebrow" style="color:var(--reform-green);">Layer 03 · Research</span>
+    <div class="h2">Evidence on the table.<br><span class="accent">Opinion on the side.</span></div>
+    <div class="lede" style="color:var(--slate-gray); max-width:920px;">Every claim ships with method, sample size, and date. Internal surveys are labelled internal. Polls are anonymised. We separate signal from rant.</div>
+    <div style="margin-top:36px; display:grid; grid-template-columns: 1fr 1fr; gap:18px;">
+      <div style="background:#fff; border:1px solid var(--cream-border); border-radius:22px; padding:24px;">
+        <div style="font-family:var(--font-mono); font-size:12px; color:var(--fg-tertiary); letter-spacing:0.06em; text-transform:uppercase;">Direction Index · 7 quarters</div>
+        <div style="display:flex; align-items:flex-end; gap:10px; height:160px; margin-top:18px;">
+          <div style="flex:1; height:60%; background:var(--orange-soft); border-radius:6px;"></div>
+          <div style="flex:1; height:64%; background:var(--orange-soft); border-radius:6px;"></div>
+          <div style="flex:1; height:68%; background:var(--orange-soft); border-radius:6px;"></div>
+          <div style="flex:1; height:72%; background:var(--orange-soft); border-radius:6px;"></div>
+          <div style="flex:1; height:70%; background:var(--orange-soft); border-radius:6px;"></div>
+          <div style="flex:1; height:68%; background:var(--orange-soft); border-radius:6px;"></div>
+          <div style="flex:1; height:76%; background:var(--truth-orange); border-radius:6px;"></div>
+        </div>
+      </div>
+      <div style="background:#fff; border:1px solid var(--cream-border); border-radius:22px; padding:24px;">
+        <div style="font-family:var(--font-mono); font-size:12px; color:var(--fg-tertiary); letter-spacing:0.06em; text-transform:uppercase;">Trust Score · evidence-backed</div>
+        <div style="font-family:var(--font-headline); font-weight:800; font-size:120px; line-height:1; color:var(--reform-green); letter-spacing:-0.03em; margin-top:14px;">72</div>
+        <div style="font-family:var(--font-body); font-size:14px; color:var(--slate-gray); margin-top:6px;">+12 vs opinion-only baseline. n=1,820.</div>
+      </div>
+    </div>
+    <div class="footer-bar"><span>Research</span><span>06 / 09</span></div>
+  </section>
+
+  <!-- 7: Founder quote -->
+  <section class="slide dark pad" data-screen-label="07 Founder Note">
+    <span class="eyebrow">Founder note</span>
+    <div class="quote-block" style="margin-top:26px;">"Degrees ke peeche bhaagne se pehle, ek baar yeh poochho — <span class="accent">kis cheez ke peeche?</span>"</div>
+    <div style="font-family:var(--font-body); font-style:italic; font-size:22px; color:var(--fg-on-dark-muted); margin-top:24px; max-width:920px;">Before chasing degrees, ask once — chasing what?</div>
+    <div class="footer-img"></div>
+    <div class="footer-bar"><span>Founder Note</span><span>07 / 09</span></div>
+  </section>
+
+  <!-- 8: Business model -->
+  <section class="slide cream pad" data-screen-label="08 Business">
+    <span class="eyebrow">How it scales</span>
+    <div class="h2">Owned audience.<br><span class="accent">Six revenue lines.</span></div>
+    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; margin-top:36px;">
+      <div style="padding:22px; background:#fff; border:1px solid var(--cream-border); border-radius:18px;"><div style="font-family:var(--font-mono); font-size:11px; color:var(--reform-green); letter-spacing:0.06em;">01 · CORE</div><div style="font-family:var(--font-headline); font-weight:800; font-size:24px; margin-top:6px;">Cohorts & courses</div><div style="font-family:var(--font-body); font-size:13px; color:var(--slate-gray); margin-top:10px; line-height:1.45;">Direct revenue from learners. Recurring cohorts.</div></div>
+      <div style="padding:22px; background:#fff; border:1px solid var(--cream-border); border-radius:18px;"><div style="font-family:var(--font-mono); font-size:11px; color:var(--reform-green); letter-spacing:0.06em;">02 · CORE</div><div style="font-family:var(--font-headline); font-weight:800; font-size:24px; margin-top:6px;">Memberships</div><div style="font-family:var(--font-body); font-size:13px; color:var(--slate-gray); margin-top:10px; line-height:1.45;">Monthly subscription to research vault & community.</div></div>
+      <div style="padding:22px; background:#fff; border:1px solid var(--cream-border); border-radius:18px;"><div style="font-family:var(--font-mono); font-size:11px; color:var(--truth-orange); letter-spacing:0.06em;">03</div><div style="font-family:var(--font-headline); font-weight:800; font-size:24px; margin-top:6px;">Sponsorships</div><div style="font-family:var(--font-body); font-size:13px; color:var(--slate-gray); margin-top:10px; line-height:1.45;">Aligned brands. Editorial firewall.</div></div>
+      <div style="padding:22px; background:#fff; border:1px solid var(--cream-border); border-radius:18px;"><div style="font-family:var(--font-mono); font-size:11px; color:var(--truth-orange); letter-spacing:0.06em;">04</div><div style="font-family:var(--font-headline); font-weight:800; font-size:24px; margin-top:6px;">Consulting</div><div style="font-family:var(--font-body); font-size:13px; color:var(--slate-gray); margin-top:10px; line-height:1.45;">Bespoke research for orgs and institutions.</div></div>
+      <div style="padding:22px; background:#fff; border:1px solid var(--cream-border); border-radius:18px;"><div style="font-family:var(--font-mono); font-size:11px; color:var(--truth-orange); letter-spacing:0.06em;">05</div><div style="font-family:var(--font-headline); font-weight:800; font-size:24px; margin-top:6px;">Reports</div><div style="font-family:var(--font-body); font-size:13px; color:var(--slate-gray); margin-top:10px; line-height:1.45;">Quarterly public reports. Paid premium tier.</div></div>
+      <div style="padding:22px; background:var(--masla-black); color:var(--steam-cream); border-radius:18px;"><div style="font-family:var(--font-mono); font-size:11px; color:var(--truth-orange); letter-spacing:0.06em;">06 · FUTURE</div><div style="font-family:var(--font-headline); font-weight:800; font-size:24px; margin-top:6px;">Product</div><div style="font-family:var(--font-body); font-size:13px; margin-top:10px; line-height:1.45; color:var(--fg-on-dark-muted);">A practical-thinking app. 12-month roadmap.</div></div>
+    </div>
+    <div class="footer-bar"><span>Business</span><span>08 / 09</span></div>
+  </section>
+
+  <!-- 9: Ask -->
+  <section class="slide dark pad" data-screen-label="09 Ask">
+    <span class="eyebrow">The ask</span>
+    <div class="h2" style="color:var(--steam-cream);">$200K seed.<br>18 months runway.<br><span class="accent">Pakistan first.</span></div>
+    <div class="lede" style="color:var(--fg-on-dark-muted); margin-top:18px;">12 months from now: 50,000 newsletter subscribers, 4 cohorts shipped, 2 public reports, the v1 product live.</div>
+    <div style="margin-top:42px; display:flex; gap:12px;">
+      <div style="background:rgba(244,237,227,0.08); border:1.5px solid var(--steam-cream); color:var(--steam-cream); padding:16px 24px; border-radius:99px; font-family:var(--font-body); font-weight:700; font-size:16px;">hello@maslayehhai.com</div>
+      <div style="background:var(--truth-orange); color:var(--steam-cream); padding:16px 24px; border-radius:99px; font-family:var(--font-body); font-weight:700; font-size:16px;">maslayehhai.com →</div>
+    </div>
+    <div class="footer-img"></div>
+    <div class="footer-bar"><span>Sach · Soch · Samjh</span><span>09 / 09</span></div>
+  </section>
+</deck-stage>
+</body>
+</html>
