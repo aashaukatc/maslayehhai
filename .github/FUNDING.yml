@@ -1,0 +1,27 @@
+# GitHub Sponsor Button configuration for Masla Yeh Hai
+# Purpose: Allow mission-aligned supporters to financially support the open collaboration,
+# documentation, research, education, technology, and public-interest tooling work of this project.
+#
+# Important:
+# - Funding links must be used only for direct financial support of this repository/project.
+# - Do not use this file for advertising, political fundraising, unrelated charity campaigns,
+#   or general promotional links.
+# - Only enable platforms that are active and controlled by the project owner.
+
+# Enable this only after GitHub Sponsors is active for this account.
+# github: aashaukatc
+
+# Enable only if these accounts are created and verified.
+# patreon:
+# open_collective:
+# ko_fi:
+# buy_me_a_coffee:
+# polar:
+# thanks_dev:
+
+# Custom funding URLs.
+# GitHub allows up to 4 custom URLs.
+# Replace these URLs only with live, project-owned sponsorship/support pages.
+custom:
+  - "https://maslayehhai.com/sponsor"
+  - "https://maslayehhai.com/contact"
