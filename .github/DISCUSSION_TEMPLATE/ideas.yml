@@ -1,0 +1,154 @@
+title: "[IDEA] "
+labels: ["idea", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        # Masla Yeh Hai — Idea Discussion
+
+        Use this form to suggest a thoughtful idea, improvement, collaboration path, product concept, content series, research direction, automation, tool, course, or community initiative.
+
+        Please keep the idea practical, respectful, evidence-aware, and aligned with **Sach. Soch. Amal.**
+
+        > Do not include passwords, API keys, private data, confidential files, client information, PHI, financial records, or sensitive personal information.
+
+  - type: textarea
+    id: idea_summary
+    attributes:
+      label: Idea summary
+      description: Explain the idea in 2–5 clear lines.
+      placeholder: "Example: Create a practical youth employability dashboard that combines survey responses, skills gaps, and income pressure insights."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: idea_area
+    attributes:
+      label: Idea category
+      description: Select the area most closely related to this idea.
+      options:
+        - Website / platform
+        - Content / editorial
+        - Courses / education
+        - Research / surveys
+        - Dashboards / analytics
+        - Community / collaboration
+        - Sponsorship / partnerships
+        - AI workflow / automation
+        - Design / brand system
+        - GitHub / open-source process
+        - Operations / PMO
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+      description: What real problem does this idea solve, or what opportunity does it create?
+      placeholder: "Describe the pain point, audience need, inefficiency, or opportunity."
+    validations:
+      required: true
+
+  - type: textarea
+    id: target_audience
+    attributes:
+      label: Who would benefit?
+      description: Identify the audience, users, contributors, partners, or community segment this idea serves.
+      placeholder: "Students, early-career professionals, families, educators, contributors, sponsors, maintainers, etc."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_approach
+    attributes:
+      label: Proposed approach
+      description: Suggest how this idea could be implemented or explored.
+      placeholder: "Describe the workflow, feature, content format, campaign, research method, or implementation path."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: value
+    attributes:
+      label: Expected value
+      description: Select all that apply.
+      options:
+        - label: Improves practical education
+        - label: Improves public-interest research or insight
+        - label: Improves website or product experience
+        - label: Improves community participation
+        - label: Improves accessibility or inclusion
+        - label: Improves trust, credibility, or professionalism
+        - label: Improves operational efficiency
+        - label: Supports ethical monetization or sustainability
+        - label: Supports sponsor, partner, or institutional readiness
+        - label: Supports AI-enabled workflows or automation
+
+  - type: dropdown
+    id: maturity
+    attributes:
+      label: Idea maturity
+      description: How developed is this idea right now?
+      options:
+        - Early thought
+        - Needs research
+        - Ready for discussion
+        - Ready for planning
+        - Ready for implementation
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence, examples, or references
+      description: Add links, examples, screenshots, research notes, user feedback, or comparable references if available.
+      placeholder: "Add non-confidential references only."
+    validations:
+      required: false
+
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks, constraints, or concerns
+      description: Mention possible risks, dependencies, moderation concerns, cost, legal/privacy concerns, or implementation limits.
+      placeholder: "Example: Needs privacy review before collecting survey data."
+    validations:
+      required: false
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Suggested priority
+      options:
+        - P0 — urgent strategic need
+        - P1 — high-value near-term idea
+        - P2 — useful normal-cycle idea
+        - P3 — future / backlog idea
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: success_criteria
+    attributes:
+      label: What would success look like?
+      description: Define the outcome or signal that would prove this idea worked.
+      placeholder: "Example: 100 survey responses, published dashboard, 10 newsletter signups, improved navigation, etc."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Submission checklist
+      options:
+        - label: I searched existing discussions or issues to avoid duplication.
+          required: true
+        - label: I explained the idea clearly and respectfully.
+          required: true
+        - label: I avoided confidential, private, or sensitive information.
+          required: true
