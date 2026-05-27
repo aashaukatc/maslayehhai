@@ -1,0 +1,85 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.jks
+*.keystore
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+
+# Credentials and local config
+credentials.*
+secrets.*
+secret.*
+*.kdbx
+*.ovpn
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build outputs
+dist/
+build/
+.next/
+.out/
+.cache/
+coverage/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.envrc
+
+# Local data and exports
+/private/
+/local/
+/exports/
+/raw-data/
+/client-data/
+/employer-data/
+/phi/
+/patient-data/
+*.xlsx
+*.xlsm
+*.xlsb
+*.csv
+*.tsv
+*.bak
+*.zip
+*.7z
+*.rar
+
+# Keep examples intentional
+!examples/**/*.csv
+!examples/**/*.json
+!examples/**/*.md
