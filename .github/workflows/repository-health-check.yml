@@ -1,0 +1,106 @@
+name: Repository Health Check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health-check:
+    name: Basic public-readiness checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check required governance files
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          required_files=(
+            "README.md"
+            "SECURITY.md"
+            "CONTRIBUTING.md"
+            "CODE_OF_CONDUCT.md"
+            "GOVERNANCE.md"
+            "PRIVACY.md"
+            "BRAND_USAGE.md"
+            "ROADMAP.md"
+            "LICENSE"
+            ".gitignore"
+            ".nojekyll"
+            "CNAME"
+            ".github/pull_request_template.md"
+          )
+
+          missing=0
+          for file in "${required_files[@]}"; do
+            if [[ ! -f "$file" ]]; then
+              echo "Missing required file: $file"
+              missing=1
+            else
+              echo "Found: $file"
+            fi
+          done
+
+          if [[ "$missing" -ne 0 ]]; then
+            echo "One or more required public-readiness files are missing."
+            exit 1
+          fi
+
+      - name: Check CNAME value
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected="maslayehhai.com"
+          actual="$(tr -d '\r\n ' < CNAME)"
+          echo "CNAME value: $actual"
+          if [[ "$actual" != "$expected" ]]; then
+            echo "CNAME must be $expected"
+            exit 1
+          fi
+
+      - name: Check homepage exists
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -f "index.html" ]]; then
+            echo "index.html is missing. GitHub Pages needs a homepage."
+            exit 1
+          fi
+          echo "Homepage found."
+
+      - name: Scan for high-risk filenames
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Scanning for high-risk filenames..."
+
+          matches=$(find . \
+            -path './.git' -prune -o \
+            -type f \
+            \( -iname '*.env' \
+            -o -iname '*.pem' \
+            -o -iname '*.key' \
+            -o -iname '*secret*' \
+            -o -iname '*credential*' \
+            -o -iname '*password*' \
+            -o -iname '*patient*' \
+            -o -iname '*phi*' \
+            \) -print)
+
+          if [[ -n "$matches" ]]; then
+            echo "High-risk filenames detected:"
+            echo "$matches"
+            echo "Review these before public launch."
+            exit 1
+          fi
+
+          echo "No high-risk filenames detected by this basic check."
