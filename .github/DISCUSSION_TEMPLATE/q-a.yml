@@ -1,0 +1,123 @@
+title: "[Q&A] "
+labels: ["question", "needs-response"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        # Masla Yeh Hai — Q&A Discussion
+
+        Use this form to ask a clear question, request guidance, or get community help related to Masla Yeh Hai, the repository, website, content systems, research, practical education, AI workflows, or collaboration process.
+
+        Please ask one main question per discussion where possible.
+
+        > Do not include passwords, API keys, private data, confidential files, client information, PHI, financial records, or sensitive personal information.
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Main question
+      description: Ask your question clearly and directly.
+      placeholder: "Example: What is the best way to contribute a research-backed content idea to Masla Yeh Hai?"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: question_area
+    attributes:
+      label: Question category
+      description: Select the area most closely related to your question.
+      options:
+        - Getting started
+        - Website / platform
+        - Content / editorial
+        - Courses / education
+        - Research / surveys
+        - Dashboards / analytics
+        - Community / collaboration
+        - Sponsorship / partnerships
+        - AI workflow / automation
+        - Design / brand system
+        - GitHub / open-source process
+        - Security / privacy
+        - Operations / PMO
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Explain what you are trying to do and what led to this question.
+      placeholder: "Provide enough context for the community to answer accurately."
+    validations:
+      required: true
+
+  - type: textarea
+    id: attempted
+    attributes:
+      label: What have you already tried or checked?
+      description: Mention docs, issues, discussions, files, pages, or steps you already reviewed.
+      placeholder: "Example: I checked README.md and existing issues but did not find guidance on this."
+    validations:
+      required: false
+
+  - type: textarea
+    id: desired_outcome
+    attributes:
+      label: Desired outcome
+      description: What kind of answer, decision, or guidance would help you move forward?
+      placeholder: "Example: A recommended workflow, file location, checklist, or next step."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: answer_type
+    attributes:
+      label: Helpful answer type
+      description: Select all that apply.
+      options:
+        - label: Step-by-step guidance
+        - label: Documentation link or reference
+        - label: Strategic recommendation
+        - label: Technical explanation
+        - label: Content/editorial guidance
+        - label: Design or brand guidance
+        - label: Security/privacy guidance
+        - label: Maintainer decision needed
+        - label: Community opinion wanted
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Relevant links, files, or screenshots
+      description: Add non-confidential links, screenshots, or file paths if they help explain the question.
+      placeholder: "Paste links or file paths here."
+    validations:
+      required: false
+
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: Urgency
+      options:
+        - Low — general learning or future planning
+        - Medium — blocks normal progress
+        - High — blocks important project work
+        - Not sure
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Submission checklist
+      options:
+        - label: I searched existing discussions or issues before asking.
+          required: true
+        - label: I asked one clear main question.
+          required: true
+        - label: I provided enough context for someone to help.
+          required: true
+        - label: I avoided confidential, private, or sensitive information.
+          required: true
