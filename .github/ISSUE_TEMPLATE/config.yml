@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Masla Yeh Hai Website
+    url: https://maslayehhai.com
+    about: Visit the official Masla Yeh Hai website for public project context, content, and updates.
+  - name: Responsible Security or Privacy Concern
+    url: https://github.com/aashaukatc/maslayehhai/issues/new?template=custom_issue_template.md
+    about: For security or privacy concerns, open a General Issue without sharing secrets, tokens, private data, PHI, client files, or confidential screenshots.
