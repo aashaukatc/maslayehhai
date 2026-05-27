@@ -5,13 +5,14 @@ Masla Yeh Hai is a public-facing brand and developing institution. Collaboration
 ## Brand identity
 
 Name: Masla Yeh Hai  
-Tagline: Sach. Soch. Amal.
+Tagline: Sach. Soch. Samjh.
 
 Core brand ideas:
 
 - truth
 - thinking
-- action
+- understanding
+- responsible action
 - dignity
 - responsibility
 - practical learning
