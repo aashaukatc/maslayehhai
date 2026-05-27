@@ -1,6 +1,6 @@
 # Masla Yeh Hai
 
-**Sach. Soch. Amal.**
+**Sach. Soch. Samjh.**
 
 Masla Yeh Hai is a Pakistan-first media, education, research, civic-intelligence, and practical problem-solving platform. The project uses AI, technology, business analysis, editorial systems, practical education, and community collaboration to diagnose real problems and turn them into better thinking, useful tools, learning systems, public insight, and action.
 
@@ -162,7 +162,7 @@ This repository is being prepared for public collaboration and GitHub Pages host
 
 - **Sach** — truth before popularity
 - **Soch** — clear thinking before reaction
-- **Amal** — practical action before noise
+- **Samjh** — deeper understanding before action
 
 ## Contact and collaboration
 
