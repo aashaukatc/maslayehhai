@@ -6,6 +6,8 @@ Masla Yeh Hai is a Pakistan-first media, education, research, civic-intelligence
 
 This repository is the flagship public collaboration hub for the Masla Yeh Hai ecosystem.
 
+**Project founder:** [Muhammad Aftab Shaukat](https://aftabshaukat.me/about.html). His professional portfolio connects systems architecture, public education and applied research; Masla Yeh Hai remains an institution-first civic project.
+
 ## Flagship project role
 
 Masla Yeh Hai is intended to become the first flagship project in the founder's public technology, education, media, and civic-intelligence portfolio.
